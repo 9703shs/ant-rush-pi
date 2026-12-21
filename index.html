@@ -70,15 +70,11 @@
   }
   .timer-pill.urgent { color: #B53525; border-color: #E0816E; background: #FFF0EA; animation: timerPulse 0.9s infinite; }
   @keyframes timerPulse { 50% { transform: scale(1.05); } }
-  .timer-pill.fever {
+  .timer-pill.rush {
     color: #7A4B05; border-color: #E2A72B;
     background: linear-gradient(180deg, #FFF3B0, #FFD75E);
-    box-shadow: 0 0 14px rgba(255,196,55,0.75), inset 0 1px 0 #fff;
-    animation: feverPulse 0.6s ease-in-out infinite alternate;
+    box-shadow: 0 0 12px rgba(255,196,55,0.65), inset 0 1px 0 #fff;
   }
-  @keyframes feverPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
-  .fever-tag { font-size: 15px; line-height: 1; }
-  .fever-tag.hidden { display: none; }
   .hud-actions { display: flex; gap: 6px; flex-shrink: 0; }
   .icon-btn {
     width: 44px; height: 44px; border-radius: 14px;
@@ -149,16 +145,14 @@
   }
   #tapHint.hidden { display: none; }
 
-  #stage.fever::after {
+  #stage.rush::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-    box-shadow: inset 0 0 38px 8px rgba(255,196,55,0.55);
-    animation: feverGlow .55s ease-in-out infinite alternate;
+    box-shadow: inset 0 0 32px 6px rgba(255,196,55,0.42);
   }
-  @keyframes feverGlow { from { opacity: .5; } to { opacity: 1; } }
 
   .support-btn {
     position: absolute; right: 8px; top: 40%; transform: translateY(-50%);
-    z-index: 5; width: 122px; min-height: 44px; padding: 5px 6px;
+    z-index: 5; width: 168px; min-height: 44px; padding: 5px 6px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     border-radius: 13px; border: 1.5px solid #7DB089;
     background: linear-gradient(180deg, rgba(244,255,244,0.96), rgba(214,240,220,0.95));
@@ -168,7 +162,8 @@
   }
   .support-btn:active { transform: translateY(-50%) scale(0.96); }
   .support-btn .sup-title { font-family: var(--font-title); font-size: 12px; line-height: 1.15; white-space: nowrap; }
-  .support-btn .sup-sub { font-size: 10px; font-weight: 800; color: #2C6B45; line-height: 1.15; white-space: nowrap; }
+  .support-btn .sup-sub { font-size: 9.5px; font-weight: 800; color: #2C6B45; line-height: 1.15; white-space: nowrap; }
+  .support-btn .sup-sub-ad { font-size: 9px; font-weight: 700; color: #4D7A5B; }
   .support-btn.hidden { display: none; }
   @keyframes supIn { from { opacity: 0; transform: translateY(-50%) scale(0.9); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
 
@@ -191,7 +186,9 @@
     background: #FFEFC2; border: 1px solid rgba(190,145,60,0.45);
     border-radius: 999px; padding: 2px 8px; margin-bottom: 6px;
   }
-  .ad-title { font-family: var(--font-title); font-size: 15.5px; line-height: 1.25; margin-bottom: 8px; }
+  .ad-title { font-family: var(--font-title); font-size: 15.5px; line-height: 1.25; margin-bottom: 6px; }
+  .ad-rules { margin-bottom: 8px; }
+  .ad-rule { font-size: 10px; font-weight: 800; color: #6E5220; line-height: 1.35; }
   .ad-bar { height: 10px; border-radius: 999px; background: #EDE0C2; overflow: hidden; margin-bottom: 6px; }
   .ad-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FFD24A, #F2A21E); animation: adFill 1s linear forwards; }
   @keyframes adFill { from { width: 0%; } to { width: 100%; } }
@@ -200,7 +197,7 @@
   /* ───── Bottom Controls ───── */
   #controls {
     flex-shrink: 0; position: relative; z-index: 10;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     background: linear-gradient(0deg, rgba(253,247,231,0.99), rgba(250,240,214,0.96));
     border-top: 1px solid rgba(166,132,76,0.28);
@@ -235,19 +232,7 @@
     background: linear-gradient(180deg, #FFF2EA 0%, #F6D6CA 100%);
     border-color: #E0A492;
   }
-  .action-btn.rush {
-    background: linear-gradient(180deg, #FFF8DC 0%, #F8E2A2 100%);
-    border-color: #DDBB5E;
-  }
-  .action-btn.rush.active {
-    opacity: 1; filter: drop-shadow(0 0 8px rgba(255,196,50,0.85));
-    border-color: #E2A72B;
-    background: linear-gradient(180deg, #FFF7CC, #FFDF74);
-    box-shadow: 0 3px 0 rgba(190,140,35,0.35);
-  }
   .action-btn.cant { opacity: 0.55; filter: saturate(0.65); }
-  .action-btn.cooling { opacity: 0.72; }
-  .action-btn.spent { opacity: 0.55; filter: saturate(0.55); }
   .action-btn.ready {
     border-color: #F0B63C;
     box-shadow: 0 0 0 2px rgba(255,196,55,0.9), 0 0 16px 2px rgba(255,186,40,0.75), 0 3px 0 rgba(185,135,30,0.35);
@@ -493,7 +478,7 @@
         <span class="brand-badge" id="durationBadge">⏱️ 1분</span>
       </div>
       <div class="timer-pill" id="timerPill">
-        <span aria-hidden="true">⏱</span><span id="feverTag" class="fever-tag hidden" aria-hidden="true">🔥</span><span id="timerText">01:00</span>
+        <span aria-hidden="true">⏱</span><span id="timerText">01:00</span>
       </div>
       <div class="hud-actions">
         <button type="button" id="pauseBtn" class="icon-btn" aria-label="일시정지">⏸</button>
@@ -519,35 +504,36 @@
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
     <div id="tapHint" class="hidden">👆 먹이를 톡 누르면 개미들이 달려가요!</div>
-    <button type="button" id="supportBtn" class="support-btn hidden" aria-label="긴급 지원 데모">
-      <span class="sup-title">📺 긴급 지원</span>
-      <span class="sup-sub">일개미 +3 · 병정 +2</span>
+    <button type="button" id="supportBtn" class="support-btn hidden" aria-label="Rise Up!: 100점 이상 뒤질 때 3분마다 사용, 광고 보고 햇살 가속, AI와 30점 이내로 근접하면 자동 종료">
+      <span class="sup-title">⚡ Rise Up!</span>
+      <span class="sup-sub" id="supSubGap">100점 뒤질 때 · 3분마다</span>
+      <span class="sup-sub">AI와 30점 이내면 자동 종료</span>
+      <span class="sup-sub sup-sub-ad">광고 보고 햇살 가속</span>
     </button>
     <div id="adOverlay" class="hidden" aria-live="polite">
       <div class="ad-card">
         <div class="ad-badge">📺 모의 광고</div>
-        <div class="ad-title">잠깐! 지원군이 오고 있어요</div>
+        <div class="ad-title">잠깐! ⚡ Rise Up! · 햇살 속도 업</div>
+        <div class="ad-rules">
+          <div class="ad-rule" id="adRuleGap">⏱️ 100점 이상 뒤질 때 3분마다 사용</div>
+          <div class="ad-rule">🎯 AI와 30점 이내로 근접하면 자동 종료</div>
+        </div>
         <div class="ad-bar"><div id="adBarFill" class="ad-bar-fill"></div></div>
-        <div class="ad-note">시제품용 1초 데모 광고예요</div>
+        <div class="ad-note">광고 보고 햇살 가속 · 시제품용 1초 데모 광고예요</div>
       </div>
     </div>
   </main>
 
   <footer id="controls">
     <button type="button" class="action-btn worker" id="btnWorker">
-      <span class="act-title">일개미 +1</span>
-      <span class="act-count" id="workerCount">🐜 0/12</span>
+      <span class="act-title">🐜 일개미 +1</span>
+      <span class="act-count" id="workerCount">🐜 0/6</span>
       <span class="act-sub" id="workerSub">🍬 18</span>
     </button>
     <button type="button" class="action-btn soldier" id="btnSoldier">
-      <span class="act-title">병정개미 +1</span>
-      <span class="act-count" id="soldierCount">⚔️ 0/3</span>
+      <span class="act-title">⚔️ 병정개미 +1</span>
+      <span class="act-count" id="soldierCount">⚔️ 0/2</span>
       <span class="act-sub" id="soldierSub">🍬 28</span>
-    </button>
-    <button type="button" class="action-btn rush" id="btnRush">
-      <span class="act-title">햇살 러시</span>
-      <span class="act-count" id="rushCount">⚡ 2/2</span>
-      <span class="act-sub" id="rushSub">3초 피버</span>
     </button>
   </footer>
 </div>
@@ -557,14 +543,15 @@
 <!-- 시작 모달 -->
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <div class="kicker">🎨 르누아르 햇살 정원 · v0.3</div>
+    <div class="kicker">🎨 르누아르 햇살 정원 · v0.4</div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">시간과 손 속도를 골라 즐기는 1:1 AI 대결</p>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
     <div class="tips">
       <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 내 개미들이 줄지어 운반해요</span></div>
-      <div class="tip"><span class="tip-ico">🐜</span><span><b>일개미 · ⚔️ 병정개미 · ⚡ 햇살 러시</b> 버튼 딱 3개</span></div>
+      <div class="tip"><span class="tip-ico">🐜</span><span><b>🐜 일개미 · ⚔️ 병정개미</b> 버튼 딱 2개</span></div>
       <div class="tip"><span class="tip-ico">🏆</span><span>시간이 끝났을 때 <b>점수가 높으면 승리!</b></span></div>
+      <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up!</b><br>광고 보고 햇살 가속 · 3분마다 · 30점 이내면 자동 종료</span></div>
     </div>
     <div class="speed-head">⏱️ 시간 선택 · 길수록 개미집이 늘어나요</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
@@ -672,8 +659,8 @@
   const CFG = {
     START_SUGAR: 30,
     START_WORKERS: 2,
-    MAX_WORKERS_PER_HILL: 12,
-    MAX_SOLDIERS_PER_HILL: 3,
+    MAX_WORKERS_PER_HILL: 6,
+    MAX_SOLDIERS_PER_HILL: 2,
     WORKER_SPEED: 78,
     SOLDIER_SPEED: 82,
     SOLDIER_RANGE: 95,
@@ -681,14 +668,14 @@
     WORKER_STEP: 4,
     SOLDIER_COST: 28,
     SOLDIER_STEP: 6,
-    RUSH_MAX: 2,
-    RUSH_DURATION: 3,
-    RUSH_COOLDOWN: 3,
-    RUSH_MULT: 1.65,
-    SUPPORT_GAP: 30,
+    SUPPORT_GAP_SHORT: 100,
+    SUPPORT_GAP_LONG: 200,
+    SUPPORT_HIDE: 30,
     SUPPORT_AD_TIME: 1.0,
-    SUPPORT_WORKERS: 3,
-    SUPPORT_SOLDIERS: 2,
+    SUPPORT_COOLDOWN: 180,
+    SUPPORT_RUSH_MULT: 1.75,
+    SUPPORT_RUSH_MAX: 8,
+    SUPPORT_RUSH_STOP_GAP: 30,
     SOLDIER_HIT_DIST: 21,
     ANTHILL_CLEAR: 104,
     TOP_PAD: 112,
@@ -696,9 +683,9 @@
   };
 
   const SPEEDS = {
-    easy:   { label: "여유롭게", playerMul: 0.92, aiBase: 0.68 },
-    normal: { label: "보통",     playerMul: 1.00, aiBase: 0.84 },
-    fast:   { label: "빠르게",   playerMul: 1.10, aiBase: 0.98 }
+    easy:   { label: "여유롭게", playerMul: 0.92, aiBase: 0.92 },
+    normal: { label: "보통",     playerMul: 1.00, aiBase: 0.98 },
+    fast:   { label: "빠르게",   playerMul: 1.10, aiBase: 1.08 }
   };
 
   const FOOD_SPEC = {
@@ -735,7 +722,6 @@
   const ctx = canvas.getContext("2d");
   const timerPill = $("timerPill");
   const timerText = $("timerText");
-  const feverTag = $("feverTag");
   const durationBadge = $("durationBadge");
   const pauseBtn = $("pauseBtn");
   const restartBtn = $("restartBtn");
@@ -747,14 +733,14 @@
   const tapHint = $("tapHint");
   const btnWorker = $("btnWorker");
   const btnSoldier = $("btnSoldier");
-  const btnRush = $("btnRush");
   const workerCount = $("workerCount");
   const soldierCount = $("soldierCount");
-  const rushCount = $("rushCount");
   const workerSub = $("workerSub");
   const soldierSub = $("soldierSub");
-  const rushSub = $("rushSub");
   const supportBtn = $("supportBtn");
+  const supSubGap = $("supSubGap");
+  const adRuleGap = $("adRuleGap");
+  const tipSupportGap = $("tipSupportGap");
   const adOverlay = $("adOverlay");
   const adBarFill = $("adBarFill");
   const toastEl = $("toast");
@@ -797,11 +783,10 @@
     aiScore: 0,
     playerSugar: CFG.START_SUGAR,
     aiSugar: CFG.START_SUGAR,
-    rushUsed: 0,
-    rushLeft: 0,
-    rushCd: 0,
-    supportUsed: false,
+    supportUses: 0,
+    supportCd: 0,
     supportUnlocked: false,
+    supportRushLeft: 0,
     adLeft: 0,
     best: { key: null, value: 0, prev: 0, isNew: false },
     flagFoodId: null,
@@ -813,7 +798,6 @@
     regularSpawnTimer: 0.5,
     bigTimer: 7,
     spawnHold: false,
-    aiThinkTimer: 0.9,
     uiSyncTimer: 0,
     simSilent: false,
     shake: 0,
@@ -916,6 +900,7 @@
     return DURATIONS[0];
   }
   function hillCount() { return durationInfo(state.selectedDuration).hills; }
+  function supportGap() { return durationInfo(state.selectedDuration).sec <= 120 ? CFG.SUPPORT_GAP_SHORT : CFG.SUPPORT_GAP_LONG; }
   function hillCfg() { return HILL_CFG[hillCount()]; }
   function maxWorkers() { return CFG.MAX_WORKERS_PER_HILL * hillCount(); }
   function maxSoldiers() { return CFG.MAX_SOLDIERS_PER_HILL * hillCount(); }
@@ -1257,8 +1242,9 @@
     state.elapsed = 0; state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
     state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
-    state.rushLeft = 0; state.rushCd = 0; state.rushUsed = 0;
-    state.supportUsed = false; state.supportUnlocked = false; state.adLeft = 0;
+    state.supportUses = 0; state.supportCd = 0; state.supportUnlocked = false; state.supportRushLeft = 0; state.adLeft = 0;
+    state.workerBought.player = 0; state.workerBought.ai = 0;
+    state.soldierBought.player = 0; state.soldierBought.ai = 0;
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = 0;
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = 0;
@@ -1290,8 +1276,7 @@
     state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
     state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
-    state.rushLeft = 0; state.rushCd = 0; state.rushUsed = 0;
-    state.supportUsed = false; state.supportUnlocked = false; state.adLeft = 0;
+    state.supportUses = 0; state.supportCd = 0; state.supportUnlocked = false; state.supportRushLeft = 0; state.adLeft = 0;
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     state.flagFoodId = null;
     state.workerBought.player = 0; state.workerBought.ai = 0;
@@ -1304,18 +1289,19 @@
     state.regularSpawnTimer = 0.4;
     state.spawnHold = false;
     state.bigTimer = hc.bigFirstMin + Math.random() * hc.bigFirstRange;
-    state.aiThinkTimer = 0.9;
     state.uiSyncTimer = 0;
     state.simSilent = false;
     state.best = { key: null, value: 0, prev: 0, isNew: false };
     ants.length = 0; foods.length = 0; particles.length = 0; floaters.length = 0;
 
     spawnInitialFoods(hc);
-    const startW = CFG.START_WORKERS + (hillCount() - 1);
+    const startW = startWorkerCount();
     for (let i = 0; i < startW; i++) {
       spawnAnt("player", "worker", false);
       spawnAnt("ai", "worker", false);
     }
+    // AI preemptive +1 lead: starts one ant ahead of the player's normal ants (within caps)
+    reinforceAI("worker", false);
 
     startModal.classList.add("hidden");
     resultModal.classList.add("hidden");
@@ -1364,40 +1350,51 @@
     const diff = state.playerScore - state.aiScore; // + = player leads
     let f;
     if (diff >= 0) f = 1 + Math.min(0.20, diff / 130);
-    else f = Math.max(0.66, 1 + diff / 80);
-    if (state.timeLeft <= 30 && diff < -5) f = Math.min(f, 0.68);
+    else f = Math.max(0.80, 1 + diff / 100);
+    if (state.timeLeft <= 30 && diff < -5) f = Math.min(f, 0.82);
     return f;
   }
 
   function antSpeed(a) {
     if (a.side === "player") {
       let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEEDS[state.selectedSpeed].playerMul;
-      if (state.rushLeft > 0) sp *= CFG.RUSH_MULT;
+      if (state.supportRushLeft > 0) sp *= CFG.SUPPORT_RUSH_MULT;
       return sp;
     }
-    let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEEDS[state.selectedSpeed].aiBase * aiRubberFactor();
-    if (state.rushLeft > 0) sp *= CFG.RUSH_MULT;
-    return sp;
+    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEEDS[state.selectedSpeed].aiBase * aiRubberFactor();
   }
 
   function pickFoodFor(ant) {
-    let best = null, bestScore = Infinity;
+    let best = null;
+    let bestScore = ant.side === "ai" ? -Infinity : Infinity;
     for (let i = 0; i < foods.length; i++) {
       const f = foods[i];
       if (f.remaining <= 0) continue;
-      let score = Math.hypot(f.x - ant.x, f.y - ant.y);
-      if (f.isDropped) score -= 30;
-      // both sides favor valuable fruit; the AI chases the big fruit harder
-      if (ant.side === "ai") score -= foodValueOf(f) * 0.90;
-      else score -= foodValueOf(f) * 0.55;
+      const d = Math.max(1, Math.hypot(f.x - ant.x, f.y - ant.y));
       let crowd = 0;
       for (let j = 0; j < ants.length; j++) {
         const o = ants[j];
         if (o === ant || o.side !== ant.side || o.role !== "worker") continue;
         if (o.targetFoodId === f.id && o.state !== "return") crowd++;
       }
-      score += crowd * 22;
-      if (score < bestScore) { bestScore = score; best = f; }
+      if (ant.side === "ai") {
+        // AI picks by (score / distance) efficiency, actively contesting valuable big fruit
+        const ft = f.isDropped ? f.origType : f.type;
+        let eff = foodValueOf(f) / Math.max(30, d);
+        if (ft === "watermelon") eff *= 1.45;
+        else if (ft === "melon") eff *= 1.30;
+        else if (ft === "apple") eff *= 1.14;
+        if (f.isDropped) eff *= 1.18;
+        eff /= (1 + crowd * 0.85);
+        if (eff > bestScore) { bestScore = eff; best = f; }
+      } else {
+        let score = d;
+        if (f.isDropped) score -= 30;
+        // player workers also favor valuable fruit
+        score -= foodValueOf(f) * 0.55;
+        score += crowd * 22;
+        if (score < bestScore) { bestScore = score; best = f; }
+      }
     }
     ant.targetFoodId = best ? best.id : null;
     ant.retarget = 0.8 + Math.random() * 0.6;
@@ -1633,43 +1630,24 @@
     }
   }
 
-  function aiThink() {
-    const diff = state.playerScore - state.aiScore;
-    let interval = 1.05 + Math.random() * 0.4;
-    if (diff < -15) interval += 1.0;
-    else if (diff > 15) interval -= 0.25;
-    state.aiThinkTimer = Math.max(0.45, interval);
-
-    const wMax = maxWorkers(), sMax = maxSoldiers();
-    const w = countAnts("ai", "worker"), s = countAnts("ai", "soldier"), total = w + s;
-    if (total >= maxTotal()) return;
-    const wCost = workerCost("ai"), sCost = soldierCost("ai");
-    const targetW = Math.min(wMax, 3 + Math.floor(state.elapsed / 14));
-    const targetS = Math.min(sMax, Math.floor(state.elapsed / 55) + (countAnts("player", "soldier") > 0 ? 1 : 0));
-    const relaxed = diff < -15 ? 40 : 0;
-    const sugar = state.aiSugar;
-
-    if (w < targetW && w < wMax && sugar >= wCost + relaxed) {
-      buyAI("worker"); return;
+  function startWorkerCount() { return CFG.START_WORKERS + (hillCount() - 1); }
+  // Normal ants the player owns: initial workers + normal reinforcements (emergency support bonus ants excluded)
+  function playerNormalTotal() { return startWorkerCount() + state.workerBought.player + state.soldierBought.player; }
+  // AI follows the player's normal reinforcements with a preemptive +1 ant lead, fitted within the caps.
+  // Emergency support bonus ants are not counted, so the AI never follows them.
+  function reinforceAI(preferRole, animate) {
+    let added = 0;
+    const target = Math.min(maxTotal(), playerNormalTotal() + 1);
+    while (countSide("ai") < target && countSide("ai") < maxTotal()) {
+      let role = preferRole === "soldier" ? "soldier" : "worker";
+      if (countAnts("ai", role) >= (role === "soldier" ? maxSoldiers() : maxWorkers())) {
+        role = role === "soldier" ? "worker" : "soldier";
+      }
+      if (countAnts("ai", role) >= (role === "soldier" ? maxSoldiers() : maxWorkers())) break;
+      spawnAnt("ai", role, animate !== false);
+      added++;
     }
-    if (s < targetS && s < sMax && sugar >= sCost + relaxed) {
-      buyAI("soldier"); return;
-    }
-  }
-
-  function buyAI(role) {
-    if (state.aiSugar < (role === "worker" ? workerCost("ai") : soldierCost("ai"))) return false;
-    if (role === "worker") {
-      if (countAnts("ai", "worker") >= maxWorkers() || countSide("ai") >= maxTotal()) return false;
-      state.aiSugar -= workerCost("ai");
-      state.workerBought.ai++;
-    } else {
-      if (countAnts("ai", "soldier") >= maxSoldiers() || countSide("ai") >= maxTotal()) return false;
-      state.aiSugar -= soldierCost("ai");
-      state.soldierBought.ai++;
-    }
-    spawnAnt("ai", role, false);
-    return true;
+    return added;
   }
 
   function updateGame(dt) {
@@ -1685,27 +1663,24 @@
       endGame();
       return;
     }
-    if (state.rushLeft > 0) {
-      state.rushLeft = Math.max(0, state.rushLeft - dt);
-      if (state.rushLeft <= 0) state.rushCd = CFG.RUSH_COOLDOWN;
-    } else if (state.rushCd > 0) {
-      state.rushCd = Math.max(0, state.rushCd - dt);
+    // emergency chase rush: player-only speed boost, turns off the moment the gap closes to <= 30 points
+    if (state.supportRushLeft > 0) {
+      if (state.aiScore - state.playerScore <= CFG.SUPPORT_RUSH_STOP_GAP) state.supportRushLeft = 0;
+      else state.supportRushLeft = Math.max(0, state.supportRushLeft - dt);
     }
+    if (state.supportCd > 0) state.supportCd = Math.max(0, state.supportCd - dt);
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = Math.max(0, state.hillsP[i].pulse - dt * 2.2);
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
 
     updateSpawns(dt);
 
-    state.aiThinkTimer -= dt;
-    if (state.aiThinkTimer <= 0) aiThink();
-
     for (let i = 0; i < ants.length; i++) updateAnt(ants[i], dt);
 
-    if (state.rushLeft > 0 && !state.simSilent) {
+    if (state.supportRushLeft > 0 && !state.simSilent) {
       for (let i = 0; i < ants.length; i++) {
         const a = ants[i];
-        if (Math.random() < dt * 5) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
+        if (a.side === "player" && Math.random() < dt * 6) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
       }
     }
 
@@ -1713,10 +1688,9 @@
 
     if (state.flagFoodId != null && !getFood(state.flagFoodId)) state.flagFoodId = null;
 
-    // emergency support unlocks once the AI leads by SUPPORT_GAP (stays available until used)
-    if (!state.supportUsed && !state.supportUnlocked && state.aiScore - state.playerScore >= CFG.SUPPORT_GAP) {
-      state.supportUnlocked = true;
-    }
+    // emergency booster shows while the AI leads by the duration's threshold (1·2분 100 / 4분 이상 200),
+    // hides once the gap narrows below SUPPORT_HIDE, and stays hidden during the 180s cooldown after a use
+    updateSupportGate();
 
     if (!state.simSilent) {
       state.uiSyncTimer -= dt;
@@ -1726,6 +1700,13 @@
         syncButtons();
       }
     }
+  }
+
+  function updateSupportGate() {
+    if (state.adLeft > 0 || state.supportRushLeft > 0 || state.supportCd > 0) { state.supportUnlocked = false; return; }
+    const gap = state.aiScore - state.playerScore;
+    if (!state.supportUnlocked && gap >= supportGap()) state.supportUnlocked = true;
+    else if (state.supportUnlocked && gap < CFG.SUPPORT_HIDE) state.supportUnlocked = false;
   }
 
   function updateIdle(dt) {
@@ -1881,7 +1862,7 @@
   }, { passive: false });
 
   function startSupportAd() {
-    if (state.phase !== "playing" || state.supportUsed || state.adLeft > 0) return;
+    if (state.phase !== "playing" || state.adLeft > 0 || state.supportCd > 0 || state.supportRushLeft > 0 || !state.supportUnlocked) return;
     state.adLeft = CFG.SUPPORT_AD_TIME;
     adOverlay.classList.remove("hidden");
     adBarFill.style.animation = "none";
@@ -1892,17 +1873,16 @@
 
   function completeSupport() {
     adOverlay.classList.add("hidden");
-    state.supportUsed = true;
-    let aw = 0, as = 0;
-    const wCap = maxWorkers(), sCap = maxSoldiers(), tCap = maxTotal();
-    for (let i = 0; i < CFG.SUPPORT_WORKERS; i++) {
-      if (countAnts("player", "worker") < wCap && countSide("player") < tCap) { spawnAnt("player", "worker", true); aw++; }
+    state.supportUses++;
+    state.supportCd = CFG.SUPPORT_COOLDOWN;
+    state.supportUnlocked = false;
+    state.supportRushLeft = CFG.SUPPORT_RUSH_MAX;
+    addFloater("⚡ Rise Up!", state.vw / 2, state.vh * 0.42, "#A86B08", 1.2, 17);
+    for (let i = 0; i < state.hillsP.length; i++) addRing(state.hillsP[i].x, state.hillsP[i].y, "#FFD76E");
+    for (let i = 0; i < ants.length; i++) {
+      if (ants[i].side === "player") addBurst(ants[i].x, ants[i].y, 3, "#FFE48A");
     }
-    for (let i = 0; i < CFG.SUPPORT_SOLDIERS; i++) {
-      if (countAnts("player", "soldier") < sCap && countSide("player") < tCap) { spawnAnt("player", "soldier", true); as++; }
-    }
-    addFloater("📺 긴급 지원!", state.vw / 2, state.vh * 0.42, "#1E6B3A", 1.2, 17);
-    toast("📺 긴급 지원 도착! 🐜 +" + aw + " · ⚔️ +" + as);
+    toast("⚡ Rise Up! 광고 보고 햇살 가속 · 30점 이내면 자동 종료");
     syncHud(); syncButtons();
   }
 
@@ -1923,6 +1903,8 @@
       state.stats.purchases++;
       const nh = hillOf("player", na.homeHill);
       addFloater("🐜 +1", nh.x, nh.y - 70, "#BF3E2D", 0.9, 14);
+      // AI answers the normal reinforcement immediately, staying +1 ant ahead within caps
+      reinforceAI("worker");
       syncHud(); syncButtons();
       return;
     }
@@ -1938,24 +1920,9 @@
       state.stats.purchases++;
       const nh = hillOf("player", na.homeHill);
       addFloater("⚔️ +1", nh.x, nh.y - 70, "#BF3E2D", 0.9, 14);
+      reinforceAI("soldier");
       syncHud(); syncButtons();
       return;
-    }
-
-    if (act === "rush") {
-      const remaining = CFG.RUSH_MAX - state.rushUsed;
-      if (remaining <= 0) { toast("⚡ 햇살 러시는 한 판에 " + CFG.RUSH_MAX + "번까지예요!"); doShakeBtn(btnRush); return; }
-      if (state.rushLeft > 0) { toast("🔥 이미 피버 타임 중이에요!"); return; }
-      if (state.rushCd > 0) { toast("⏳ " + Math.ceil(state.rushCd) + "초 뒤에 다시 쓸 수 있어요!"); doShakeBtn(btnRush); return; }
-      state.rushUsed++;
-      state.rushLeft = CFG.RUSH_DURATION;
-      state.rushCd = 0;
-      state.stats.purchases++;
-      addFloater("⚡ 피버 타임!", state.vw / 2, state.vh * 0.42, "#A86B08", 1.1, 17);
-      for (let i = 0; i < state.hillsP.length; i++) addRing(state.hillsP[i].x, state.hillsP[i].y, "#FFD76E");
-      for (let i = 0; i < ants.length; i++) addBurst(ants[i].x, ants[i].y, 3, "#FFE48A");
-      toast("⚡ 햇살 러시! 3초 동안 모두 빨라져요!");
-      syncHud(); syncButtons();
     }
   }
 
@@ -2038,6 +2005,13 @@
     syncHud();
     syncButtons();
   }
+  function syncSupportCopy() {
+    const g = supportGap() + "점";
+    supSubGap.textContent = g + " 뒤질 때 · 3분마다";
+    adRuleGap.textContent = "⏱️ " + g + " 이상 뒤질 때 3분마다 사용";
+    tipSupportGap.textContent = g;
+    supportBtn.setAttribute("aria-label", "Rise Up!: " + g + " 이상 뒤질 때 3분마다 사용, 광고 보고 햇살 가속, AI와 30점 이내로 근접하면 자동 종료");
+  }
   function syncDurationUI() {
     const dur = durationInfo(state.selectedDuration);
     for (let i = 0; i < durBtns.length; i++) {
@@ -2048,6 +2022,7 @@
     }
     durationBadge.textContent = "⏱️ " + dur.label;
     startBtn.textContent = "▶ " + dur.label + " 시작";
+    syncSupportCopy();
     if (state.phase === "idle") state.timeLeft = dur.sec;
   }
   function fmtTime(sec) {
@@ -2060,11 +2035,10 @@
     const str = fmtTime(state.timeLeft);
     if (timerText.textContent !== str) timerText.textContent = str;
     const playing = state.phase === "playing";
-    const fever = playing && state.rushLeft > 0;
-    timerPill.classList.toggle("urgent", playing && state.timeLeft <= 15.5 && !fever);
-    timerPill.classList.toggle("fever", fever);
-    feverTag.classList.toggle("hidden", !fever);
-    stage.classList.toggle("fever", fever);
+    const chasing = playing && state.supportRushLeft > 0;
+    timerPill.classList.toggle("urgent", playing && state.timeLeft <= 15.5 && !chasing);
+    timerPill.classList.toggle("rush", chasing);
+    stage.classList.toggle("rush", chasing);
     if (playerScoreEl.textContent !== String(state.playerScore)) playerScoreEl.textContent = String(state.playerScore);
     if (aiScoreEl.textContent !== String(state.aiScore)) aiScoreEl.textContent = String(state.aiScore);
     const sTxt = "🍬 " + state.playerSugar;
@@ -2102,29 +2076,7 @@
     btnSoldier.classList.toggle("ready", playing && !sCant);
     soldierSub.textContent = sMaxed ? "가득 참" : "🍬 " + sCost;
 
-    const remaining = CFG.RUSH_MAX - state.rushUsed;
-    if (state.rushLeft > 0) {
-      btnRush.classList.remove("cooling", "cant", "spent");
-      btnRush.classList.add("active");
-      rushCount.textContent = "🔥 " + remaining + "/" + CFG.RUSH_MAX;
-      rushSub.textContent = "✨ " + state.rushLeft.toFixed(1) + "초";
-    } else if (remaining <= 0) {
-      btnRush.classList.remove("active", "cooling", "cant");
-      btnRush.classList.add("spent");
-      rushCount.textContent = "⚡ 소진";
-      rushSub.textContent = "모두 사용";
-    } else if (state.rushCd > 0) {
-      btnRush.classList.remove("active", "cant", "spent");
-      btnRush.classList.add("cooling");
-      rushCount.textContent = "⚡ " + remaining + "/" + CFG.RUSH_MAX;
-      rushSub.textContent = "⏳ " + Math.ceil(state.rushCd) + "초 후";
-    } else {
-      btnRush.classList.remove("active", "cooling", "spent", "cant");
-      rushCount.textContent = "⚡ " + remaining + "/" + CFG.RUSH_MAX;
-      rushSub.textContent = "3초 피버";
-    }
-
-    const showSup = playing && !state.supportUsed && state.adLeft <= 0 && state.supportUnlocked;
+    const showSup = playing && state.adLeft <= 0 && state.supportCd <= 0 && state.supportRushLeft <= 0 && state.supportUnlocked;
     supportBtn.classList.toggle("hidden", !showSup);
     if (state.adLeft > 0) adOverlay.classList.remove("hidden");
     else adOverlay.classList.add("hidden");
@@ -2585,8 +2537,8 @@
     // shadow
     g.fillStyle = "rgba(42,54,24,0.22)";
     g.beginPath(); g.ellipse(0, 3 * big, 8.5 * big, 3.6 * big, 0, 0, Math.PI * 2); g.fill();
-    // rush golden glow
-    if (state.rushLeft > 0 && state.phase === "playing") {
+    // emergency chase rush: golden glow on player ants only
+    if (a.side === "player" && state.supportRushLeft > 0 && state.phase === "playing") {
       if (state.moteSprite) {
         g.globalAlpha = 0.5 + Math.sin(t * 10 + a.id) * 0.14;
         g.drawImage(state.moteSprite, -17 * big, -17 * big, 34 * big, 34 * big);
@@ -2697,13 +2649,11 @@
     if (state.shake > 0.2 && state.phase === "playing") {
       ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
     }
-    if (state.rushLeft > 0 && state.phase === "playing") {
+    if (state.supportRushLeft > 0 && state.phase === "playing") {
       const rg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.72);
-      rg.addColorStop(0, "rgba(255,214,90,0.26)");
+      rg.addColorStop(0, "rgba(255,214,90,0.16)");
       rg.addColorStop(1, "rgba(255,214,90,0.02)");
       ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255,190,50,0.07)";
       ctx.fillRect(0, 0, w, h);
     }
     for (let i = 0; i < state.hillsA.length; i++) drawAnthill(ctx, state.hillsA[i], t, "ai");
@@ -2741,8 +2691,10 @@
   /* ───────────────────────── Test / debug hooks ───────────────────────── */
   function snapshot() {
     const dur = durationInfo(state.selectedDuration);
+    const normalTotal = playerNormalTotal();
+    const aiTotal = countSide("ai");
     return {
-      version: "v0.3",
+      version: "v0.4",
       phase: state.phase,
       speed: state.selectedSpeed,
       duration: state.selectedDuration,
@@ -2762,21 +2714,35 @@
         soldiers: countAnts("player", "soldier"), soldiersMax: maxSoldiers(),
         totalMax: maxTotal()
       },
+      balance: {
+        startWorkers: startWorkerCount(),
+        playerNormalTotal: normalTotal,
+        playerTotal: countSide("player"),
+        aiTotal: aiTotal,
+        aiLead: aiTotal - normalTotal,
+        aiFollows: aiTotal - normalTotal
+      },
       hills: {
         player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y) }; }),
         ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y) }; })
       },
       foodTarget: hillCfg().regularTarget,
-      rushUsed: state.rushUsed,
-      rushMax: CFG.RUSH_MAX,
-      rushLeft: +state.rushLeft.toFixed(2),
-      rushCd: +state.rushCd.toFixed(2),
       support: {
-        used: state.supportUsed,
+        uses: state.supportUses,
         unlocked: state.supportUnlocked,
         adLeft: +state.adLeft.toFixed(2),
         visible: !supportBtn.classList.contains("hidden"),
-        gap: CFG.SUPPORT_GAP
+        gap: supportGap(),
+        gapShort: CFG.SUPPORT_GAP_SHORT,
+        gapLong: CFG.SUPPORT_GAP_LONG,
+        hideGap: CFG.SUPPORT_HIDE,
+        cooldown: +state.supportCd.toFixed(2),
+        cooldownMax: CFG.SUPPORT_COOLDOWN,
+        rushLeft: +state.supportRushLeft.toFixed(2),
+        rushMax: CFG.SUPPORT_RUSH_MAX,
+        rushMult: CFG.SUPPORT_RUSH_MULT,
+        stopGap: CFG.SUPPORT_RUSH_STOP_GAP,
+        gapNow: state.aiScore - state.playerScore
       },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
@@ -2787,15 +2753,17 @@
         durationBadge: durationBadge.textContent,
         workerCount: workerCount.textContent,
         soldierCount: soldierCount.textContent,
-        rushCount: rushCount.textContent,
-        rushSub: rushSub.textContent,
+        workerSub: workerSub.textContent,
+        soldierSub: soldierSub.textContent,
         workerReady: btnWorker.classList.contains("ready"),
         soldierReady: btnSoldier.classList.contains("ready"),
         workerCant: btnWorker.classList.contains("cant"),
         soldierCant: btnSoldier.classList.contains("cant"),
-        feverClass: stage.classList.contains("fever"),
-        timerFever: timerPill.classList.contains("fever"),
         supportHidden: supportBtn.classList.contains("hidden"),
+        supportTitle: supportBtn.querySelector(".sup-title").textContent,
+        supportSub: Array.prototype.map.call(supportBtn.querySelectorAll(".sup-sub"), function (e) { return e.textContent; }).join(" / "),
+        timerRush: timerPill.classList.contains("rush"),
+        stageRush: stage.classList.contains("rush"),
         adOpen: !adOverlay.classList.contains("hidden")
       },
       flagFoodId: state.flagFoodId,
@@ -2841,7 +2809,7 @@
   }
 
   window.__antWars = {
-    version: "v0.3",
+    version: "v0.4",
     state: snapshot,
     selectSpeed: setSpeed,
     selectDuration: setDuration,
@@ -2854,6 +2822,7 @@
     setScores: function (p, a) {
       if (p != null) state.playerScore = Math.max(0, Math.floor(p));
       if (a != null) state.aiScore = Math.max(0, Math.floor(a));
+      updateSupportGate();
       syncHud(); syncButtons();
       return snapshot();
     },
@@ -2887,7 +2856,7 @@
     layout: function () {
       const r = stage.getBoundingClientRect();
       const c = canvas.getBoundingClientRect();
-      const btns = [btnWorker, btnSoldier, btnRush].map(function (b) {
+      const btns = [btnWorker, btnSoldier].map(function (b) {
         const br = b.getBoundingClientRect();
         return { id: b.id, x: br.x, y: br.y, w: br.width, h: br.height, bottom: br.bottom, right: br.right };
       });
@@ -2924,7 +2893,6 @@
   });
   btnWorker.addEventListener("click", function () { performBuy("worker"); });
   btnSoldier.addEventListener("click", function () { performBuy("soldier"); });
-  btnRush.addEventListener("click", function () { performBuy("rush"); });
   supportBtn.addEventListener("click", function () { startSupportAd(); });
   pauseBtn.addEventListener("click", function () { togglePause(); });
   restartBtn.addEventListener("click", function () {
