@@ -331,33 +331,9 @@
   .tip { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; color: #5A432A; }
   .tip b { font-weight: 800; color: #44301C; }
   .tip-ico { flex: 0 0 22px; text-align: center; font-size: 16px; line-height: 1; }
-  .speed-head {
+  .pick-head {
     font-family: var(--font-title); font-size: 13.5px; color: #5B4328;
     margin-bottom: 5px;
-  }
-  .speed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-  .speed-btn {
-    position: relative; min-height: 68px; min-width: 0; padding: 5px 2px;
-    border-radius: 16px; border: 2px solid #E4CC9E; background: #FFF9EC;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    cursor: pointer; color: #4B3724; box-shadow: 0 2px 0 rgba(150,115,60,0.18);
-    transition: transform .08s, border-color .15s, background .15s, box-shadow .15s;
-  }
-  .speed-btn:active { transform: scale(0.97); }
-  .speed-btn .sp-emoji { font-size: 21px; line-height: 1.1; }
-  .speed-btn .sp-name { font-family: var(--font-title); font-size: 14px; line-height: 1.15; }
-  .speed-btn .sp-sub { font-size: 10px; color: #7D684B; font-weight: 700; white-space: nowrap; }
-  .speed-btn.selected {
-    border-color: #D2533F;
-    background: linear-gradient(180deg, #FFF4E8, #FFE3D3);
-    box-shadow: 0 3px 0 rgba(180,70,50,0.28), inset 0 0 0 1px rgba(255,255,255,0.7);
-  }
-  .speed-btn.selected::after {
-    content: "✓"; position: absolute; right: 6px; top: 5px;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: #D2533F; color: #FFFDF5;
-    font-size: 11px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
   }
   .dur-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px; }
   .dur-btn {
@@ -460,8 +436,6 @@
   @media (max-height: 700px) {
     .card { padding-top: 12px; padding-bottom: 11px; }
     .tips { gap: 4px; padding: 7px 9px; margin-bottom: 8px; }
-    .speed-btn { min-height: 60px; }
-    .speed-grid { margin-bottom: 9px; }
     .dur-btn { min-height: 44px; }
     .dur-grid { margin-bottom: 9px; }
     .action-btn { min-height: 62px; }
@@ -545,7 +519,7 @@
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
     <div class="kicker">🎨 르누아르 햇살 정원 · v0.4</div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
-    <p class="subtitle">시간과 손 속도를 골라 즐기는 1:1 AI 대결</p>
+    <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
     <div class="tips">
       <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 내 개미들이 줄지어 운반해요</span></div>
@@ -553,7 +527,7 @@
       <div class="tip"><span class="tip-ico">🏆</span><span>시간이 끝났을 때 <b>점수가 높으면 승리!</b></span></div>
       <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up!</b><br>광고 보고 햇살 가속 · 3분마다 · 30점 이내면 자동 종료</span></div>
     </div>
-    <div class="speed-head">⏱️ 시간 선택 · 길수록 개미집이 늘어나요</div>
+    <div class="pick-head">⏱️ 시간 선택 · 길수록 개미집이 늘어나요</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
       <button type="button" class="dur-btn selected" data-duration="60" aria-pressed="true">
         <span class="d-name">1분</span><span class="d-sub">개미집 1개</span>
@@ -572,18 +546,6 @@
       </button>
       <button type="button" class="dur-btn" data-duration="600" aria-pressed="false">
         <span class="d-name">10분</span><span class="d-sub">개미집 3개</span>
-      </button>
-    </div>
-    <div class="speed-head">🐾 오늘의 손 속도에 맞게 골라 주세요</div>
-    <div class="speed-grid" role="group" aria-label="속도 선택">
-      <button type="button" class="speed-btn" data-speed="easy" aria-pressed="false">
-        <span class="sp-emoji">🐢</span><span class="sp-name">여유롭게</span><span class="sp-sub">느긋한 템포</span>
-      </button>
-      <button type="button" class="speed-btn selected" data-speed="normal" aria-pressed="true">
-        <span class="sp-emoji">🐇</span><span class="sp-name">보통</span><span class="sp-sub">표준 템포</span>
-      </button>
-      <button type="button" class="speed-btn" data-speed="fast" aria-pressed="false">
-        <span class="sp-emoji">⚡</span><span class="sp-name">빠르게</span><span class="sp-sub">빠른 전개</span>
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 1분 시작</button>
@@ -633,7 +595,7 @@
     </div>
     <div class="res-actions">
       <button type="button" id="retryBtn" class="primary-btn">🔄 다시 도전</button>
-      <button type="button" id="resultSpeedBtn" class="ghost-btn">⏱️ 시간·속도 선택</button>
+      <button type="button" id="resultTimeBtn" class="ghost-btn">⏱️ 시간 선택</button>
     </div>
   </div>
 </div>
@@ -682,11 +644,8 @@
     BOT_PAD: 112
   };
 
-  const SPEEDS = {
-    easy:   { label: "여유롭게", playerMul: 0.92, aiBase: 0.92 },
-    normal: { label: "보통",     playerMul: 1.00, aiBase: 0.98 },
-    fast:   { label: "빠르게",   playerMul: 1.10, aiBase: 1.08 }
-  };
+  // 템포는 normal 하나로 고정 (playerMul 1.00 · aiBase 0.98)
+  const SPEED = { playerMul: 1.00, aiBase: 0.98 };
 
   const FOOD_SPEC = {
     tomato:     { value: 10,  biteValue: 5,  baseR: 13, big: false },
@@ -746,7 +705,6 @@
   const toastEl = $("toast");
   const startModal = $("startModal");
   const startBtn = $("startBtn");
-  const speedBtns = Array.prototype.slice.call(document.querySelectorAll(".speed-btn"));
   const durBtns = Array.prototype.slice.call(document.querySelectorAll(".dur-btn"));
   const pauseOverlay = $("pauseOverlay");
   const pauseInfo = $("pauseInfo");
@@ -764,12 +722,11 @@
   const resBest = $("resBest");
   const resNewRecord = $("resNewRecord");
   const retryBtn = $("retryBtn");
-  const resultSpeedBtn = $("resultSpeedBtn");
+  const resultTimeBtn = $("resultTimeBtn");
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
     phase: "idle", // idle | playing | paused | result
-    selectedSpeed: "normal",
     selectedDuration: 60,
     vw: 412,
     vh: 600,
@@ -1265,11 +1222,7 @@
     syncButtons();
   }
 
-  function startGame(mode, isRestart) {
-    if (mode && SPEEDS[mode]) {
-      state.selectedSpeed = mode;
-      saveSpeed();
-    }
+  function startGame(isRestart) {
     layoutHills();
     state.phase = "playing";
     state.elapsed = 0;
@@ -1310,13 +1263,12 @@
     supportBtn.classList.add("hidden");
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
-    syncSpeedUI();
     syncDurationUI();
     syncHud();
     syncButtons();
     showTapHint();
     const dur = durationInfo(state.selectedDuration);
-    toast(isRestart ? "🔄 처음부터 다시 시작!" : "🐜 " + dur.label + " · " + SPEEDS[state.selectedSpeed].label + " 속도로 시작!");
+    toast(isRestart ? "🔄 처음부터 다시 시작!" : "🐜 " + dur.label + " 대결 시작!");
   }
 
   function endGame() {
@@ -1332,7 +1284,7 @@
     syncButtons();
   }
 
-  function backToSpeedSelect() {
+  function backToTimeSelect() {
     resultModal.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     startModal.classList.remove("hidden");
@@ -1340,7 +1292,6 @@
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
     setupIdleScene();
-    syncSpeedUI();
     syncHud();
     syncButtons();
   }
@@ -1357,11 +1308,11 @@
 
   function antSpeed(a) {
     if (a.side === "player") {
-      let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEEDS[state.selectedSpeed].playerMul;
+      let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.playerMul;
       if (state.supportRushLeft > 0) sp *= CFG.SUPPORT_RUSH_MULT;
       return sp;
     }
-    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEEDS[state.selectedSpeed].aiBase * aiRubberFactor();
+    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor();
   }
 
   function pickFoodFor(ant) {
@@ -1973,24 +1924,7 @@
     resultModal.classList.remove("hidden");
   }
 
-  /* ───────────────────────── Speed UI / persistence ───────────────────────── */
-  function saveSpeed() {
-    try { localStorage.setItem("antWars.speed", state.selectedSpeed); } catch (e) {}
-  }
-  function setSpeed(mode) {
-    if (!SPEEDS[mode]) return;
-    state.selectedSpeed = mode;
-    saveSpeed();
-    syncSpeedUI();
-  }
-  function syncSpeedUI() {
-    for (let i = 0; i < speedBtns.length; i++) {
-      const b = speedBtns[i];
-      const on = b.getAttribute("data-speed") === state.selectedSpeed;
-      b.classList.toggle("selected", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    }
-  }
+  /* ───────────────────────── Duration UI / persistence ───────────────────────── */
   function saveDuration() {
     try { localStorage.setItem("antWars.duration", String(state.selectedDuration)); } catch (e) {}
   }
@@ -2696,7 +2630,7 @@
     return {
       version: "v0.4",
       phase: state.phase,
-      speed: state.selectedSpeed,
+      speed: "normal",
       duration: state.selectedDuration,
       durationLabel: dur.label,
       timeLeft: +state.timeLeft.toFixed(2),
@@ -2811,12 +2745,13 @@
   window.__antWars = {
     version: "v0.4",
     state: snapshot,
-    selectSpeed: setSpeed,
+    // 기존 테스트 훅 호환용: 항상 normal 고정
+    selectSpeed: function () { return "normal"; },
     selectDuration: setDuration,
-    start: function (mode) { startGame(mode || state.selectedSpeed, false); return snapshot(); },
+    start: function () { startGame(false); return snapshot(); },
     pause: function () { togglePause(true); return snapshot(); },
     resume: function () { togglePause(false); return snapshot(); },
-    restart: function () { startGame(state.selectedSpeed, true); return snapshot(); },
+    restart: function () { startGame(true); return snapshot(); },
     fastForward: fastForward,
     setTimeLeft: function (sec) { state.timeLeft = clamp(Number(sec) || 0, 0, durationInfo(state.selectedDuration).sec); syncHud(); return snapshot(); },
     setScores: function (p, a) {
@@ -2874,13 +2809,6 @@
   };
 
   /* ───────────────────────── Event wiring ───────────────────────── */
-  for (let i = 0; i < speedBtns.length; i++) {
-    (function (b) {
-      b.addEventListener("click", function () {
-        setSpeed(b.getAttribute("data-speed"));
-      });
-    })(speedBtns[i]);
-  }
   for (let i = 0; i < durBtns.length; i++) {
     (function (b) {
       b.addEventListener("click", function () {
@@ -2889,7 +2817,7 @@
     })(durBtns[i]);
   }
   startBtn.addEventListener("click", function () {
-    startGame(state.selectedSpeed, false);
+    startGame(false);
   });
   btnWorker.addEventListener("click", function () { performBuy("worker"); });
   btnSoldier.addEventListener("click", function () { performBuy("soldier"); });
@@ -2897,13 +2825,13 @@
   pauseBtn.addEventListener("click", function () { togglePause(); });
   restartBtn.addEventListener("click", function () {
     if (state.phase === "playing" || state.phase === "paused" || state.phase === "result") {
-      startGame(state.selectedSpeed, true);
+      startGame(true);
     }
   });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
-  pauseRestartBtn.addEventListener("click", function () { startGame(state.selectedSpeed, true); });
-  retryBtn.addEventListener("click", function () { startGame(state.selectedSpeed, true); });
-  resultSpeedBtn.addEventListener("click", function () { backToSpeedSelect(); });
+  pauseRestartBtn.addEventListener("click", function () { startGame(true); });
+  retryBtn.addEventListener("click", function () { startGame(true); });
+  resultTimeBtn.addEventListener("click", function () { backToTimeSelect(); });
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state.phase === "playing") {
@@ -2914,14 +2842,11 @@
   /* ───────────────────────── Init ───────────────────────── */
   (function init() {
     try {
-      const saved = localStorage.getItem("antWars.speed");
-      if (saved && SPEEDS[saved]) state.selectedSpeed = saved;
       const savedDur = parseInt(localStorage.getItem("antWars.duration") || "", 10);
       if (savedDur) {
         for (let i = 0; i < DURATIONS.length; i++) if (DURATIONS[i].sec === savedDur) state.selectedDuration = savedDur;
       }
     } catch (e) {}
-    syncSpeedUI();
     syncDurationUI();
     resizeCanvas(true);
     if (window.ResizeObserver) {
