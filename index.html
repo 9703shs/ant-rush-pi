@@ -706,9 +706,9 @@
 <div id="startOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
   <div class="start-top-card">
     <div class="start-top">
-      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.4</div>
+      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.5</div>
       <div class="start-actions">
-        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 시간 임박 경고 테두리">⚙️ 설정</button>
+        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 공격 효과음 · 시간 임박 경고 테두리">⚙️ 설정</button>
         <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
       </div>
     </div>
@@ -732,10 +732,10 @@
     </button>
     <div class="dur-grid" role="group" aria-label="시간 선택">
       <button type="button" class="dur-btn selected" data-duration="180" aria-pressed="true">
-        <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span><span class="d-pred">🐸 청개구리</span>
+        <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span><span class="d-pred">🐸 청개구리 2마리 · 총 5회</span>
       </button>
       <button type="button" class="dur-btn" data-duration="300" aria-pressed="false">
-        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span><span class="d-pred">🐝 말벌 3:30~4:30</span>
+        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span><span class="d-pred">🐝 말벌 3마리 · 각 3회(총 9)</span>
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
@@ -760,18 +760,18 @@
   <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-head">
       <h2 id="helpTitle">? 도움말</h2>
-      <span class="help-sub">Ant Rush Pi · v0.8.4</span>
+      <span class="help-sub">Ant Rush Pi · v0.8.5</span>
     </div>
     <ul class="help-list">
       <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI 개미(검정). 3분·5분 중 골라 즐겨요.</span></li>
       <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발(FIFO) · 개미가 나눠 운반해요. 깃발이 없으면 잠시 대기하고 타이머는 계속 가요.</span></li>
       <li><span class="help-ico">✨</span><span><b>300점마다 양쪽 자동 투입!</b> 3분: 300점 일+1·병+1 → 600점 일+1 / 5분: 300 → 600 → 900점 일+1·병+1.</span></li>
-      <li><span class="help-ico">🐸</span><span><b>중반 사냥꾼 — 톡! 쫓아내기!</b> <b>3분 청개구리</b>(1:00~2:00 · 2마리 · 각 ●● 2회 · 최대 4마리)와 <b>5분 말벌</b>(3:30~4:30 · 2마리 선회 · 각 ●●● 3회 · 최대 6마리)이 1.5초 예고 뒤 <b>챡! / 콕!</b> 사냥! 예고 중 개구리·말벌을 직접 <b>톡!</b> 누르면 놀라 도망가며 공격 취소 (아래 과일 깃발은 그대로!).</span></li>
+      <li><span class="help-ico">🐸</span><span><b>중반 사냥꾼 — 톡! 쫓아내기!</b> <b>3분 청개구리</b>(1:00~2:00 · 2마리 · 첫 마리 ●● 2회 + 둘째 마리 ●●● 3회 · 최대 5마리)와 <b>5분 말벌</b>(3:30~4:30 · 3마리 선회 · 각 ●●● 3회 · 최대 9마리)이 1.5초 예고 뒤 <b>챡! / 콕!</b> 사냥! 예고 중 개구리·말벌을 직접 <b>톡!</b> 누르면 놀라 도망가며 공격 취소 (아래 과일 깃발은 그대로!).</span></li>
       <li><span class="help-ico">👑</span><span><b>여왕개미는 여왕집에서 안전하게!</b> 양팀 여왕개미는 경기 내내 지하 여왕집에서 받은 과일을 먹으며 하트를 띄워요. 말벌 시간에도 과일은 내가 직접 고르고, 예고 중인 말벌을 <b>톡!</b> 눌러 쫓아내요.</span></li>
       <li><span class="help-ico">🔒</span><span><b>결과 화면 5초 잠금!</b> 판이 끝나면 <b>다시 하기</b>·<b>처음으로</b> 버튼이 5초 동안 잠겨 실수로 눌리지 않아요. 버튼에 남은 초가 표시돼요.</span></li>
       <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 잠시 사라졌다가 10초 뒤 자기 여왕집에서 ✨부활! 부활권이 적용된 판은 내 개미만 5초 (AI는 항상 10초).</span></li>
       <li><span class="help-ico">🚨</span><span><b>막판 20초 경고 테두리!</b> 3분·5분 모두 남은 시간 20초 이하가 되면 화면 안쪽 테두리가 부드럽게 깜빡여요. <b>⚙️ 설정</b>에서 배경음악 ON/OFF · 경고 테두리 ON/OFF · 색상(빨강/노랑·주황/파랑/초록/보라/흰색) · 밝기 1~5단계를 바꿀 수 있어요.</span></li>
-      <li><span class="help-ico">🎵</span><span><b>잔잔한 자장가 배경음악!</b> 3분은 4/4박자 오르골 자장가, 5분은 3/4박자 요람 왈츠 자장가가 아주 낮은 볼륨으로 흘러요. 효과음은 없고 <b>⚙️ 설정</b>에서 ON/OFF(기본 ON)를 바꿀 수 있어요.</span></li>
+      <li><span class="help-ico">🎵</span><span><b>잔잔한 자장가 배경음악 + 공격 효과음!</b> 3분은 4/4박자 오르골 자장가, 5분은 3/4박자 요람 왈츠 자장가가 아주 낮은 볼륨으로 흘러요. 사냥꾼이 덤빌 때만 청개구리 혀(슈우욱~)·말벌 침(퓌~) 소리가 나고, <b>⚙️ 설정</b>에서 배경음악·공격 효과음을 각각 ON/OFF(기본 ON)할 수 있어요.</span></li>
       <li><span class="help-ico">📅</span><span><b>-SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장 지급. 3분 1장 / 5분 2장 · 2판에 1번 자동 적용, 안 쓴 권은 다음 9시에 소멸.</span></li>
       <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져 마지막엔 +30%.</span></li>
       <li><span class="help-ico">⚡</span><span><b>Rise Up! 자동 발동</b> — 100점(5분 200점) 이상 뒤지면 내 개미 ×1.75 가속, 30점 이내면 자동 종료.</span></li>
@@ -782,17 +782,21 @@
   </div>
 </div>
 
-<!-- ⚙️ v0.8.2/v0.8.4: 설정 — 배경음악 ON/OFF · 시간 임박 경고 테두리 (ON/OFF · 색상 · 밝기 1~5단계) -->
+<!-- ⚙️ v0.8.2/v0.8.5: 설정 — 배경음악 ON/OFF · 공격 효과음 ON/OFF · 시간 임박 경고 테두리 (ON/OFF · 색상 · 밝기 1~5단계) -->
 <div id="warnCfgOverlay" class="overlay hidden">
   <div class="card warn-card" role="dialog" aria-modal="true" aria-labelledby="warnCfgTitle">
     <div class="warn-head">
       <h2 id="warnCfgTitle">⚙️ 설정</h2>
-      <span class="warn-sub">배경음악 · 시간 임박 경고 테두리</span>
+      <span class="warn-sub">배경음악 · 공격 효과음 · 경고 테두리</span>
     </div>
-    <p class="warn-desc">잔잔한 자장가풍 배경음악(기본 ON · 효과음 없음)이 흐르고, 3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 안쪽 테두리가 부드럽게 깜빡이며 종료 임박을 알려요. 색약·색맹이나 눈부심에 맞게 색과 밝기를 바꿀 수 있어요.</p>
+    <p class="warn-desc">잔잔한 자장가풍 배경음악(기본 ON)과 사냥꾼 공격 효과음(기본 ON · 실제 경기 중에만)이 흐르고, 3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 안쪽 테두리가 부드럽게 깜빡이며 종료 임박을 알려요. 색약·색맹이나 눈부심에 맞게 색과 밝기를 바꿀 수 있어요.</p>
     <div class="warn-row" id="bgmCfgRow">
       <span>🎵 배경음악 (자장가)</span>
       <button type="button" class="warn-toggle on" id="bgmCfgToggle" role="switch" aria-checked="true" aria-label="배경음악 켜기/끄기">ON</button>
+    </div>
+    <div class="warn-row" id="sfxCfgRow">
+      <span>🔊 공격 효과음</span>
+      <button type="button" class="warn-toggle on" id="sfxCfgToggle" role="switch" aria-checked="true" aria-label="공격 효과음 켜기/끄기">ON</button>
     </div>
     <div class="warn-row">
       <span>경고 테두리 표시</span>
@@ -865,12 +869,12 @@
       speedSteps: [1.00, 1.15, 1.30],
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 0 } ],
       milestoneHint: "3분: 300점 일+1·병+1 → 600점 일+1",
-      regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 5 },
+      regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 },
     { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3, supportGap: 200,
       speedSteps: [1.00, 1.075, 1.15, 1.225, 1.30],
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 1 }, { score: 900, workers: 1, soldiers: 1 } ],
       milestoneHint: "5분: 300점 일+1·병+1 → 600점 일+1·병+1 → 900점 일+1·병+1",
-      regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 4.5, bigFirstRange: 1.5, bigNextMin: 5,  bigNextRange: 2 }
+      regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 8,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 }
   ];
   const CFG = {
     WORKER_SPEED: 64,
@@ -890,19 +894,20 @@
   //   내·AI 개미를 가리지 않고 노린다. 먹힌 개미는 잠시 사라졌다가 자기 여왕집에서 부활
   //   (기본 10초 · 5초 부활권이 적용된 판의 내 개미만 5초 · AI는 항상 10초).
   // v0.8.2: 5분 말벌을 후반부 3:30~4:30(210~270s)으로 이동 · 예고 중 '톡!' 누르면 쫓아내기
-  // v0.8.3: 5분 말벌 편대 단순화 — 2마리만 여유롭게 선회(각 ●●● 3회 · 총 6회 상한),
-  //         양팀 여왕개미는 지하 여왕집에서 대기 · 과일 깃발은 내가 직접 선택(자동 선택 없음)
+  // v0.8.3: 5분 말벌 편대 단순화 · 양팀 여왕개미는 지하 여왕집에서 대기 · 과일 깃발은 내가 직접 선택(자동 선택 없음)
+  // v0.8.5: 사냥꾼 홀수 총량 조정(긴장감 UP) — 3분 청개구리 2마리 2+3 = 총 5마리(maxPerList [2,3]),
+  //         5분 말벌 3마리 × 3회(●●●) = 총 9마리, 등장 시차 [212, 217, 224]로 자연스럽게 선회
   const PREDATORS = {
     180: {
       kind: "frog", label: "청개구리", emoji: "🐸",
-      windowStart: 60, windowEnd: 120, times: [70, 98], jitter: 4, count: 2, maxEaten: 4, maxPerFrog: 2, spacing: 12,
+      windowStart: 60, windowEnd: 120, times: [70, 98], jitter: 4, count: 2, maxEaten: 5, maxPerFrog: 3, maxPerList: [2, 3], spacing: 12,
       toast: "🐸 챡! 개구리가 개미를 꿀꺽!",
       phases: { enter: 0.30, telegraph: 1.5, snap: 0.24, gulp: 0.70, leave: 0.45, flee: 0.55 },
       respawnDefault: 10, respawnFast: 5
     },
     300: {
       kind: "wasp", label: "말벌", emoji: "🐝",
-      windowStart: 210, windowEnd: 270, times: [212, 215], jitter: 1, count: 2, maxEaten: 6, maxPerWasp: 3, maxPerFrog: 2, spacing: 3,
+      windowStart: 210, windowEnd: 270, times: [212, 217, 224], jitter: 1, count: 3, maxEaten: 9, maxPerWasp: 3, maxPerFrog: 3, maxPerList: [3, 3, 3], spacing: 5,
       toast: "🐝 콕! 말벌이 개미를 쏘았어요!",
       phases: { flyin: 0.75, telegraph: 1.5, dart: 0.26, hover: 0.55, flyout: 0.65, circle: 0, scared: 0.35, flee: 0.55 },
       respawnDefault: 10, respawnFast: 5
@@ -975,16 +980,22 @@
   };
   const FRUIT_ORDER = ["tomato", "strawberry", "pear", "apple", "melon", "watermelon"];
   // small fruits fill the garden; big fruits (melon / watermelon) enter just above the center, toward the AI side
+  // v0.8.5: 일반 과일 기본 비중(3분·5분 공통) — 토마토 38% · 딸기 28% · 배 20% · 사과 14%
   const REGULAR_POOL = {
-    1: [["tomato", 36], ["strawberry", 30], ["pear", 20], ["apple", 14]],
-    2: [["tomato", 22], ["strawberry", 26], ["pear", 26], ["apple", 26]],
+    1: [["tomato", 38], ["strawberry", 28], ["pear", 20], ["apple", 14]],
+    2: [["tomato", 38], ["strawberry", 28], ["pear", 20], ["apple", 14]],
     3: [["tomato", 18], ["strawberry", 24], ["pear", 28], ["apple", 30]]
   };
+  // v0.8.5: 큰 과일 — 3분·5분 모두 멜론 65% · 수박 35% (3분 수박 0% 버그 수정)
   const BIG_POOL = {
-    1: [["melon", 100]],
-    2: [["melon", 55], ["watermelon", 45]],
+    1: [["melon", 65], ["watermelon", 35]],
+    2: [["melon", 65], ["watermelon", 35]],
     3: [["melon", 50], ["watermelon", 50]]
   };
+  // v0.8.5: 15초 쏠림 방지 — 최근 15초 안에 나온 일반 과일 기록으로 같은 과일 연속·편중을 완화
+  const RECENT_WINDOW_SEC = 15.0;
+  const RECENT_SUPPRESS = 1.35;
+  const RECENT_REPEAT_MULT = 0.05;
   const INITIAL_REGULAR = {
     1: ["tomato", "strawberry", "pear", "apple", "strawberry"],
     2: ["tomato", "strawberry", "pear", "apple", "strawberry", "tomato", "pear"],
@@ -1057,6 +1068,7 @@
   const warnCfgToggle = $("warnCfgToggle");
   const warnCfgCloseBtn = $("warnCfgCloseBtn");
   const bgmCfgToggle = $("bgmCfgToggle");
+  const sfxCfgToggle = $("sfxCfgToggle"); // v0.8.5: 🔊 공격 효과음 ON/OFF
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
@@ -1115,6 +1127,7 @@
     spawnCount: { player: 0, ai: 0 },
     regularSpawnTimer: 0.5,
     bigTimer: 7,
+    recentSpawns: [],     // v0.8.5: 최근 15초 일반 과일 스폰 기록 { type, time } (15초 쏠림 방지)
     spawnHold: false,
     uiSyncTimer: 0,
     simSilent: false,
@@ -1530,7 +1543,9 @@
   }
   function bgmNoteFreq(name) { return 440 * Math.pow(2, (bgmNoteToMidi(name) - 69) / 12); }
 
-  let bgmSettings = { enabled: true };
+  // v0.8.5: 오디오 설정 — 배경음악 + 공격 효과음 각각 ON/OFF ({ bgmOn, sfxOn } · 구버전 boolean/{enabled} 형태 호환)
+  let audioSettings = { bgmOn: true, sfxOn: true };
+  const sfxStats = { playCount: 0, frogCount: 0, waspCount: 0, lastSfx: null, lastAtSec: 0 };
   const bgm = {
     ctx: null, chain: null, trackGain: null,
     track: null, playing: false, paused: false,
@@ -1540,20 +1555,38 @@
     supported: (typeof window.AudioContext !== "undefined" || typeof window.webkitAudioContext !== "undefined")
   };
   function loadAudioSettings() {
-    bgmSettings = { enabled: true };
+    audioSettings = { bgmOn: true, sfxOn: true };
     try {
       const raw = lsGet(LS_KEYS.audioSettings);
-      if (raw) { const o = JSON.parse(raw); bgmSettings.enabled = o.enabled !== false; }
-    } catch (e) { bgmSettings = { enabled: true }; }
+      if (raw) {
+        const o = JSON.parse(raw);
+        if (typeof o === "boolean") {
+          audioSettings.bgmOn = o; // 아주 구버전: true/false 단독 저장
+        } else if (o && typeof o === "object") {
+          if (typeof o.bgmOn === "boolean") audioSettings.bgmOn = o.bgmOn;
+          else if (typeof o.enabled === "boolean") audioSettings.bgmOn = o.enabled; // v0.8.4 형태 { enabled } 호환
+          if (typeof o.sfxOn === "boolean") audioSettings.sfxOn = o.sfxOn;
+        }
+      }
+    } catch (e) { audioSettings = { bgmOn: true, sfxOn: true }; }
   }
-  function saveAudioSettings() { lsSet(LS_KEYS.audioSettings, JSON.stringify({ enabled: !!bgmSettings.enabled })); }
+  function saveAudioSettings() { lsSet(LS_KEYS.audioSettings, JSON.stringify({ bgmOn: !!audioSettings.bgmOn, sfxOn: !!audioSettings.sfxOn })); }
   function renderAudioSettingsUI() {
-    if (!bgmCfgToggle) return;
-    bgmCfgToggle.textContent = bgmSettings.enabled ? "ON" : "OFF";
-    bgmCfgToggle.classList.toggle("on", !!bgmSettings.enabled);
-    bgmCfgToggle.setAttribute("aria-checked", bgmSettings.enabled ? "true" : "false");
+    if (bgmCfgToggle) {
+      bgmCfgToggle.textContent = audioSettings.bgmOn ? "ON" : "OFF";
+      bgmCfgToggle.classList.toggle("on", !!audioSettings.bgmOn);
+      bgmCfgToggle.setAttribute("aria-checked", audioSettings.bgmOn ? "true" : "false");
+    }
     const row = $("bgmCfgRow");
-    if (row) row.dataset.bgmOn = bgmSettings.enabled ? "1" : "0";
+    if (row) row.dataset.bgmOn = audioSettings.bgmOn ? "1" : "0";
+    const sfxToggle = $("sfxCfgToggle");
+    if (sfxToggle) {
+      sfxToggle.textContent = audioSettings.sfxOn ? "ON" : "OFF";
+      sfxToggle.classList.toggle("on", !!audioSettings.sfxOn);
+      sfxToggle.setAttribute("aria-checked", audioSettings.sfxOn ? "true" : "false");
+    }
+    const srow = $("sfxCfgRow");
+    if (srow) srow.dataset.sfxOn = audioSettings.sfxOn ? "1" : "0";
   }
   function bgmEnsureContext() {
     if (!bgm.supported) return false;
@@ -1729,7 +1762,7 @@
   }
   function bgmTrackForDuration(sec) { return Number(sec) === 300 ? "5min" : "3min"; }
   function bgmStart(trackId) {
-    if (!bgmSettings.enabled) { bgmStop(true); bgm.track = null; return; }
+    if (!audioSettings.bgmOn) { bgmStop(true); bgm.track = null; return; }
     const spec = BGM_TRACKS[trackId] || BGM_TRACKS["3min"];
     bgm.track = spec.id;
     bgm.paused = false;
@@ -1752,7 +1785,7 @@
     bgm.fadeTimer = setTimeout(function () { bgmStopSources(); }, Math.round(BGM_CFG.FADE_OUT * 1000) + 60);
   }
   function bgmResume() {
-    if (!bgmSettings.enabled) return;
+    if (!audioSettings.bgmOn) return;
     if (!bgm.track) return;
     if (!bgmEnsureContext()) return;
     bgmResumeContext();
@@ -1776,10 +1809,10 @@
     bgm.nextBarTime = 0;
   }
   function toggleBgmSetting() {
-    bgmSettings.enabled = !bgmSettings.enabled;
+    audioSettings.bgmOn = !audioSettings.bgmOn;
     saveAudioSettings();
     renderAudioSettingsUI();
-    if (!bgmSettings.enabled) {
+    if (!audioSettings.bgmOn) {
       bgmStop(false);
       if (state.phase === "paused") { bgm.track = null; }
     } else if (state.phase === "playing") {
@@ -1789,8 +1822,14 @@
       bgm.playing = false; bgm.paused = true;
     }
   }
+  function toggleSfxSetting() {
+    audioSettings.sfxOn = !audioSettings.sfxOn;
+    saveAudioSettings();
+    renderAudioSettingsUI();
+  }
   function bgmKickFromGesture() {
-    if (!bgmSettings.enabled) return;
+    if (state.phase === "playing" && bgm.ctx) bgmResumeContext(); // 효과음(공격 효과음)용 공유 컨텍스트도 제스처에서 재개
+    if (!audioSettings.bgmOn) return;
     if (!bgm.playing) return;
     if (!bgm.ctx) bgmEnsureContext();
     bgmResumeContext();
@@ -1798,6 +1837,149 @@
   document.addEventListener("pointerdown", bgmKickFromGesture, { capture: true, passive: true });
   document.addEventListener("touchstart", bgmKickFromGesture, { capture: true, passive: true });
   document.addEventListener("keydown", bgmKickFromGesture, { capture: true });
+
+  /* ───────────────────────── v0.8.5: 사냥꾼 공격 효과음 2종 (Web Audio 합성 · 0바이트 · v2 확정 사운드) ─────────────────────────
+     1) 청개구리 혀 (playFrogSfx · ~0.52초): 길고 부드럽게 늘어났다 당겨지는 혀 — 대역통과 백색소음 520→2200Hz(0.25s)
+        + 미세 탄성 사인 360→936Hz(gain 0.10) · 중간(~0.23s) 가벼운 혀끝 pop · 당겨지는 소리 2050→480Hz(0.27s) + 하강 사인.
+     2) 말벌 침 (playWaspSfx · ~0.34초): 총알·화살이 스쳐 가는 매끄러운 하강 휘슬 (3200*exp(-t*6.8)+460Hz)
+        + 공기 꼬리 대역통과 소음 4600→750Hz.
+     - 다른 효과음(과일·먹방·울음) 없음 · 실제 경기 중(state.phase === "playing")에만 재생 · sfxOn이 OFF면 완전 무음
+     - 기존 bgm.ctx(AudioContext) 재사용 · 모든 노드는 정해진 시각에 stop 후 onended에서 disconnect (누수 0) */
+  const SFX_CFG = {
+    FROG_DUR: 0.52, FROG_OUT: 0.25, FROG_POP: 0.23, FROG_BACK: 0.27,
+    FROG_NOISE_PEAK: 0.16, FROG_SINE_PEAK: 0.10, FROG_POP_PEAK: 0.12,
+    WASP_DUR: 0.34, WASP_WHISTLE_PEAK: 0.13, WASP_NOISE_PEAK: 0.055, WASP_WHISTLE_ATTACK: 0.025
+  };
+  const sfxState = { noiseBuf: null };
+  function sfxNoiseBuffer(ctx) {
+    if (sfxState.noiseBuf && sfxState.noiseBuf.sampleRate === ctx.sampleRate) return sfxState.noiseBuf;
+    const len = Math.max(1, Math.floor(ctx.sampleRate * 1.0));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    sfxState.noiseBuf = buf;
+    return buf;
+  }
+  function sfxDisconnectAll(list) {
+    for (let i = 0; i < list.length; i++) { try { list[i].disconnect(); } catch (e) {} }
+  }
+  function sfxTrackEnd(src, nodes) {
+    src.onended = function () { sfxDisconnectAll(nodes); src.onended = null; };
+  }
+  function playFrogSfx() {
+    if (!audioSettings.sfxOn) return false;
+    if (state.phase !== "playing") return false; // 시작 화면 데모 등에서는 절대 재생하지 않음
+    if (!bgmEnsureContext() || !bgm.ctx) return false;
+    bgmResumeContext();
+    const ctx = bgm.ctx, t0 = ctx.currentTime + 0.01;
+    try {
+      // 1) 혀가 길게 뻗어 나가는 소리: 대역통과 백색소음 520 → 2200Hz (0.25s)
+      const n1 = ctx.createBufferSource(); n1.buffer = sfxNoiseBuffer(ctx);
+      const f1 = ctx.createBiquadFilter(); f1.type = "bandpass"; f1.Q.value = 1.6;
+      f1.frequency.setValueAtTime(520, t0);
+      f1.frequency.exponentialRampToValueAtTime(2200, t0 + SFX_CFG.FROG_OUT);
+      const g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.0001, t0);
+      g1.gain.linearRampToValueAtTime(SFX_CFG.FROG_NOISE_PEAK, t0 + 0.05);
+      g1.gain.setValueAtTime(SFX_CFG.FROG_NOISE_PEAK, t0 + SFX_CFG.FROG_OUT - 0.05);
+      g1.gain.linearRampToValueAtTime(0.0001, t0 + SFX_CFG.FROG_OUT);
+      n1.connect(f1); f1.connect(g1); g1.connect(ctx.destination);
+      n1.start(t0); n1.stop(t0 + SFX_CFG.FROG_OUT + 0.02);
+      sfxTrackEnd(n1, [n1, f1, g1]);
+      // 2) 미세한 탄성 사인 360 → 936Hz (gain 0.10 · 0.25s)
+      const o1 = ctx.createOscillator(); o1.type = "sine";
+      o1.frequency.setValueAtTime(360, t0);
+      o1.frequency.exponentialRampToValueAtTime(936, t0 + SFX_CFG.FROG_OUT);
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.linearRampToValueAtTime(SFX_CFG.FROG_SINE_PEAK, t0 + 0.06);
+      g2.gain.linearRampToValueAtTime(0.0001, t0 + SFX_CFG.FROG_OUT);
+      o1.connect(g2); g2.connect(ctx.destination);
+      o1.start(t0); o1.stop(t0 + SFX_CFG.FROG_OUT + 0.02);
+      sfxTrackEnd(o1, [o1, g2]);
+      // 3) ~0.23s 혀끝 soft pop (짧고 둥근 사인 blip 880→320Hz · 0.045s)
+      const tp = t0 + SFX_CFG.FROG_POP;
+      const o2 = ctx.createOscillator(); o2.type = "sine";
+      o2.frequency.setValueAtTime(880, tp);
+      o2.frequency.exponentialRampToValueAtTime(320, tp + 0.045);
+      const g3 = ctx.createGain();
+      g3.gain.setValueAtTime(0.0001, tp);
+      g3.gain.linearRampToValueAtTime(SFX_CFG.FROG_POP_PEAK, tp + 0.008);
+      g3.gain.exponentialRampToValueAtTime(0.0001, tp + 0.055);
+      o2.connect(g3); g3.connect(ctx.destination);
+      o2.start(tp); o2.stop(tp + 0.07);
+      sfxTrackEnd(o2, [o2, g3]);
+      // 4) 혀를 부드럽게 당겨 오는 소리: 대역통과 백색소음 2050 → 480Hz (0.27s) + 하강 사인
+      const tb = t0 + SFX_CFG.FROG_OUT;
+      const n2 = ctx.createBufferSource(); n2.buffer = sfxNoiseBuffer(ctx);
+      const f2 = ctx.createBiquadFilter(); f2.type = "bandpass"; f2.Q.value = 1.6;
+      f2.frequency.setValueAtTime(2050, tb);
+      f2.frequency.exponentialRampToValueAtTime(480, tb + SFX_CFG.FROG_BACK);
+      const g4 = ctx.createGain();
+      g4.gain.setValueAtTime(0.0001, tb);
+      g4.gain.linearRampToValueAtTime(SFX_CFG.FROG_NOISE_PEAK, tb + 0.045);
+      g4.gain.exponentialRampToValueAtTime(0.0001, tb + SFX_CFG.FROG_BACK);
+      n2.connect(f2); f2.connect(g4); g4.connect(ctx.destination);
+      n2.start(tb); n2.stop(tb + SFX_CFG.FROG_BACK + 0.02);
+      sfxTrackEnd(n2, [n2, f2, g4]);
+      const o3 = ctx.createOscillator(); o3.type = "sine";
+      o3.frequency.setValueAtTime(780, tb);
+      o3.frequency.exponentialRampToValueAtTime(330, tb + SFX_CFG.FROG_BACK);
+      const g5 = ctx.createGain();
+      g5.gain.setValueAtTime(0.0001, tb);
+      g5.gain.linearRampToValueAtTime(SFX_CFG.FROG_SINE_PEAK * 0.8, tb + 0.05);
+      g5.gain.exponentialRampToValueAtTime(0.0001, tb + SFX_CFG.FROG_BACK);
+      o3.connect(g5); g5.connect(ctx.destination);
+      o3.start(tb); o3.stop(tb + SFX_CFG.FROG_BACK + 0.02);
+      sfxTrackEnd(o3, [o3, g5]);
+      sfxStats.playCount++; sfxStats.frogCount++;
+      sfxStats.lastSfx = "frog"; sfxStats.lastAtSec = +state.elapsed.toFixed(2);
+      return true;
+    } catch (e) { return false; }
+  }
+  function playWaspSfx() {
+    if (!audioSettings.sfxOn) return false;
+    if (state.phase !== "playing") return false;
+    if (!bgmEnsureContext() || !bgm.ctx) return false;
+    bgmResumeContext();
+    const ctx = bgm.ctx, t0 = ctx.currentTime + 0.01, dur = SFX_CFG.WASP_DUR;
+    try {
+      // 1) 매끄러운 하강 휘슬: 3200 * exp(-t*6.8) + 460 Hz (부드러운 0.025s 어택 + 자연 감쇠)
+      const o = ctx.createOscillator(); o.type = "sine";
+      const N = 24, curve = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const tt = (i / (N - 1)) * dur;
+        curve[i] = 3200 * Math.exp(-tt * 6.8) + 460;
+      }
+      if (o.frequency.setValueCurveAtTime) o.frequency.setValueCurveAtTime(curve, t0, dur);
+      else {
+        o.frequency.setValueAtTime(3660, t0);
+        o.frequency.exponentialRampToValueAtTime(3200 * Math.exp(-dur * 6.8) + 460, t0 + dur);
+      }
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(SFX_CFG.WASP_WHISTLE_PEAK, t0 + SFX_CFG.WASP_WHISTLE_ATTACK);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+      sfxTrackEnd(o, [o, g]);
+      // 2) 공기 꼬리: 대역통과 백색소음 4600 → 750Hz
+      const n = ctx.createBufferSource(); n.buffer = sfxNoiseBuffer(ctx);
+      const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(4600, t0);
+      f.frequency.exponentialRampToValueAtTime(750, t0 + dur);
+      const gn = ctx.createGain();
+      gn.gain.setValueAtTime(0.0001, t0);
+      gn.gain.linearRampToValueAtTime(SFX_CFG.WASP_NOISE_PEAK, t0 + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      n.connect(f); f.connect(gn); gn.connect(ctx.destination);
+      n.start(t0); n.stop(t0 + dur + 0.02);
+      sfxTrackEnd(n, [n, f, gn]);
+      sfxStats.playCount++; sfxStats.waspCount++;
+      sfxStats.lastSfx = "wasp"; sfxStats.lastAtSec = +state.elapsed.toFixed(2);
+      return true;
+    } catch (e) { return false; }
+  }
 
   /* ───────────────────────── v0.8.1: Mid-game garden predators (frog / wasp) ───────────────────────── */
   function predatorCfgForDuration(sec) { return PREDATORS[Number(sec)] || PREDATORS[180]; }
@@ -1875,20 +2057,20 @@
       else { x = w + 28; y = clamp(h * (0.36 + Math.random() * 0.22), gMinY + 40, gMaxY - 40); dir = -1; }
       homeX = x; homeY = y; restX = clamp(x, 16, w - 16); restY = y;
     }
-    const maxStrikes = predMaxStrikes(cfg);
+    const maxStrikes = predInstanceMax(cfg, idx); // v0.8.5: 마리별 상한(3분 개구리 2+3 · 5분 말벌 3×3)
     const f = {
       id: state.predatorSeq++, kind: cfg.kind, entrance: entrance, dir: dir,
       x: x, y: y, homeX: homeX, homeY: homeY, restX: restX, restY: restY,
       hoverX: x, hoverY: y, fromX: x, fromY: y,
       phase: cfg.kind === "wasp" ? "flyin" : "enter", t: 0,
-      eaten: 0, strikesMax: maxStrikes, strikesLeft: maxStrikes, scared: false, flash: 0,
+      eaten: 0, strikesMax: maxStrikes, strikesLeft: maxStrikes, maxEat: maxStrikes, scared: false, flash: 0,
       targetId: null, aimX: x, aimY: y, hit: false, paused: false,
       bob: Math.random() * 6.28, look: dir,
       // v0.8.3: 말벌 2마리 선회 궤도 — 서로 반대 위상 · 위아래 레인으로 여유롭게, v0.8.2보다 약 12% 느린 속도
       orbitA0: Math.PI * idx + Math.random() * 0.4,
       orbitSpd: 0.92 + idx * 0.13,
       orbitDir: idx % 2 === 0 ? 1 : -1,
-      orbitLane: idx === 0 ? -1 : 1,
+      orbitLane: idx === 0 ? -1 : (idx === 1 ? 1 : 0), // v0.8.5: 3마리 상·중·하 레인 분산
       nextTele: 2.2 + idx * 1.6 + Math.random() * 0.6
     };
     state.predators.push(f);
@@ -1916,6 +2098,9 @@
       t: +state.elapsed.toFixed(2), kind: pred.kind, predatorId: pred.id,
       side: ant.side, role: ant.role, antId: ant.id, respawnSec: sec
     });
+    // v0.8.5: 실제 경기 중 사냥꾼 공격 효과음 (개구리 혀 · 말벌 침 · sfxOn OFF면 무음 · 시작 화면 데모는 호출 경로 자체가 없음)
+    if (pred.kind === "frog") playFrogSfx();
+    else playWaspSfx();
     if (!state.simSilent) {
       toast(cfg.toast);
       if (pred.kind === "frog") addFloater("챡!", pred.x + pred.dir * 30, pred.y - 22, "#B23A52", 0.8, 14);
@@ -1926,6 +2111,10 @@
   }
   /* ───────────────────────── v0.8.2: 1-tap 쫓아내기 · 말벌 선회 헬퍼 ───────────────────────── */
   function predMaxStrikes(cfg) { return cfg.maxPerWasp || cfg.maxPerFrog || 2; }
+  function predInstanceMax(cfg, idx) {
+    if (cfg.maxPerList && cfg.maxPerList[idx] != null) return cfg.maxPerList[idx];
+    return predMaxStrikes(cfg);
+  }
   function waspOrbitPos(f) {
     const w = state.vw, h = state.vh, bh = bandHeight();
     const gMid = (bh + (h - bh)) / 2;
@@ -2003,7 +2192,7 @@
         } else if (f.phase === "telegraph") {
           const tgt = pickPredatorTarget(f);
           f.targetId = tgt ? tgt.id : null;
-          if (state.predatorEatenTotal >= cfg.maxEaten || f.eaten >= cfg.maxPerFrog) predLogPhase(f, "leave");
+          if (state.predatorEatenTotal >= cfg.maxEaten || f.eaten >= f.maxEat) predLogPhase(f, "leave");
           else if (tgt && f.t >= ph.telegraph) {
             f.aimX = tgt.x; f.aimY = tgt.y; f.hit = false;
             predLogPhase(f, "snap");
@@ -2014,12 +2203,12 @@
           if (!f.hit && f.t >= 0.10) {
             f.hit = true;
             const t2 = getAntById(f.targetId);
-            if (t2 && f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
+            if (t2 && f.eaten < f.maxEat && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
           }
           if (f.t >= ph.snap) predLogPhase(f, "gulp");
         } else if (f.phase === "gulp") {
           if (f.t >= ph.gulp) {
-            const canAgain = f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten && canAct && pickPredatorTarget(f);
+            const canAgain = f.eaten < f.maxEat && state.predatorEatenTotal < cfg.maxEaten && canAct && pickPredatorTarget(f);
             if (canAgain) { predLogPhase(f, "telegraph"); }
             else predLogPhase(f, "leave");
           }
@@ -2078,7 +2267,7 @@
           if (!f.hit && f.t >= 0.13) {
             f.hit = true;
             const t2 = getAntById(f.targetId);
-            if (t2 && f.eaten < (cfg.maxPerWasp || 2) && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
+            if (t2 && f.eaten < f.maxEat && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
           }
           if (f.t >= ph.dart) predLogPhase(f, "hover");
         } else if (f.phase === "hover") {
@@ -2164,7 +2353,39 @@
     for (let i = 0; i < pool.length; i++) { r -= pool[i][1]; if (r <= 0) return pool[i][0]; }
     return pool[pool.length - 1][0];
   }
-  function pickRegularType() { return pickFromPool(REGULAR_POOL[poolTier()] || REGULAR_POOL[1]); }
+  // v0.8.5: 15초 쏠림 방지 규칙 — 최근 15초 스폰 기록을 유지하고, 이미 나온 과일은 가중치를 낮추며
+  //         직전 스폰과 같은 과일은 강하게 억제(×0.05)해 15초 단위로 골고루 섞이게 한다.
+  function pruneRecentSpawnsAt(now) {
+    while (state.recentSpawns.length && now - state.recentSpawns[0].time > RECENT_WINDOW_SEC) state.recentSpawns.shift();
+  }
+  function recordRecentSpawnAt(type, time) {
+    if (!FOOD_SPEC[type] || FOOD_SPEC[type].big) return;
+    state.recentSpawns.push({ type: type, time: +Number(time).toFixed(3) });
+    pruneRecentSpawnsAt(time);
+    if (state.recentSpawns.length > 64) state.recentSpawns.splice(0, state.recentSpawns.length - 64);
+  }
+  function pickRegularType(nowOverride) {
+    const pool = REGULAR_POOL[poolTier()] || REGULAR_POOL[1];
+    const now = nowOverride != null ? nowOverride : state.elapsed;
+    pruneRecentSpawnsAt(now);
+    const prev = state.recentSpawns.length ? state.recentSpawns[state.recentSpawns.length - 1].type : null;
+    const counts = {};
+    for (let i = 0; i < state.recentSpawns.length; i++) {
+      const rt = state.recentSpawns[i].type;
+      counts[rt] = (counts[rt] || 0) + 1;
+    }
+    const eff = [];
+    let total = 0;
+    for (let i = 0; i < pool.length; i++) {
+      const type = pool[i][0], base = pool[i][1];
+      let w = base / (1 + (counts[type] || 0) * RECENT_SUPPRESS);
+      if (prev && type === prev) w *= RECENT_REPEAT_MULT; // 같은 과일 연속 스폰 강하게 억제
+      eff.push([type, w]); total += w;
+    }
+    let r = Math.random() * total;
+    for (let i = 0; i < eff.length; i++) { r -= eff[i][1]; if (r <= 0) return eff[i][0]; }
+    return eff[eff.length - 1][0];
+  }
   function pickBigType() { return pickFromPool(BIG_POOL[poolTier()] || BIG_POOL[1]); }
 
   /* ───────────────────────── Duration / anthill helpers ───────────────────────── */
@@ -2336,6 +2557,56 @@
     }
     g.globalAlpha = 1;
 
+    // ── v0.8.5: 은은한 르누아르 유화 질감 보강 (0바이트 프로시저럴 · 가독성 최우선 · 낮은 대비 8~18%) ──
+    // ① 인상파 햇살 얼룩(dappled golden sunlight) — 잎새 사이로 드는 부드러운 금빛 무늬
+    const gyTop = bandHeight() + 4, gyBot = h - bandHeight() - 4;
+    for (let i = 0; i < 24; i++) {
+      const dx = rnd(), dy = rnd();
+      const px = w * (0.04 + 0.92 * dx);
+      const py = gyTop + Math.max(10, gyBot - gyTop) * (0.04 + 0.92 * dy);
+      const pr = 16 + rnd() * 40;
+      const pa = (0.09 + rnd() * 0.09) * (1 - 0.30 * dx * dy); // 왼쪽 위 햇살이 살짝 더 환함
+      const dg = g.createRadialGradient(px, py, 0, px, py, pr);
+      dg.addColorStop(0, "rgba(255,240,186," + pa.toFixed(3) + ")");
+      dg.addColorStop(0.55, "rgba(255,232,162," + (pa * 0.55).toFixed(3) + ")");
+      dg.addColorStop(1, "rgba(255,232,162,0)");
+      g.fillStyle = dg;
+      g.save();
+      g.translate(px, py); g.rotate(-0.35 + (rnd() - 0.5) * 0.4); g.scale(1, 0.62 + rnd() * 0.3); g.translate(-px, -py);
+      g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    // ② 방향성 유화 붓터치 — 따뜻한 세이지 · 부드러운 오커 · 옅은 장미꽃잎 하이라이트 (은은한 대각선 결)
+    const strokeCols = ["#9DB577", "#8BA765", "#B3C78A", "#7E9A5A", "#DCC98A", "#E6D59C", "#CDB978", "#E7C0B7", "#E2ADA4", "#F3E8C2"];
+    g.lineCap = "round";
+    for (let i = 0; i < 240; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      const ang = -0.44 + (rnd() - 0.5) * 0.34;
+      const len = 8 + rnd() * 22;
+      const width = 1.5 + rnd() * 2.8;
+      const col = strokeCols[(rnd() * strokeCols.length) | 0];
+      const a = 0.06 + rnd() * 0.08; // 6~14% — 아주 은은하게
+      const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+      const mx = (x + x2) / 2 + (rnd() - 0.5) * 4, my = (y + y2) / 2 - 2 - rnd() * 3;
+      g.strokeStyle = col; g.globalAlpha = a; g.lineWidth = width;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(mx, my, x2, y2); g.stroke();
+      if (rnd() < 0.42) { // 끝부분 가는 잔붓털 (impasto 느낌)
+        g.lineWidth = Math.max(0.8, width * 0.32); g.globalAlpha = a * 0.8;
+        g.beginPath(); g.moveTo(x + 1, y - 1.5); g.quadraticCurveTo(mx, my - 1.6, x2, y2 - 1.2); g.stroke();
+      }
+    }
+    // 장미꽃잎·크림빛 하이라이트 붓점 (드물게 — 아주 옅은 장미빛 온기)
+    for (let i = 0; i < 42; i++) {
+      const x = rnd() * w, y = rnd() * h;
+      const rx2 = 2 + rnd() * 5, ry2 = 1 + rnd() * 2.4;
+      g.save(); g.translate(x, y); g.rotate(-0.35 + (rnd() - 0.5) * 0.5);
+      g.globalAlpha = 0.07 + rnd() * 0.07;
+      g.fillStyle = rnd() < 0.55 ? "#F0CBC3" : "#FAF0D2";
+      g.beginPath(); g.ellipse(0, 0, rx2, ry2, 0, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    g.globalAlpha = 1;
+
     // Golden bokeh
     for (let i = 0; i < 30; i++) {
       const x = rnd() * w, y = rnd() * h * 0.88;
@@ -2393,6 +2664,19 @@
       g.beginPath(); g.arc(x, y, rr * 0.55, 0, Math.PI * 2); g.fill();
     }
 
+    // ③ 캔버스 아마 직조(canvas linen weave) 미세 결 — 모눈처럼 보이지 않도록 아주 낮은 대비로 은은하게
+    for (let i = 0, wx = 0; wx < w; wx += 5, i++) {
+      g.globalAlpha = 0.010 + rnd() * 0.010;
+      g.fillStyle = (i % 2 === 0) ? "#FFF8E4" : "#5A4E28";
+      g.fillRect(wx + rnd() * 0.8, 0, 1, h);
+    }
+    for (let i = 0, wy = 0; wy < h; wy += 5, i++) {
+      g.globalAlpha = 0.010 + rnd() * 0.010;
+      g.fillStyle = (i % 2 === 0) ? "#FFF8E4" : "#5A4E28";
+      g.fillRect(0, wy + rnd() * 0.8, w, 1);
+    }
+    g.globalAlpha = 1;
+
     // Warm vignette
     const vig = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.32, w / 2, h / 2, Math.max(w, h) * 0.74);
     vig.addColorStop(0, "rgba(80,64,30,0)");
@@ -2448,11 +2732,12 @@
   /* ───────────────────────── v0.8.4: 시작 화면 10초 무한 반복 실시간 데모 (0바이트 · 기존 캔버스 재사용) ─────────────────────────
      0.0–3.0s  흰·검정 개미들이 토마토·딸기·사과·수박을 나르며 분주한 햇살 정원
      3.0–6.5s  🐸 청개구리 등장 → 핑크 점선 예고 → 혀 챡! → 깡충 퇴장
-     6.5–10.0s 🐝 날렵한 말벌 등장 → 호박색 예고 링 → 놀라 슝 퇴장 → 0.0s로 자연 반복
+     6.5–10.0s 🐝 날렵한 말벌 등장 → 호박색 예고 링 → 급강하 콕! (개미 잠시 사라짐 · 핍 ●●●→●●○) → 여유롭게 이탈 → 0.0s로 자연 반복
      실제 경기 점수·타이머·부활권·matchCount·localStorage는 절대 건드리지 않는다. */
   const DEMO_LOOP = 10.0;
   const DEMO_FROG = { start: 3.0, end: 6.5, enter: 0.35, telegraph: 1.35, snap: 0.25, gulp: 0.70, leave: 0.85 };
-  const DEMO_WASP = { start: 6.5, end: 10.0, flyin: 0.65, telegraph: 1.35, scared: 0.40, flyout: 0.70 };
+  // v0.8.5: 말벌 데모 — 6.5–7.2 비행 진입 · 7.2–7.9 예고(링+점선) · 7.9–8.32 급강하 콕!(8.03 타격) · ~8.67 잠시 정지 · ~9.57 부드럽게 화면 밖 이탈
+  const DEMO_WASP = { start: 6.5, end: 10.0, flyin: 0.70, telegraph: 0.70, dart: 0.42, hitAt: 0.13, dartMove: 0.14, hover: 0.35, flyout: 0.90 };
   const DEMO_ANTS = [
     { id: 9101, side: "player", fruit: "tomato",     cx: 0.26, cy: 0.36, rx: 0.15, ry: 0.10, k: 1, ph: 0.00 },
     { id: 9102, side: "player", fruit: "strawberry", cx: 0.50, cy: 0.62, rx: 0.19, ry: 0.11, k: 1, ph: 1.35 },
@@ -2463,7 +2748,7 @@
     { id: 9203, side: "ai",     fruit: "watermelon", cx: 0.52, cy: 0.24, rx: 0.16, ry: 0.10, k: 1, ph: 0.80 },
     { id: 9204, side: "ai",     fruit: "tomato",     cx: 0.22, cy: 0.72, rx: 0.14, ry: 0.11, k: 1, ph: 2.10 }
   ];
-  const demoState = { t: 0, paused: false, win: null, ants: [], frog: null, wasp: null };
+  const demoState = { t: 0, paused: false, win: null, ants: [], frog: null, wasp: null, waspHitFired: false };
 
   function refreshDemoWindow() {
     let y0 = 0, y1 = state.vh;
@@ -2544,38 +2829,72 @@
     }
     demoState.frog = frog;
 
-    // 🐝 6.5–10.0s: 날렵한 말벌이 정원을 가로질러 날아와 호박색 예고 링 → 놀라 슝 퇴장
+    // 🐝 6.5–10.0s: 날렵한 말벌이 날아와 호박색 예고 링 + 점선 조준 → 샥 급강하 콕! (개미 잠시 사라짐 · 핍 ●●●→●●○) → 잠시 정지 후 부드럽게 이탈
     let wasp = null;
     if (t >= DEMO_WASP.start && t < DEMO_WASP.end) {
       const lt = t - DEMO_WASP.start;
-      const q1 = DEMO_WASP.flyin, q2 = q1 + DEMO_WASP.telegraph, q3 = q2 + DEMO_WASP.scared, q4 = q3 + DEMO_WASP.flyout;
+      const q1 = DEMO_WASP.flyin;
+      const q2 = q1 + DEMO_WASP.telegraph;
+      const q3 = q2 + DEMO_WASP.dart;
+      const q4 = q3 + DEMO_WASP.hover;
+      const q5 = q4 + DEMO_WASP.flyout;
       const homeX = w + 46, homeY = gy0 + H * 0.20;
       const hx = w * 0.60, hy = gy0 + H * 0.38;
+      // 예고 대상: 수박을 나르는 AI 개미 9203 (예고 내내 같은 대상을 실시간 조준)
+      let target = null;
+      for (let i = 0; i < out.length; i++) if (out[i].id === 9203) { target = out[i]; break; }
+      if (!target) target = out[0] || null;
+      // 타격 순간(상수 시각)의 대상 개미 좌표 — 개미가 사라진 뒤에도 콕! 표시가 제자리에 머물도록 고정
+      let hitX = target ? target.x : hx, hitY = target ? target.y : hy;
+      const hitT = DEMO_WASP.start + DEMO_WASP.flyin + DEMO_WASP.telegraph + DEMO_WASP.hitAt;
+      for (let i = 0; i < DEMO_ANTS.length; i++) {
+        if (DEMO_ANTS[i].id === 9203) {
+          const d = DEMO_ANTS[i];
+          const aHit = omega * hitT * d.k + d.ph;
+          hitX = w * (d.cx + Math.cos(aHit) * d.rx);
+          hitY = gy0 + H * (d.cy + Math.sin(aHit) * d.ry);
+          break;
+        }
+      }
+      const hoverX = hitX, hoverY = Math.max(gy0 + 14, hitY - 26);
       let phase, ft, x, y, look = -1;
       if (lt < q1) {
         phase = "flyin"; ft = lt;
         const p = clamp(lt / q1, 0, 1), e = 1 - Math.pow(1 - p, 2);
         x = homeX + (hx - homeX) * e; y = homeY + (hy - homeY) * e - Math.sin(p * Math.PI) * 10;
-      } else if (lt < q2) { phase = "telegraph"; ft = lt - q1; x = hx; y = hy; }
-      else if (lt < q3) {
-        phase = "scared"; ft = lt - q2;
-        x = hx + Math.sin(ft * 55) * 7; y = hy + Math.cos(ft * 47) * 3;
+      } else if (lt < q2) {
+        phase = "telegraph"; ft = lt - q1; x = hx; y = hy;
+      } else if (lt < q3) {
+        phase = "dart"; ft = lt - q2;
+        const p = clamp(ft / DEMO_WASP.dartMove, 0, 1), e = p * p; // 실제 말벌처럼 ~0.14초 만에 샥! 닿는다
+        x = hx + (hitX - hx) * e; y = hy + (hitY - hy) * e;
       } else if (lt < q4) {
-        phase = "flyout"; ft = lt - q3; look = 1;
-        const p = clamp(ft / DEMO_WASP.flyout, 0, 1), e = p * p;
-        x = hx + (w + 60 - hx) * e; y = hy + (gy0 - 26 - hy) * e;
-      } else { phase = "gone"; ft = lt - q4; look = 1; x = w + 60; y = gy0 - 26; }
-      // 예고 대상: 수박을 나르는 AI 개미 9203 (예고 내내 같은 대상을 실시간 조준)
-      let target = null;
-      for (let i = 0; i < out.length; i++) if (out[i].id === 9203) { target = out[i]; break; }
-      if (!target) target = out[0] || null;
+        phase = "hover"; ft = lt - q3;
+        const k = Math.min(1, ft / 0.10);
+        x = hitX + (hoverX - hitX) * k; y = hitY + (hoverY - hitY) * k;
+      } else if (lt < q5) {
+        phase = "flyout"; ft = lt - q4; look = 1;
+        const p = clamp(ft / DEMO_WASP.flyout, 0, 1), e = p * p * (3 - 2 * p); // 부드럽게 가속하며 화면 밖으로
+        x = hoverX + ((w + 60) - hoverX) * e;
+        y = hoverY + ((gy0 - 26) - hoverY) * e - Math.sin(p * Math.PI) * 12;
+      } else { phase = "gone"; ft = lt - q5; look = 1; x = w + 60; y = gy0 - 26; }
+      // 타격 판정: dart 0.13s부터 (개미 사라짐 · 핍 ●●●→●●○) — hover/flyout/gone 동안 유지, 0.0s 루프에서 깨끗이 복원
+      const hit = (phase === "dart" && ft >= DEMO_WASP.hitAt) || phase === "hover" || phase === "flyout" || phase === "gone";
+      let postHit = 0;
+      if (hit) {
+        if (phase === "dart") postHit = ft - DEMO_WASP.hitAt;
+        else if (phase === "hover") postHit = (DEMO_WASP.dart - DEMO_WASP.hitAt) + ft;
+        else if (phase === "flyout") postHit = (DEMO_WASP.dart - DEMO_WASP.hitAt) + DEMO_WASP.hover + ft;
+        else postHit = 9;
+      }
       wasp = {
         id: 1.5, kind: "wasp", entrance: "right", dir: -1, look: look,
-        x: x, y: y, fromX: homeX, fromY: homeY,
-        phase: phase, t: ft, eaten: 0, strikesMax: 3, strikesLeft: 3,
-        scared: phase === "scared", flash: phase === "scared" ? 0.55 * Math.max(0, 1 - ft / DEMO_WASP.scared) : 0,
+        x: x, y: y, fromX: hx, fromY: hy, hitX: hitX, hitY: hitY, hoverX: hoverX, hoverY: hoverY,
+        phase: phase, t: ft, eaten: hit ? 1 : 0, strikesMax: 3, strikesLeft: hit ? 2 : 3,
+        maxEat: 3, hit: hit, postHit: postHit,
+        scared: false, flash: hit && postHit < 0.34 ? 0.55 * Math.max(0, 1 - postHit / 0.34) : 0,
         targetId: target ? target.id : null, targetRef: target,
-        aimX: target ? target.x : hx, aimY: target ? target.y : hy,
+        aimX: hitX, aimY: hitY,
         bob: 0.7, paused: false, orbitA0: 0, orbitSpd: 1, orbitDir: -1, orbitLane: 0
       };
     }
@@ -2584,18 +2903,31 @@
 
   function updateDemo(dt) {
     if (!demoState.paused) {
+      const prevT = demoState.t;
       demoState.t += dt;
-      if (demoState.t >= DEMO_LOOP) demoState.t = demoState.t % DEMO_LOOP;
+      if (demoState.t >= DEMO_LOOP) { demoState.t = demoState.t % DEMO_LOOP; demoState.waspHitFired = false; }
+      const hitT = DEMO_WASP.start + DEMO_WASP.flyin + DEMO_WASP.telegraph + DEMO_WASP.hitAt;
+      if (!demoState.waspHitFired && prevT < hitT && demoState.t >= hitT) {
+        demoState.waspHitFired = true;
+        if (demoState.wasp && demoState.wasp.hitX != null) addBurst(demoState.wasp.hitX, demoState.wasp.hitY, 6, "#FFE28A");
+      }
     }
     buildDemoActors(demoState.t);
   }
 
+  // v0.8.5: 데모에서 잠시 사라지는 개미 id — 청개구리 삼킴(gulp) 중 대상 + 말벌 콕! 타격 뒤 대상 (루프 0.0s에서 자동 복원)
+  function demoHiddenAntIds(frog, wasp) {
+    const ids = [];
+    if (frog && frog.targetId != null && (frog.phase === "gulp" || (frog.phase === "snap" && frog.t >= 0.10))) ids.push(frog.targetId);
+    if (wasp && wasp.hit && wasp.targetId != null && ids.indexOf(wasp.targetId) < 0) ids.push(wasp.targetId);
+    return ids;
+  }
+
   function drawDemoActors(g, t) {
     const antsArr = demoState.ants, frog = demoState.frog, wasp = demoState.wasp;
-    let hiddenId = null;
-    if (frog && frog.targetId != null && (frog.phase === "gulp" || (frog.phase === "snap" && frog.t >= 0.10))) hiddenId = frog.targetId;
+    const hiddenIds = demoHiddenAntIds(frog, wasp);
     for (let i = 0; i < antsArr.length; i++) {
-      if (antsArr[i].id === hiddenId) continue;
+      if (hiddenIds.indexOf(antsArr[i].id) >= 0) continue;
       drawAnt(g, antsArr[i], t);
     }
     if (frog) {
@@ -2629,18 +2961,38 @@
         g.restore();
       }
       if (wasp.phase !== "gone") drawPredator(g, wasp, t);
-      if (wasp.phase === "scared") {
-        const p = clamp(wasp.t / DEMO_WASP.scared, 0, 1);
-        g.save();
-        g.globalAlpha = Math.max(0, 1 - p * 0.75);
-        g.font = '700 14px Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
-        g.textAlign = "center"; g.textBaseline = "middle";
-        g.lineWidth = 3.2; g.lineJoin = "round";
-        g.strokeStyle = "rgba(255,250,235,0.94)";
-        const tx = wasp.x, ty = wasp.y - 52 - p * 10;
-        g.strokeText("앗!", tx, ty);
-        g.fillStyle = "#8A5A06"; g.fillText("앗!", tx, ty);
-        g.restore();
+      if (wasp.hit) {
+        // v0.8.5: 콕! 타격 — 대상 개미 자리에서 작은 따뜻한 금빛 버스트 + "콕!" 플로터 (0.9초쯤 떠오르며 사라짐)
+        const tx = wasp.hitX, ty = wasp.hitY, ph = wasp.postHit;
+        const bp = clamp(ph / 0.42, 0, 1);
+        if (bp < 1) {
+          g.save();
+          g.globalAlpha = 1 - bp * 0.85;
+          for (let i = 0; i < 7; i++) {
+            const a = (i / 7) * Math.PI * 2 + 0.45;
+            const dist = 5 + bp * (11 + (i % 3) * 4.5);
+            g.fillStyle = i % 2 === 0 ? "#FFD76E" : "#FFF2BC";
+            g.beginPath();
+            g.arc(tx + Math.cos(a) * dist, ty + Math.sin(a) * dist, 2.5 * (1 - bp * 0.55), 0, Math.PI * 2);
+            g.fill();
+          }
+          g.strokeStyle = "rgba(255,214,110,0.86)"; g.lineWidth = 2;
+          g.beginPath(); g.arc(tx, ty, 5 + bp * 17, 0, Math.PI * 2); g.stroke();
+          g.restore();
+        }
+        const kp = clamp(ph / 0.9, 0, 1);
+        if (kp < 1) {
+          g.save();
+          g.globalAlpha = Math.max(0, 1 - kp * kp);
+          g.font = '700 15px Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
+          g.textAlign = "center"; g.textBaseline = "middle";
+          g.lineWidth = 3.2; g.lineJoin = "round";
+          g.strokeStyle = "rgba(255,250,235,0.94)";
+          const fy = ty + 24 + kp * 15; // 핍 배지(위쪽)와 겹치지 않게 대상 아래에서 떠오름
+          g.strokeText("콕!", tx, fy);
+          g.fillStyle = "#8A5A06"; g.fillText("콕!", tx, fy);
+          g.restore();
+        }
       }
     }
   }
@@ -2738,6 +3090,7 @@
     };
     foods.push(f);
     if (state.stats.spawned[type] != null) state.stats.spawned[type]++;
+    if (!spec.big) recordRecentSpawnAt(type, state.elapsed); // v0.8.5: 15초 쏠림 방지 기록
     if (spec.big) {
       // a big fruit just appeared: AI workers re-check their target quickly to contest it
       for (let i = 0; i < ants.length; i++) {
@@ -2816,6 +3169,7 @@
     state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
+    state.recentSpawns = []; // v0.8.5: 15초 쏠림 방지 기록 초기화
     state.aiWorkerSeq = 0;
     state.playerRespawnSec = 10; state.aiRespawnSec = 10;
     resetPredatorState();
@@ -2823,7 +3177,7 @@
     resetNest(state.hillsA[0], 2);
     // v0.8.4: 시작 화면 실시간 데모 — 0초부터 10초 루프(개미 → 청개구리 → 말벌)
     demoState.t = 0; demoState.paused = false;
-    demoState.ants = []; demoState.frog = null; demoState.wasp = null;
+    demoState.ants = []; demoState.frog = null; demoState.wasp = null; demoState.waspHitFired = false;
     adOverlay.classList.add("hidden");
     refreshDaily();
     refreshDemoWindow();
@@ -2847,6 +3201,7 @@
     state.hasForaged = false;
     state.stats = freshStats();
     state.shake = 0;
+    state.recentSpawns = []; // v0.8.5: 판 시작 시 15초 쏠림 방지 기록 초기화 (spawnInitialFoods보다 먼저)
     nestFx.length = 0; nestHearts.length = 0;
     resetNest(state.hillsP[0], 0);
     resetNest(state.hillsA[0], 0);
@@ -5201,7 +5556,7 @@
     const bh = bandHeight(), bh06 = bandHeightV06();
     const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.8.4",
+      version: "v0.8.5",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -5349,6 +5704,7 @@
         windowStart: predCfgNow().windowStart, windowEnd: predCfgNow().windowEnd,
         count: predCfgNow().count, maxEaten: predCfgNow().maxEaten, maxPerFrog: predCfgNow().maxPerFrog,
         maxPerWasp: predCfgNow().maxPerWasp || predCfgNow().maxPerFrog,
+        maxPerList: (predCfgNow().maxPerList || []).slice(),
         tapRadius: PREDATOR_TAP_RADIUS,
         toast: predCfgNow().toast,
         schedule: state.predatorSchedule.slice(),
@@ -5358,7 +5714,7 @@
         active: state.predators.map(function (f) {
           return { id: f.id, kind: f.kind, entrance: f.entrance, dir: f.dir, look: f.look,
             x: Math.round(f.x), y: Math.round(f.y), phase: f.phase, t: +f.t.toFixed(2), eaten: f.eaten,
-            strikesMax: f.strikesMax, strikesLeft: f.strikesLeft, scared: !!f.scared, targetId: f.targetId, paused: !!f.paused, aimX: Math.round(f.aimX), aimY: Math.round(f.aimY) };
+            strikesMax: f.strikesMax, strikesLeft: f.strikesLeft, maxEat: f.maxEat || f.strikesMax, scared: !!f.scared, targetId: f.targetId, paused: !!f.paused, aimX: Math.round(f.aimX), aimY: Math.round(f.aimY) };
         }),
         spawns: state.predatorLog.spawns.slice(),
         eats: state.predatorLog.eats.slice(),
@@ -5409,12 +5765,14 @@
         antSides: { player: demoState.ants.filter(function (a) { return a.side === "player"; }).length, ai: demoState.ants.filter(function (a) { return a.side === "ai"; }).length },
         antFruits: demoState.ants.map(function (a) { return a.carriedType; }),
         ants: demoState.ants.map(function (a) { return { id: a.id, side: a.side, fruit: a.carriedType, x: Math.round(a.x), y: Math.round(a.y) }; }),
+        hiddenAntIds: demoHiddenAntIds(demoState.frog, demoState.wasp),
+        hiddenAntCount: demoHiddenAntIds(demoState.frog, demoState.wasp).length,
         frog: demoState.frog ? { phase: demoState.frog.phase, t: +demoState.frog.t.toFixed(2), x: Math.round(demoState.frog.x), y: Math.round(demoState.frog.y), targetId: demoState.frog.targetId, aimX: Math.round(demoState.frog.aimX), aimY: Math.round(demoState.frog.aimY) } : null,
-        wasp: demoState.wasp ? { phase: demoState.wasp.phase, t: +demoState.wasp.t.toFixed(2), x: Math.round(demoState.wasp.x), y: Math.round(demoState.wasp.y), strikesMax: demoState.wasp.strikesMax, strikesLeft: demoState.wasp.strikesLeft, targetId: demoState.wasp.targetId, targetAimX: Math.round(demoState.wasp.aimX), targetAimY: Math.round(demoState.wasp.aimY) } : null
+        wasp: demoState.wasp ? { phase: demoState.wasp.phase, t: +demoState.wasp.t.toFixed(2), x: Math.round(demoState.wasp.x), y: Math.round(demoState.wasp.y), strikesMax: demoState.wasp.strikesMax, strikesLeft: demoState.wasp.strikesLeft, targetId: demoState.wasp.targetId, targetAimX: Math.round(demoState.wasp.aimX), targetAimY: Math.round(demoState.wasp.aimY), eaten: demoState.wasp.eaten, hit: !!demoState.wasp.hit, maxEat: demoState.wasp.maxEat || 3, hitX: demoState.wasp.hitX != null ? Math.round(demoState.wasp.hitX) : null, hitY: demoState.wasp.hitY != null ? Math.round(demoState.wasp.hitY) : null } : null
       },
       // v0.8.4: 자장가풍 배경음악 상태 (읽기 전용)
       bgm: {
-        enabled: !!bgmSettings.enabled,
+        enabled: !!audioSettings.bgmOn,
         track: bgm.track,
         playing: !!(bgm.playing && !bgm.paused && bgm.track),
         paused: !!bgm.paused,
@@ -5439,7 +5797,23 @@
         toggleText: bgmCfgToggle ? bgmCfgToggle.textContent.trim() : "",
         toggleAria: bgmCfgToggle ? (bgmCfgToggle.getAttribute("aria-checked") || "") : "",
         modalOpen: warnCfgOverlay ? !warnCfgOverlay.classList.contains("hidden") : false,
-        sfxCount: 0
+        // v0.8.5: 공격 효과음 설정 · 카운터 (읽기 전용 — 스피커 없이 Playwright가 트리거 검증)
+        sfxCount: sfxStats.playCount,
+        sfxEnabled: !!audioSettings.sfxOn,
+        sfxPlayCount: sfxStats.playCount,
+        sfxFrogCount: sfxStats.frogCount,
+        sfxWaspCount: sfxStats.waspCount,
+        lastSfx: sfxStats.lastSfx,
+        lastSfxAtSec: sfxStats.lastAtSec,
+        sfxToggleText: sfxCfgToggle ? sfxCfgToggle.textContent.trim() : "",
+        sfxToggleAria: sfxCfgToggle ? (sfxCfgToggle.getAttribute("aria-checked") || "") : "",
+        audioStorage: lsGet(LS_KEYS.audioSettings) || "",
+        sfxDesign: {
+          frogDur: SFX_CFG.FROG_DUR, frogOut: SFX_CFG.FROG_OUT, frogPop: SFX_CFG.FROG_POP, frogBack: SFX_CFG.FROG_BACK,
+          frogNoisePeak: SFX_CFG.FROG_NOISE_PEAK, frogSinePeak: SFX_CFG.FROG_SINE_PEAK, frogPopPeak: SFX_CFG.FROG_POP_PEAK,
+          waspDur: SFX_CFG.WASP_DUR, waspWhistlePeak: SFX_CFG.WASP_WHISTLE_PEAK, waspNoisePeak: SFX_CFG.WASP_NOISE_PEAK,
+          waspAttack: SFX_CFG.WASP_WHISTLE_ATTACK
+        }
       },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
@@ -5483,7 +5857,14 @@
       bigTimer: +state.bigTimer.toFixed(2),
       hillCfg: {
         hills: hillCount(), regularTarget: hillCfg().regularTarget, bigMax: hillCfg().bigMax,
-        bigFirstMin: hillCfg().bigFirstMin, bigNextMin: hillCfg().bigNextMin
+        bigFirstMin: hillCfg().bigFirstMin, bigFirstRange: hillCfg().bigFirstRange,
+        bigNextMin: hillCfg().bigNextMin, bigNextRange: hillCfg().bigNextRange
+      },
+      recentSpawns: state.recentSpawns.map(function (r) { return { type: r.type, time: r.time }; }),
+      recentWindowSec: RECENT_WINDOW_SEC,
+      fruitPools: {
+        regular: { 1: REGULAR_POOL[1], 2: REGULAR_POOL[2] },
+        big: { 1: BIG_POOL[1], 2: BIG_POOL[2] }
       },
       foods: foods.map(function (f) {
         return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), yFrac: +(f.y / state.vh).toFixed(4), remaining: f.remaining, r: +foodRadius(f).toFixed(1) };
@@ -5522,7 +5903,7 @@
   }
 
   window.__antWars = {
-    version: "v0.8.4",
+    version: "v0.8.5",
     state: snapshot,
     // v0.8.4 테스트 훅: 10초 데모 시간 이동/일시고정 · 배경음악 토글
     setDemoTime: function (sec) {
@@ -5535,6 +5916,44 @@
     },
     setDemoPaused: function (on) { demoState.paused = !!on; return snapshot(); },
     toggleBgm: function () { toggleBgmSetting(); return snapshot(); },
+    toggleSfx: function () { toggleSfxSetting(); return snapshot(); },
+    // v0.8.5 테스트 훅: 과일 확률 표본 추출(상태 무변경) · 15초 쏠림 방지 시퀀스
+    sampleRegularPicks: function (n) {
+      const saved = state.recentSpawns.slice();
+      state.recentSpawns = [];
+      const counts = {};
+      const N = Math.max(1, Math.min(20000, Number(n) || 100));
+      for (let i = 0; i < N; i++) {
+        const t = pickRegularType(state.elapsed);
+        counts[t] = (counts[t] || 0) + 1;
+      }
+      state.recentSpawns = saved;
+      return counts;
+    },
+    sampleBigPicks: function (n) {
+      const counts = {};
+      const N = Math.max(1, Math.min(20000, Number(n) || 100));
+      for (let i = 0; i < N; i++) {
+        const t = pickBigType();
+        counts[t] = (counts[t] || 0) + 1;
+      }
+      return counts;
+    },
+    simulateRegularSequence: function (n, stepSec) {
+      const N = Math.max(1, Math.min(500, Number(n) || 100));
+      const step = Number(stepSec) > 0 ? Number(stepSec) : 1.0;
+      const saved = state.recentSpawns.slice();
+      state.recentSpawns = [];
+      const seq = [];
+      for (let i = 0; i < N; i++) {
+        const tm = +(i * step).toFixed(3);
+        const t = pickRegularType(tm);
+        seq.push(t);
+        recordRecentSpawnAt(t, tm);
+      }
+      state.recentSpawns = saved;
+      return seq;
+    },
     // v0.8.1 테스트 훅: 09:00 일일 리셋 검증용 가짜 현재 시각 · 출석/부활권 · 완료 판 수
     setNow: function (ms) { state.nowOverride = (ms == null ? null : Number(ms)); refreshDaily(); return snapshot(); },
     refreshDaily: function () { const ch = refreshDaily(); return snapshot(); },
@@ -5652,6 +6071,8 @@
   if (warnCfgBtn) warnCfgBtn.addEventListener("click", function () { openWarnSettings(); });
   // v0.8.4: ⚙️ 설정 — 배경음악 ON/OFF
   if (bgmCfgToggle) bgmCfgToggle.addEventListener("click", function () { toggleBgmSetting(); });
+  // v0.8.5: ⚙️ 설정 — 🔊 공격 효과음 ON/OFF
+  if (sfxCfgToggle) sfxCfgToggle.addEventListener("click", function () { toggleSfxSetting(); });
   if (warnCfgToggle) warnCfgToggle.addEventListener("click", function () {
     warnSettings.on = !warnSettings.on; saveWarnSettings(); applyWarnSettings();
   });
