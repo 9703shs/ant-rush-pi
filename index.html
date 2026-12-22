@@ -304,55 +304,61 @@
     border: 1px solid rgba(196,155,75,0.45);
     padding: 3px 9px; border-radius: 999px; margin-bottom: 7px;
   }
-  .start-card { text-align: center; max-width: 392px; }
+  /* ───── v0.8.4: 시작 화면 — 위·아래 반투명 카드 + 가운데가 열린 실시간 정원 데모 창 ─────
+     긴 규칙 설명 박스(7줄)는 완전히 제거하고 규칙은 ? 도움말 안에만 둔다. */
+  #startOverlay {
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(72,62,30,0.16) 0%, rgba(72,62,30,0) 24%, rgba(72,62,30,0) 68%, rgba(72,62,30,0.20) 100%);
+    overflow: hidden;
+  }
+  .start-top-card, .start-bottom-card {
+    position: relative; width: 100%; max-width: 404px; flex: 0 0 auto;
+    background: linear-gradient(165deg, rgba(255,250,235,0.94) 0%, rgba(250,240,214,0.90) 100%);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1.5px solid rgba(255,255,255,0.88);
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(64,44,12,0.30), inset 0 1px 0 #fff;
+    color: var(--ink); text-align: center;
+    padding: 8px 12px 9px;
+  }
+  #startOverlay .start-window { flex: 1 1 auto; width: 100%; min-height: 0; pointer-events: none; }
+  /* 시작 화면에서는 뒤의 HUD를 보이지 않게(레이아웃 높이는 유지해 캔버스 크기 고정) */
+  #app.idle #hud { visibility: hidden; }
   .game-title {
     font-family: var(--font-title); font-weight: 400;
-    font-size: clamp(20px, 6vw, 25px); line-height: 1.16;
-    margin: 0 0 4px; color: #4A3420; letter-spacing: -0.3px;
+    font-size: clamp(21px, 6vw, 26px); line-height: 1.14;
+    margin: 0 0 2px; color: #4A3420; letter-spacing: -0.3px;
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 5px;
   }
   .game-title .title-dot { color: #C9893A; }
   .subtitle {
-    font-family: var(--font-title); font-size: 14px; color: #A14C32;
-    margin: 0 0 9px;
+    font-family: var(--font-title); font-size: 13px; color: #A14C32; line-height: 1.2;
+    margin: 0 0 4px;
   }
-  .team-legend { display: flex; justify-content: center; align-items: center; gap: 6px; margin: -4px 0 8px; }
+  .team-legend { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 0 0 3px; }
   .team-chip {
     display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11px; font-weight: 800; line-height: 1.2;
-    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    font-size: 10.5px; font-weight: 800; line-height: 1.2;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
     border: 1px solid rgba(120,100,60,0.4);
   }
   .team-chip.p { background: #FFFDF5; color: #4A3E2A; }
   .team-chip.a { background: #232327; color: #F4F1E8; border-color: #101013; }
   .fruit-guide {
     display: block; width: fit-content; max-width: 100%;
-    margin: 0 auto 10px; padding: 4px 10px;
+    margin: 0 auto; padding: 2px 9px;
     white-space: nowrap; overflow: hidden;
     font-family: var(--font-body); font-weight: 800;
-    font-size: clamp(10px, 2.9vw, 12px); line-height: 1.25;
-    color: #6B4A16; background: rgba(255,246,218,0.94);
-    border: 1px solid rgba(190,150,70,0.48); border-radius: 999px;
+    font-size: 10px; line-height: 1.25;
+    color: #6B4A16; background: rgba(255,246,218,0.9);
+    border: 1px solid rgba(190,150,70,0.42); border-radius: 999px;
     letter-spacing: -0.2px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
   }
-  .tips {
-    display: flex; flex-direction: column; gap: 6px;
-    background: rgba(255,251,238,0.82);
-    border: 1px solid rgba(188,152,88,0.35);
-    border-radius: 16px; padding: 9px 10px; margin-bottom: 11px;
-    text-align: left;
-  }
-  .tip { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.35; color: #5A432A; }
-  .tip b { font-weight: 800; color: #44301C; }
-  .tip-ico { flex: 0 0 22px; text-align: center; font-size: 16px; line-height: 1; }
-  .pick-head {
-    font-family: var(--font-title); font-size: 13.5px; color: #5B4328;
-    margin-bottom: 5px;
-  }
-  .dur-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 11px; }
+  .dur-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
   .dur-btn {
-    position: relative; min-height: 56px; min-width: 0; padding: 5px 2px;
+    position: relative; min-height: 50px; min-width: 0; padding: 3px 2px;
     border-radius: 14px; border: 2px solid #E4CC9E; background: #FFF9EC;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     cursor: pointer; color: #4B3724; box-shadow: 0 2px 0 rgba(150,115,60,0.18);
@@ -392,7 +398,6 @@
     padding: 5px 12px;
   }
   .ghost-btn:active { transform: translateY(2px); box-shadow: none; }
-  .footnote { font-size: 11px; color: #826B4D; margin: 9px 0 0; line-height: 1.3; }
 
   /* ───── Pause ───── */
   .pause-card { max-width: 330px; text-align: center; padding: 18px 16px 16px; }
@@ -492,7 +497,7 @@
 
   .checkin-card {
     display: flex; align-items: center; gap: 8px; width: 100%;
-    min-height: 50px; padding: 6px 9px; margin: 0 0 10px;
+    min-height: 46px; padding: 5px 8px; margin: 0 0 7px;
     border-radius: 15px; border: 1.5px solid #D8BE8E;
     background: linear-gradient(160deg, #FFFDF4, #F8EDD2);
     color: #4B3724; text-align: left; cursor: pointer;
@@ -583,6 +588,7 @@
     .help-btn { font-size: 11.5px; padding: 0 9px; }
     .help-btn.warn-open-btn { padding: 0 7px; font-size: 11px; }
     .start-top .kicker { font-size: 10px; padding: 3px 7px; }
+    .fruit-guide { font-size: 9.5px; padding: 2px 7px; }
   }
 
   @media (max-width: 380px) {
@@ -595,24 +601,38 @@
 
   @media (max-height: 700px) {
     .card { padding-top: 12px; padding-bottom: 11px; }
-    .tips { gap: 4px; padding: 7px 9px; margin-bottom: 8px; }
-    .dur-btn { min-height: 44px; }
-    .dur-grid { margin-bottom: 9px; }
-    .start-card .footnote { margin-top: 6px; }
+    /* v0.8.4: 짧은 화면(360×667)에서도 시작 화면 전체가 한 화면에 100% 수납되도록 압축 */
+    #startOverlay { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    .start-top-card { padding: 6px 10px 7px; }
+    .start-bottom-card { padding: 6px 10px 8px; }
+    .start-top { margin-bottom: 3px; }
+    .start-top-card .game-title { font-size: 20px; margin-bottom: 1px; }
+    .start-top-card .subtitle { font-size: 12px; margin-bottom: 2px; }
+    .start-top-card .team-legend { margin-bottom: 0; }
+    .start-top-card .fruit-guide { display: none; }
+    .start-bottom-card .checkin-card { min-height: 42px; padding: 4px 7px; margin-bottom: 6px; }
+    .start-bottom-card .cal-badge { flex-basis: 27px; width: 27px; }
+    .start-bottom-card .cal-day { font-size: 14px; }
+    .start-bottom-card .dur-grid { margin-bottom: 6px; gap: 6px; }
+    .start-bottom-card .dur-btn { min-height: 42px; padding: 2px 2px; }
+    .start-bottom-card .dur-btn .d-name { font-size: 17px; }
+    .start-bottom-card .primary-btn { min-height: 46px; font-size: 19px; }
+    .warn-card { padding-top: 11px; padding-bottom: 10px; }
+    .warn-desc { margin-bottom: 7px; line-height: 1.42; }
+    .warn-row { padding: 6px 9px; margin-bottom: 7px; }
+    .warn-sec { margin: 5px 0 4px; }
+    .warn-preview { margin: 7px 0 8px; min-height: 50px; }
+    .warn-card .primary-btn { min-height: 44px; }
   }
   @media (max-height: 800px) {
     .hud-top { height: 40px; }
     .hud-status { height: 18px; margin-top: 1px; }
-    .start-card { padding: 12px 14px 11px; }
     .game-title { font-size: 21px; }
-    .subtitle { font-size: 13px; margin-bottom: 7px; }
-    .fruit-guide { margin-bottom: 8px; }
-    .tips { gap: 4px; padding: 7px 9px; margin-bottom: 8px; }
-    .tip { font-size: 11px; line-height: 1.3; }
-    .pick-head { margin-bottom: 4px; }
-    .dur-btn { min-height: 50px; }
-    .dur-grid { margin-bottom: 8px; }
-    .primary-btn { min-height: 50px; font-size: 19px; }
+    .subtitle { font-size: 12.5px; margin-bottom: 3px; }
+    .dur-btn { min-height: 46px; }
+    .dur-grid { margin-bottom: 7px; }
+    .primary-btn { min-height: 48px; font-size: 19px; }
+    .start-bottom-card .primary-btn { min-height: 48px; }
   }
 </style>
 </head>
@@ -682,13 +702,13 @@
 
 <div id="toast" aria-live="polite"></div>
 
-<!-- 시작 모달 -->
-<div id="startModal" class="overlay">
-  <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+<!-- 시작 화면 (v0.8.4: 위·아래 반투명 카드 + 가운데 열린 10초 실시간 정원 데모) -->
+<div id="startOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+  <div class="start-top-card">
     <div class="start-top">
-      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.3</div>
+      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.4</div>
       <div class="start-actions">
-        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 시간 임박 경고 테두리">⚙️ 설정</button>
+        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 시간 임박 경고 테두리">⚙️ 설정</button>
         <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
       </div>
     </div>
@@ -699,6 +719,9 @@
       <span class="team-chip a"><i class="dot a"></i>AI 개미 · 검정</span>
     </div>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
+  </div>
+  <div class="start-window" aria-hidden="true"></div>
+  <div class="start-bottom-card">
     <button type="button" id="checkinCard" class="checkin-card" aria-label="-SEP 26 출석 체크">
       <span class="cal-badge" aria-hidden="true"><span class="cal-top">-SEP</span><span class="cal-day">26</span></span>
       <span class="chk-main">
@@ -707,16 +730,6 @@
       </span>
       <span class="chk-meta" id="checkinMeta">오전 9시 리셋<br>연속 0일</span>
     </button>
-    <div class="tips">
-      <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발 · 개미가 나눠 운반해요</span></div>
-      <div class="tip"><span class="tip-ico">✨</span><span><b>300점마다 자동 투입!</b> 높은 점수가 닿으면 양쪽 동시 합류<br><span id="tipMilestones">3분: 300점 일+1·병+1 → 600점 일+1</span></span></div>
-      <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up! 자동 발동</b><br>버튼·광고 없이 ×1.75 가속 · 30점 이내면 자동 종료</span></div>
-      <div class="tip"><span class="tip-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져요 · 마지막 +30%</span></div>
-      <div class="tip"><span class="tip-ico">🐸</span><span><b>중반 사냥꾼 등장!</b> 3분 청개구리 · 5분 말벌 3:30~4:30 · 2마리 선회<br>예고 중 <b>톡!</b> 쫓아내기 · 먹힌 개미는 10초 뒤 부활</span></div>
-      <div class="tip"><span class="tip-ico">🔒</span><span><b>판이 끝나면 5초 잠금!</b> 결과 화면의 <b>다시 하기</b>·<b>처음으로</b>가 5초 뒤에 열려요</span></div>
-      <div class="tip"><span class="tip-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b><br>홀수 판(1·3·5…) 끝나면 3초 광고 후 자동으로 이어져요 · 짝수 판은 바로!</span></div>
-    </div>
-    <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
       <button type="button" class="dur-btn selected" data-duration="180" aria-pressed="true">
         <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span><span class="d-pred">🐸 청개구리</span>
@@ -726,7 +739,6 @@
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
-    <p class="footnote">나이·성별 입력 없이 누구나 편하게 · 고른 시간 한 판!</p>
   </div>
 </div>
 
@@ -743,12 +755,12 @@
   </div>
 </div>
 
-<!-- 도움말 모달 (v0.8.3) -->
+<!-- 도움말 모달 (v0.8.4) -->
 <div id="helpOverlay" class="overlay hidden">
   <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-head">
       <h2 id="helpTitle">? 도움말</h2>
-      <span class="help-sub">Ant Rush Pi · v0.8.3</span>
+      <span class="help-sub">Ant Rush Pi · v0.8.4</span>
     </div>
     <ul class="help-list">
       <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI 개미(검정). 3분·5분 중 골라 즐겨요.</span></li>
@@ -758,25 +770,30 @@
       <li><span class="help-ico">👑</span><span><b>여왕개미는 여왕집에서 안전하게!</b> 양팀 여왕개미는 경기 내내 지하 여왕집에서 받은 과일을 먹으며 하트를 띄워요. 말벌 시간에도 과일은 내가 직접 고르고, 예고 중인 말벌을 <b>톡!</b> 눌러 쫓아내요.</span></li>
       <li><span class="help-ico">🔒</span><span><b>결과 화면 5초 잠금!</b> 판이 끝나면 <b>다시 하기</b>·<b>처음으로</b> 버튼이 5초 동안 잠겨 실수로 눌리지 않아요. 버튼에 남은 초가 표시돼요.</span></li>
       <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 잠시 사라졌다가 10초 뒤 자기 여왕집에서 ✨부활! 부활권이 적용된 판은 내 개미만 5초 (AI는 항상 10초).</span></li>
-      <li><span class="help-ico">🚨</span><span><b>막판 20초 경고 테두리!</b> 3분·5분 모두 남은 시간 20초 이하가 되면 화면 안쪽 테두리가 부드럽게 깜빡여요. <b>⚙️ 설정</b>에서 ON/OFF · 색상(빨강/노랑·주황/파랑/초록/보라/흰색) · 밝기 1~5단계를 바꿀 수 있어요.</span></li>
+      <li><span class="help-ico">🚨</span><span><b>막판 20초 경고 테두리!</b> 3분·5분 모두 남은 시간 20초 이하가 되면 화면 안쪽 테두리가 부드럽게 깜빡여요. <b>⚙️ 설정</b>에서 배경음악 ON/OFF · 경고 테두리 ON/OFF · 색상(빨강/노랑·주황/파랑/초록/보라/흰색) · 밝기 1~5단계를 바꿀 수 있어요.</span></li>
+      <li><span class="help-ico">🎵</span><span><b>잔잔한 자장가 배경음악!</b> 3분은 4/4박자 오르골 자장가, 5분은 3/4박자 요람 왈츠 자장가가 아주 낮은 볼륨으로 흘러요. 효과음은 없고 <b>⚙️ 설정</b>에서 ON/OFF(기본 ON)를 바꿀 수 있어요.</span></li>
       <li><span class="help-ico">📅</span><span><b>-SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장 지급. 3분 1장 / 5분 2장 · 2판에 1번 자동 적용, 안 쓴 권은 다음 9시에 소멸.</span></li>
       <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져 마지막엔 +30%.</span></li>
       <li><span class="help-ico">⚡</span><span><b>Rise Up! 자동 발동</b> — 100점(5분 200점) 이상 뒤지면 내 개미 ×1.75 가속, 30점 이내면 자동 종료.</span></li>
       <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b> 홀수 판(1·3·5…)만, 짝수 판은 대기 없이 바로 이어져요.</span></li>
-      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·청개구리·말벌 모두 멈춰요.</span></li>
+      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·청개구리·말벌·배경음악 모두 멈춰요.</span></li>
     </ul>
     <button type="button" id="helpCloseBtn" class="primary-btn">닫기</button>
   </div>
 </div>
 
-<!-- ⚙️ v0.8.2: 시간 임박 경고 테두리 설정 (ON/OFF · 색상 · 밝기 1~5단계) -->
+<!-- ⚙️ v0.8.2/v0.8.4: 설정 — 배경음악 ON/OFF · 시간 임박 경고 테두리 (ON/OFF · 색상 · 밝기 1~5단계) -->
 <div id="warnCfgOverlay" class="overlay hidden">
   <div class="card warn-card" role="dialog" aria-modal="true" aria-labelledby="warnCfgTitle">
     <div class="warn-head">
       <h2 id="warnCfgTitle">⚙️ 설정</h2>
-      <span class="warn-sub">시간 임박 경고 테두리</span>
+      <span class="warn-sub">배경음악 · 시간 임박 경고 테두리</span>
     </div>
-    <p class="warn-desc">3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 안쪽 테두리가 부드럽게 깜빡이며 종료 임박을 알려요. 색약·색맹이나 눈부심에 맞게 색과 밝기를 바꿀 수 있어요.</p>
+    <p class="warn-desc">잔잔한 자장가풍 배경음악(기본 ON · 효과음 없음)이 흐르고, 3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 안쪽 테두리가 부드럽게 깜빡이며 종료 임박을 알려요. 색약·색맹이나 눈부심에 맞게 색과 밝기를 바꿀 수 있어요.</p>
+    <div class="warn-row" id="bgmCfgRow">
+      <span>🎵 배경음악 (자장가)</span>
+      <button type="button" class="warn-toggle on" id="bgmCfgToggle" role="switch" aria-checked="true" aria-label="배경음악 켜기/끄기">ON</button>
+    </div>
     <div class="warn-row">
       <span>경고 테두리 표시</span>
       <button type="button" class="warn-toggle on" id="warnCfgToggle" role="switch" aria-checked="true">ON</button>
@@ -911,7 +928,8 @@
     ticketResolved: "antWars.ticketResolved",
     checkinDay: "antWars.checkinDay",
     checkinStreak: "antWars.checkinStreak",
-    warnSettings: "antWars.warnSettings"
+    warnSettings: "antWars.warnSettings",
+    audioSettings: "antWars.audioSettings"
   };
 
   // v0.8.2: 막판 20초 시간 임박 경고 테두리 설정 (Maze for Pi v0.6.2 방식 · localStorage antWars.warnSettings)
@@ -995,15 +1013,13 @@
   const barAiEl = $("barAi");
   const leadDiffEl = $("leadDiff");
   const waitPrompt = $("waitPrompt");
-  const tipSupportGap = $("tipSupportGap");
-  const tipMilestones = $("tipMilestones");
   const adOverlay = $("adOverlay");
   const adBadge = $("adBadge");
   const adTitle = $("adTitle");
   const adBarFill = $("adBarFill");
   const adNote = $("adNote");
   const toastEl = $("toast");
-  const startModal = $("startModal");
+  const startModal = $("startOverlay");
   const startBtn = $("startBtn");
   const durBtns = Array.prototype.slice.call(document.querySelectorAll(".dur-btn"));
   const pauseOverlay = $("pauseOverlay");
@@ -1040,6 +1056,7 @@
   const warnCfgOverlay = $("warnCfgOverlay");
   const warnCfgToggle = $("warnCfgToggle");
   const warnCfgCloseBtn = $("warnCfgCloseBtn");
+  const bgmCfgToggle = $("bgmCfgToggle");
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
@@ -1437,12 +1454,350 @@
     const ov = document.getElementById("warnCfgOverlay");
     if (!ov) return;
     renderWarnSettingsUI();
+    renderAudioSettingsUI();
     ov.classList.remove("hidden");
   }
   function closeWarnSettings() {
     const ov = document.getElementById("warnCfgOverlay");
     if (ov) ov.classList.add("hidden");
   }
+
+  /* ───────────────────────── v0.8.4: 잔잔한 자장가풍 배경음악 2곡 (Web Audio 합성 · 0바이트 · 효과음 0) ─────────────────────────
+     3분: 4/4박자 오르골 자장가 (C 장조 · 78 BPM · 8마디 ~24.6초 반복)
+     5분: 3/4박자 요람 왈츠 자장가 (F 장조 · 74 BPM · 12마디 ~29.2초 반복)
+     - 순수 코드 합성(외부 음원 0바이트) · 부드러운 어택 ~28ms · 따뜻한 저역통과 1400Hz · 잔잔한 딜레이/스테레오
+     - 개굴·윙·과일·먹방 같은 효과음은 전혀 없다. 배경음악만.
+     - 첫 사용자 제스처에서 AudioContext 생성/재개 · 일시정지·종료 시 페이드 후 오실레이터 정리(누수 0) */
+  const BGM_CFG = {
+    ATTACK_SEC: 0.028,
+    FILTER_HZ: 1400,
+    MASTER_GAIN: 0.85,
+    TRACK_GAIN: 0.22,
+    DELAY_SEC: 0.31, DELAY_FB: 0.22, DELAY_WET: 0.16,
+    DELAY2_SEC: 0.47, DELAY2_WET: 0.09, DELAY2_PAN: 0.35,
+    FADE_IN: 0.70, FADE_OUT: 0.22,
+    LOOKAHEAD: 0.45, TICK_MS: 120,
+    BELL_PEAK: 0.34, PAD_PEAK: 0.055, WALTZ_PAD_PEAK: 0.046, WALTZ_BASS_PEAK: 0.075
+  };
+  const BGM_TRACKS = {
+    "3min": {
+      id: "3min", label: "3분 · 오르골 자장가", meter: 4, bpm: 78, key: "C",
+      melody: [
+        [["E4", 1], ["G4", 1], ["A4", 1], ["G4", 1]],
+        [["F4", 1], ["E4", 1], ["D4", 2]],
+        [["E4", 1], ["G4", 1], ["C5", 1], ["A4", 1]],
+        [["G4", 1], ["E4", 1], ["C4", 2]],
+        [["A4", 1], ["G4", 1], ["F4", 1], ["G4", 1]],
+        [["A4", 1], ["F4", 1], ["C5", 2]],
+        [["G4", 1], ["F4", 1], ["E4", 1], ["D4", 1]],
+        [["E4", 1], ["D4", 1], ["C4", 2]]
+      ],
+      pad: [
+        ["C3", "G3", "E4"], ["D3", "A3", "F4"], ["C3", "G3", "E4"], ["C3", "G3", "E4"],
+        ["F3", "C4", "A4"], ["F3", "C4", "A4"], ["C3", "G3", "E4"], ["C3", "G3", "E4"]
+      ]
+    },
+    "5min": {
+      id: "5min", label: "5분 · 요람 왈츠 자장가", meter: 3, bpm: 74, key: "F",
+      melody: [
+        [["A4", 1], ["G4", 1], ["F4", 1]],
+        [["G4", 1], ["E4", 2]],
+        [["F4", 1], ["A4", 1], ["C5", 1]],
+        [["Bb4", 1], ["A4", 2]],
+        [["G4", 1], ["F4", 1], ["E4", 1]],
+        [["F4", 3]],
+        [["C5", 1], ["A4", 1], ["F4", 1]],
+        [["Bb4", 1], ["G4", 1], ["E4", 1]],
+        [["F4", 1], ["A4", 1], ["C5", 1]],
+        [["D5", 1], ["C5", 1], ["Bb4", 1]],
+        [["A4", 1], ["G4", 1], ["E4", 1]],
+        [["F4", 3]]
+      ],
+      pad: [
+        ["F3", "C4", "A4"], ["C3", "G3", "E4"], ["F3", "C4", "A4"], ["Bb2", "F3", "D4"],
+        ["C3", "G3", "E4"], ["F3", "C4", "A4"], ["F3", "C4", "A4"], ["C3", "G3", "E4"],
+        ["F3", "C4", "A4"], ["Bb2", "F3", "D4"], ["C3", "G3", "E4"], ["F3", "C4", "A4"]
+      ]
+    }
+  };
+  const BGM_NOTE_SEMITONE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function bgmNoteToMidi(name) {
+    const m = /^([A-G])([#b]?)(-?\d+)$/.exec(name);
+    if (!m) return 60;
+    let semi = BGM_NOTE_SEMITONE[m[1]];
+    if (m[2] === "#") semi += 1; else if (m[2] === "b") semi -= 1;
+    return 12 * (parseInt(m[3], 10) + 1) + semi;
+  }
+  function bgmNoteFreq(name) { return 440 * Math.pow(2, (bgmNoteToMidi(name) - 69) / 12); }
+
+  let bgmSettings = { enabled: true };
+  const bgm = {
+    ctx: null, chain: null, trackGain: null,
+    track: null, playing: false, paused: false,
+    barIndex: 0, nextBarTime: 0, timer: null, fadeTimer: null,
+    sources: [],
+    barsScheduled: 0, notesScheduled: 0,
+    supported: (typeof window.AudioContext !== "undefined" || typeof window.webkitAudioContext !== "undefined")
+  };
+  function loadAudioSettings() {
+    bgmSettings = { enabled: true };
+    try {
+      const raw = lsGet(LS_KEYS.audioSettings);
+      if (raw) { const o = JSON.parse(raw); bgmSettings.enabled = o.enabled !== false; }
+    } catch (e) { bgmSettings = { enabled: true }; }
+  }
+  function saveAudioSettings() { lsSet(LS_KEYS.audioSettings, JSON.stringify({ enabled: !!bgmSettings.enabled })); }
+  function renderAudioSettingsUI() {
+    if (!bgmCfgToggle) return;
+    bgmCfgToggle.textContent = bgmSettings.enabled ? "ON" : "OFF";
+    bgmCfgToggle.classList.toggle("on", !!bgmSettings.enabled);
+    bgmCfgToggle.setAttribute("aria-checked", bgmSettings.enabled ? "true" : "false");
+    const row = $("bgmCfgRow");
+    if (row) row.dataset.bgmOn = bgmSettings.enabled ? "1" : "0";
+  }
+  function bgmEnsureContext() {
+    if (!bgm.supported) return false;
+    if (bgm.ctx) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const trackGain = ctx.createGain(); trackGain.gain.value = 0;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass"; filter.frequency.value = BGM_CFG.FILTER_HZ; filter.Q.value = 0.5;
+      const master = ctx.createGain(); master.gain.value = BGM_CFG.MASTER_GAIN;
+      const delay = ctx.createDelay(1.0); delay.delayTime.value = BGM_CFG.DELAY_SEC;
+      const fb = ctx.createGain(); fb.gain.value = BGM_CFG.DELAY_FB;
+      const wet = ctx.createGain(); wet.gain.value = BGM_CFG.DELAY_WET;
+      const delay2 = ctx.createDelay(1.0); delay2.delayTime.value = BGM_CFG.DELAY2_SEC;
+      const wet2 = ctx.createGain(); wet2.gain.value = BGM_CFG.DELAY2_WET;
+      trackGain.connect(filter);
+      filter.connect(master);
+      filter.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
+      if (ctx.createStereoPanner) {
+        const pan = ctx.createStereoPanner(); pan.pan.value = BGM_CFG.DELAY2_PAN;
+        filter.connect(delay2); delay2.connect(wet2); wet2.connect(pan); pan.connect(master);
+      } else {
+        filter.connect(delay2); delay2.connect(wet2); wet2.connect(master);
+      }
+      master.connect(ctx.destination);
+      bgm.ctx = ctx;
+      bgm.trackGain = trackGain;
+      bgm.chain = { trackGain: trackGain, filter: filter, master: master, delay: delay, fb: fb, wet: wet, delay2: delay2, wet2: wet2 };
+      ctx.onstatechange = function () {
+        if (!bgm.ctx) return;
+        if (bgm.ctx.state === "running" && bgm.playing && !bgm.paused && !bgm.timer) {
+          bgm.nextBarTime = 0;
+          bgmStartScheduler();
+        }
+      };
+    } catch (e) {
+      bgm.ctx = null; bgm.chain = null; bgm.trackGain = null;
+      return false;
+    }
+    return true;
+  }
+  function bgmResumeContext() {
+    if (!bgm.ctx) return;
+    try {
+      if (bgm.ctx.state === "suspended") {
+        const p = bgm.ctx.resume();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function bgmClearTimer() {
+    if (bgm.timer) { clearInterval(bgm.timer); bgm.timer = null; }
+    if (bgm.fadeTimer) { clearTimeout(bgm.fadeTimer); bgm.fadeTimer = null; }
+  }
+  function bgmFadeTo(toGain, sec) {
+    if (!bgm.ctx || !bgm.trackGain) return;
+    const now = bgm.ctx.currentTime, g = bgm.trackGain.gain;
+    try {
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(Math.max(0.0001, g.value), now);
+      g.linearRampToValueAtTime(Math.max(0.0001, toGain), now + sec);
+    } catch (e) {}
+  }
+  function bgmTrackSource(osc, endTime) { bgm.sources.push({ osc: osc, end: endTime }); }
+  function bgmPruneSources() {
+    const now = bgm.ctx ? bgm.ctx.currentTime : 0;
+    for (let i = bgm.sources.length - 1; i >= 0; i--) {
+      const s = bgm.sources[i];
+      if (s.end + 0.15 < now) {
+        try { s.osc.disconnect(); } catch (e) {}
+        bgm.sources.splice(i, 1);
+      }
+    }
+  }
+  function bgmStopSources() {
+    for (let i = 0; i < bgm.sources.length; i++) {
+      const s = bgm.sources[i];
+      try { s.osc.stop(); } catch (e) {}
+      try { s.osc.disconnect(); } catch (e) {}
+    }
+    bgm.sources.length = 0;
+  }
+  function bgmPlayBell(dest, freq, when, durSec, peak) {
+    const ctx = bgm.ctx;
+    const g = ctx.createGain();
+    const atk = BGM_CFG.ATTACK_SEC;
+    const endT = when + Math.max(0.55, durSec * 1.28) + 0.06;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peak, when + atk);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * 0.42), when + Math.min(0.5, Math.max(atk + 0.05, durSec * 0.5)));
+    g.gain.exponentialRampToValueAtTime(0.0001, endT);
+    g.connect(dest);
+    const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2.004;
+    const o3 = ctx.createOscillator(); o3.type = "triangle"; o3.frequency.value = freq * 3.01;
+    const g2 = ctx.createGain(); g2.gain.value = 0.16;
+    const g3 = ctx.createGain(); g3.gain.value = 0.05;
+    o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+    o1.start(when); o2.start(when); o3.start(when);
+    o1.stop(endT + 0.02); o2.stop(endT + 0.02); o3.stop(endT + 0.02);
+    bgmTrackSource(o1, endT); bgmTrackSource(o2, endT); bgmTrackSource(o3, endT);
+    bgm.notesScheduled++;
+  }
+  function bgmPlayPad(dest, freq, when, durSec, peak, attack, release) {
+    const ctx = bgm.ctx;
+    const g = ctx.createGain();
+    const endT = when + durSec;
+    const rel = Math.min(release, Math.max(0.08, durSec * 0.6));
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peak, when + attack);
+    g.gain.setValueAtTime(peak, Math.max(when + attack, endT - rel));
+    g.gain.linearRampToValueAtTime(0.0001, endT);
+    g.connect(dest);
+    const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+    const o2 = ctx.createOscillator(); o2.type = "triangle"; o2.frequency.value = freq; o2.detune.value = 5;
+    const g2 = ctx.createGain(); g2.gain.value = 0.35;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    o1.start(when); o2.start(when);
+    o1.stop(endT + 0.03); o2.stop(endT + 0.03);
+    bgmTrackSource(o1, endT); bgmTrackSource(o2, endT);
+  }
+  function bgmScheduleBar(spec, barIdx, t0) {
+    const dest = bgm.trackGain;
+    if (!bgm.ctx || !dest) return;
+    const beat = 60 / spec.bpm;
+    const barDur = beat * spec.meter;
+    const mel = spec.melody[barIdx % spec.melody.length] || [];
+    let b = 0;
+    for (let i = 0; i < mel.length; i++) {
+      const name = mel[i][0], beats = mel[i][1] || 1;
+      bgmPlayBell(dest, bgmNoteFreq(name), t0 + b * beat, beats * beat, BGM_CFG.BELL_PEAK * (i === 0 ? 1 : 0.86));
+      b += beats;
+    }
+    const chord = spec.pad[barIdx % spec.pad.length] || [];
+    if (spec.meter === 4) {
+      // 4/4 오르골 자장가: 마디 전체를 감싸는 포근한 지속 패드
+      for (let i = 0; i < chord.length; i++) {
+        bgmPlayPad(dest, bgmNoteFreq(chord[i]), t0, barDur + 0.35, BGM_CFG.PAD_PEAK * (i === 0 ? 1.25 : 1), 0.85, 1.15);
+      }
+    } else {
+      // 3/4 요람 왈츠: 첫 박 베이스 + 2~3박 부드럽게 출렁이는 화음 패드
+      if (chord.length) bgmPlayPad(dest, bgmNoteFreq(chord[0]), t0, beat * 1.15, BGM_CFG.WALTZ_BASS_PEAK, 0.06, 0.55);
+      for (let i = 1; i < chord.length; i++) bgmPlayPad(dest, bgmNoteFreq(chord[i]), t0 + beat, beat * 2.05, BGM_CFG.WALTZ_PAD_PEAK, 0.24, 0.85);
+      if (chord.length) bgmPlayPad(dest, bgmNoteFreq(chord[0]), t0 + beat, beat * 1.6, BGM_CFG.WALTZ_PAD_PEAK * 0.62, 0.24, 0.70);
+    }
+    bgm.barsScheduled++;
+  }
+  function bgmScheduleTick() {
+    if (!bgm.playing || bgm.paused || !bgm.track) return;
+    const ctx = bgm.ctx;
+    if (!ctx) return;
+    bgmPruneSources();
+    if (ctx.state !== "running") { bgm.nextBarTime = 0; return; } // 자동재생 대기 중에는 미리 쌓지 않는다
+    const spec = BGM_TRACKS[bgm.track];
+    if (!spec) return;
+    const now = ctx.currentTime;
+    if (!bgm.nextBarTime || bgm.nextBarTime < now - 0.08) bgm.nextBarTime = now + 0.08;
+    const beat = 60 / spec.bpm;
+    const barDur = beat * spec.meter;
+    let guard = 0;
+    while (bgm.nextBarTime < now + BGM_CFG.LOOKAHEAD && guard++ < 8) {
+      bgmScheduleBar(spec, bgm.barIndex, bgm.nextBarTime);
+      bgm.nextBarTime += barDur;
+      bgm.barIndex = (bgm.barIndex + 1) % spec.melody.length;
+    }
+  }
+  function bgmStartScheduler() {
+    if (!bgm.ctx || !bgm.track) return;
+    if (bgm.timer) return;
+    bgmScheduleTick();
+    bgm.timer = setInterval(bgmScheduleTick, BGM_CFG.TICK_MS);
+  }
+  function bgmTrackForDuration(sec) { return Number(sec) === 300 ? "5min" : "3min"; }
+  function bgmStart(trackId) {
+    if (!bgmSettings.enabled) { bgmStop(true); bgm.track = null; return; }
+    const spec = BGM_TRACKS[trackId] || BGM_TRACKS["3min"];
+    bgm.track = spec.id;
+    bgm.paused = false;
+    if (!bgmEnsureContext()) { bgm.playing = false; return; }
+    bgmResumeContext();
+    bgmClearTimer();
+    bgmStopSources();
+    bgm.barIndex = 0;
+    bgm.nextBarTime = 0;
+    bgm.playing = true;
+    bgmFadeTo(BGM_CFG.TRACK_GAIN, BGM_CFG.FADE_IN);
+    bgmStartScheduler();
+  }
+  function bgmPause() {
+    if (!bgm.playing || bgm.paused) return;
+    bgm.paused = true;
+    bgm.playing = false;
+    bgmClearTimer();
+    bgmFadeTo(0.0001, BGM_CFG.FADE_OUT);
+    bgm.fadeTimer = setTimeout(function () { bgmStopSources(); }, Math.round(BGM_CFG.FADE_OUT * 1000) + 60);
+  }
+  function bgmResume() {
+    if (!bgmSettings.enabled) return;
+    if (!bgm.track) return;
+    if (!bgmEnsureContext()) return;
+    bgmResumeContext();
+    bgmClearTimer();
+    bgmStopSources();
+    bgm.paused = false;
+    bgm.playing = true;
+    bgm.nextBarTime = 0;
+    bgmFadeTo(BGM_CFG.TRACK_GAIN, 0.35);
+    bgmStartScheduler();
+  }
+  function bgmStop(immediate) {
+    bgm.playing = false;
+    bgm.paused = false;
+    bgmClearTimer();
+    bgmFadeTo(0.0001, immediate ? 0.02 : BGM_CFG.FADE_OUT);
+    if (immediate) bgmStopSources();
+    else bgm.fadeTimer = setTimeout(function () { bgmStopSources(); }, Math.round(BGM_CFG.FADE_OUT * 1000) + 60);
+    bgm.track = null;
+    bgm.barIndex = 0;
+    bgm.nextBarTime = 0;
+  }
+  function toggleBgmSetting() {
+    bgmSettings.enabled = !bgmSettings.enabled;
+    saveAudioSettings();
+    renderAudioSettingsUI();
+    if (!bgmSettings.enabled) {
+      bgmStop(false);
+      if (state.phase === "paused") { bgm.track = null; }
+    } else if (state.phase === "playing") {
+      bgmStart(bgmTrackForDuration(state.selectedDuration));
+    } else if (state.phase === "paused") {
+      bgm.track = bgmTrackForDuration(state.selectedDuration);
+      bgm.playing = false; bgm.paused = true;
+    }
+  }
+  function bgmKickFromGesture() {
+    if (!bgmSettings.enabled) return;
+    if (!bgm.playing) return;
+    if (!bgm.ctx) bgmEnsureContext();
+    bgmResumeContext();
+  }
+  document.addEventListener("pointerdown", bgmKickFromGesture, { capture: true, passive: true });
+  document.addEventListener("touchstart", bgmKickFromGesture, { capture: true, passive: true });
+  document.addEventListener("keydown", bgmKickFromGesture, { capture: true });
 
   /* ───────────────────────── v0.8.1: Mid-game garden predators (frog / wasp) ───────────────────────── */
   function predatorCfgForDuration(sec) { return PREDATORS[Number(sec)] || PREDATORS[180]; }
@@ -2090,6 +2445,206 @@
     }
   }
 
+  /* ───────────────────────── v0.8.4: 시작 화면 10초 무한 반복 실시간 데모 (0바이트 · 기존 캔버스 재사용) ─────────────────────────
+     0.0–3.0s  흰·검정 개미들이 토마토·딸기·사과·수박을 나르며 분주한 햇살 정원
+     3.0–6.5s  🐸 청개구리 등장 → 핑크 점선 예고 → 혀 챡! → 깡충 퇴장
+     6.5–10.0s 🐝 날렵한 말벌 등장 → 호박색 예고 링 → 놀라 슝 퇴장 → 0.0s로 자연 반복
+     실제 경기 점수·타이머·부활권·matchCount·localStorage는 절대 건드리지 않는다. */
+  const DEMO_LOOP = 10.0;
+  const DEMO_FROG = { start: 3.0, end: 6.5, enter: 0.35, telegraph: 1.35, snap: 0.25, gulp: 0.70, leave: 0.85 };
+  const DEMO_WASP = { start: 6.5, end: 10.0, flyin: 0.65, telegraph: 1.35, scared: 0.40, flyout: 0.70 };
+  const DEMO_ANTS = [
+    { id: 9101, side: "player", fruit: "tomato",     cx: 0.26, cy: 0.36, rx: 0.15, ry: 0.10, k: 1, ph: 0.00 },
+    { id: 9102, side: "player", fruit: "strawberry", cx: 0.50, cy: 0.62, rx: 0.19, ry: 0.11, k: 1, ph: 1.35 },
+    { id: 9103, side: "player", fruit: "apple",      cx: 0.74, cy: 0.40, rx: 0.16, ry: 0.12, k: 1, ph: 2.70 },
+    { id: 9104, side: "player", fruit: "watermelon", cx: 0.42, cy: 0.80, rx: 0.20, ry: 0.09, k: 1, ph: 4.05 },
+    { id: 9201, side: "ai",     fruit: "strawberry", cx: 0.30, cy: 0.28, rx: 0.17, ry: 0.09, k: 1, ph: 3.40 },
+    { id: 9202, side: "ai",     fruit: "apple",      cx: 0.68, cy: 0.66, rx: 0.18, ry: 0.12, k: 1, ph: 4.75 },
+    { id: 9203, side: "ai",     fruit: "watermelon", cx: 0.52, cy: 0.24, rx: 0.16, ry: 0.10, k: 1, ph: 0.80 },
+    { id: 9204, side: "ai",     fruit: "tomato",     cx: 0.22, cy: 0.72, rx: 0.14, ry: 0.11, k: 1, ph: 2.10 }
+  ];
+  const demoState = { t: 0, paused: false, win: null, ants: [], frog: null, wasp: null };
+
+  function refreshDemoWindow() {
+    let y0 = 0, y1 = state.vh;
+    const cr = canvas.getBoundingClientRect();
+    const topEl = document.querySelector("#startOverlay .start-top-card");
+    const botEl = document.querySelector("#startOverlay .start-bottom-card");
+    if (startModal && !startModal.classList.contains("hidden") && topEl && botEl && cr.height > 0) {
+      y0 = Math.max(0, topEl.getBoundingClientRect().bottom - cr.top);
+      y1 = Math.min(state.vh, botEl.getBoundingClientRect().top - cr.top);
+    }
+    const bh = bandHeight();
+    const g0 = Math.max(bh + 16, y0 + 6);
+    const g1 = Math.min(state.vh - bh - 16, y1 - 6);
+    let win;
+    if (g1 - g0 < 130) win = { y0: bh + 22, y1: Math.max(bh + 200, state.vh - bh - 22) };
+    else win = { y0: g0, y1: g1 };
+    win.vw = state.vw; win.vh = state.vh; win.h = win.y1 - win.y0;
+    demoState.win = win;
+    return win;
+  }
+
+  function buildDemoActors(t) {
+    const w = state.vw;
+    const win = refreshDemoWindow();
+    const gy0 = win.y0, H = Math.max(60, win.h);
+    const omega = Math.PI * 2 / DEMO_LOOP;
+    const out = [];
+    for (let i = 0; i < DEMO_ANTS.length; i++) {
+      const d = DEMO_ANTS[i];
+      const a = omega * t * d.k + d.ph;
+      const x = w * (d.cx + Math.cos(a) * d.rx);
+      const y = gy0 + H * (d.cy + Math.sin(a) * d.ry);
+      const vx = -Math.sin(a) * d.rx * w * d.k;
+      const vy = Math.cos(a) * d.ry * H * d.k;
+      out.push({
+        id: d.id, side: d.side, role: "worker", state: "seek",
+        x: x, y: y, angle: Math.atan2(vy, vx),
+        phase: d.id * 0.73, spawnAnim: 0, stun: 0,
+        carried: (FOOD_SPEC[d.fruit] && FOOD_SPEC[d.fruit].value) || 10, carriedType: d.fruit,
+        homeHill: 0, targetFoodId: null, aiSlot: -1, aiContester: false
+      });
+    }
+    demoState.ants = out;
+
+    // 🐸 3.0–6.5s: 왼쪽 가장자리에서 고개를 내밀고 → 핑크 점선 예고 → 혀 챡! → 깡충 퇴장
+    let frog = null;
+    if (t >= DEMO_FROG.start && t < DEMO_FROG.end) {
+      const lt = t - DEMO_FROG.start;
+      const restX = Math.min(46, w * 0.13), homeX = -30;
+      const restY = gy0 + H * 0.64;
+      const p1 = DEMO_FROG.enter, p2 = p1 + DEMO_FROG.telegraph, p3 = p2 + DEMO_FROG.snap, p4 = p3 + DEMO_FROG.gulp;
+      const fl = Math.max(0.05, (DEMO_FROG.end - DEMO_FROG.start) - p4);
+      let phase, ft, x, y;
+      if (lt < p1) {
+        phase = "enter"; ft = lt;
+        const p = clamp(lt / p1, 0, 1), e = 1 - Math.pow(1 - p, 2);
+        x = homeX + (restX - homeX) * e; y = restY - Math.sin(p * Math.PI) * 10;
+      } else if (lt < p2) { phase = "telegraph"; ft = lt - p1; x = restX; y = restY; }
+      else if (lt < p3) { phase = "snap"; ft = lt - p2; x = restX; y = restY; }
+      else if (lt < p4) { phase = "gulp"; ft = lt - p3; x = restX; y = restY; }
+      else {
+        phase = "leave"; ft = lt - p4;
+        const p = clamp(ft / fl, 0, 1), e = p * p;
+        x = restX + (homeX - restX) * e;
+        y = restY - Math.abs(Math.sin(p * Math.PI * 3)) * 14 * (1 - p * 0.45);
+      }
+      let target = null;
+      for (let i = 0; i < out.length; i++) if (out[i].id === 9102) { target = out[i]; break; }
+      if (!target) target = out[0] || null;
+      frog = {
+        id: 0.5, kind: "frog", dir: 1, x: x, y: y, phase: phase, t: ft,
+        eaten: (phase === "gulp" || (phase === "snap" && ft >= 0.10)) ? 1 : 0,
+        strikesMax: 0, strikesLeft: 0, scared: false, flash: 0,
+        targetId: target ? target.id : null, targetRef: target,
+        aimX: target ? target.x : restX + 60, aimY: target ? target.y : restY,
+        look: 1, bob: 0, paused: false
+      };
+    }
+    demoState.frog = frog;
+
+    // 🐝 6.5–10.0s: 날렵한 말벌이 정원을 가로질러 날아와 호박색 예고 링 → 놀라 슝 퇴장
+    let wasp = null;
+    if (t >= DEMO_WASP.start && t < DEMO_WASP.end) {
+      const lt = t - DEMO_WASP.start;
+      const q1 = DEMO_WASP.flyin, q2 = q1 + DEMO_WASP.telegraph, q3 = q2 + DEMO_WASP.scared, q4 = q3 + DEMO_WASP.flyout;
+      const homeX = w + 46, homeY = gy0 + H * 0.20;
+      const hx = w * 0.60, hy = gy0 + H * 0.38;
+      let phase, ft, x, y, look = -1;
+      if (lt < q1) {
+        phase = "flyin"; ft = lt;
+        const p = clamp(lt / q1, 0, 1), e = 1 - Math.pow(1 - p, 2);
+        x = homeX + (hx - homeX) * e; y = homeY + (hy - homeY) * e - Math.sin(p * Math.PI) * 10;
+      } else if (lt < q2) { phase = "telegraph"; ft = lt - q1; x = hx; y = hy; }
+      else if (lt < q3) {
+        phase = "scared"; ft = lt - q2;
+        x = hx + Math.sin(ft * 55) * 7; y = hy + Math.cos(ft * 47) * 3;
+      } else if (lt < q4) {
+        phase = "flyout"; ft = lt - q3; look = 1;
+        const p = clamp(ft / DEMO_WASP.flyout, 0, 1), e = p * p;
+        x = hx + (w + 60 - hx) * e; y = hy + (gy0 - 26 - hy) * e;
+      } else { phase = "gone"; ft = lt - q4; look = 1; x = w + 60; y = gy0 - 26; }
+      // 예고 대상: 수박을 나르는 AI 개미 9203 (예고 내내 같은 대상을 실시간 조준)
+      let target = null;
+      for (let i = 0; i < out.length; i++) if (out[i].id === 9203) { target = out[i]; break; }
+      if (!target) target = out[0] || null;
+      wasp = {
+        id: 1.5, kind: "wasp", entrance: "right", dir: -1, look: look,
+        x: x, y: y, fromX: homeX, fromY: homeY,
+        phase: phase, t: ft, eaten: 0, strikesMax: 3, strikesLeft: 3,
+        scared: phase === "scared", flash: phase === "scared" ? 0.55 * Math.max(0, 1 - ft / DEMO_WASP.scared) : 0,
+        targetId: target ? target.id : null, targetRef: target,
+        aimX: target ? target.x : hx, aimY: target ? target.y : hy,
+        bob: 0.7, paused: false, orbitA0: 0, orbitSpd: 1, orbitDir: -1, orbitLane: 0
+      };
+    }
+    demoState.wasp = wasp;
+  }
+
+  function updateDemo(dt) {
+    if (!demoState.paused) {
+      demoState.t += dt;
+      if (demoState.t >= DEMO_LOOP) demoState.t = demoState.t % DEMO_LOOP;
+    }
+    buildDemoActors(demoState.t);
+  }
+
+  function drawDemoActors(g, t) {
+    const antsArr = demoState.ants, frog = demoState.frog, wasp = demoState.wasp;
+    let hiddenId = null;
+    if (frog && frog.targetId != null && (frog.phase === "gulp" || (frog.phase === "snap" && frog.t >= 0.10))) hiddenId = frog.targetId;
+    for (let i = 0; i < antsArr.length; i++) {
+      if (antsArr[i].id === hiddenId) continue;
+      drawAnt(g, antsArr[i], t);
+    }
+    if (frog) {
+      drawPredator(g, frog, t);
+      if ((frog.phase === "snap" || frog.phase === "gulp") && frog.targetRef) {
+        const p = frog.phase === "snap" ? frog.t / DEMO_FROG.snap : frog.t / DEMO_FROG.gulp;
+        const al = frog.phase === "snap" ? Math.min(1, frog.t / 0.08 + 0.2) : Math.max(0, 1 - p);
+        g.save();
+        g.globalAlpha = Math.max(0, al);
+        g.font = '700 15px Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.lineWidth = 3.2; g.lineJoin = "round";
+        g.strokeStyle = "rgba(255,250,235,0.94)";
+        const tx = frog.targetRef.x, ty = frog.targetRef.y - 18 - (frog.phase === "gulp" ? frog.t * 14 : 0);
+        g.strokeText("챡!", tx, ty);
+        g.fillStyle = "#B23A52"; g.fillText("챡!", tx, ty);
+        g.restore();
+      }
+    }
+    if (wasp) {
+      if (wasp.phase === "telegraph") {
+        // 은은한 호박색 경고 링 (말벌 몸통 둘레 · 천천히 점선 회전)
+        g.save();
+        const rr = 27 + Math.sin(t * 6.5) * 1.6;
+        g.strokeStyle = "rgba(230,160,20,0.78)"; g.lineWidth = 2;
+        g.setLineDash([5, 5]); g.lineDashOffset = -t * 24;
+        g.beginPath(); g.arc(wasp.x, wasp.y, rr, 0, Math.PI * 2); g.stroke();
+        g.setLineDash([]);
+        g.strokeStyle = "rgba(255,250,235,0.72)"; g.lineWidth = 1;
+        g.beginPath(); g.arc(wasp.x, wasp.y, rr + 2.5, 0, Math.PI * 2); g.stroke();
+        g.restore();
+      }
+      if (wasp.phase !== "gone") drawPredator(g, wasp, t);
+      if (wasp.phase === "scared") {
+        const p = clamp(wasp.t / DEMO_WASP.scared, 0, 1);
+        g.save();
+        g.globalAlpha = Math.max(0, 1 - p * 0.75);
+        g.font = '700 14px Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.lineWidth = 3.2; g.lineJoin = "round";
+        g.strokeStyle = "rgba(255,250,235,0.94)";
+        const tx = wasp.x, ty = wasp.y - 52 - p * 10;
+        g.strokeText("앗!", tx, ty);
+        g.fillStyle = "#8A5A06"; g.fillText("앗!", tx, ty);
+        g.restore();
+      }
+    }
+  }
+
   /* ───────────────────────── Scene setup ───────────────────────── */
   function getFood(id) {
     if (id == null) return null;
@@ -2266,22 +2821,13 @@
     resetPredatorState();
     resetNest(state.hillsP[0], 3);
     resetNest(state.hillsA[0], 2);
-    const hc = hillCfg();
-    spawnInitialFoods(hc);
-    // idle preview mirrors the 3분 opening: 4 white player workers vs 4 black AI workers (1:1)
-    for (let i = 0; i < 4; i++) {
-      const b = spawnAnt("ai", "worker", false);
-      b.idleT = i * 1.7 + 1.2;
-      if (i === 1) { b.carried = 10; b.carriedType = "strawberry"; }
-      if (i === 2) { b.carried = 15; b.carriedType = "apple"; }
-    }
-    for (let i = 0; i < 4; i++) {
-      const a = spawnAnt("player", "worker", false);
-      a.idleT = i * 1.7 + 0.4;
-      if (i === 0) { a.carried = 5; a.carriedType = "tomato"; }
-    }
+    // v0.8.4: 시작 화면 실시간 데모 — 0초부터 10초 루프(개미 → 청개구리 → 말벌)
+    demoState.t = 0; demoState.paused = false;
+    demoState.ants = []; demoState.frog = null; demoState.wasp = null;
     adOverlay.classList.add("hidden");
     refreshDaily();
+    refreshDemoWindow();
+    buildDemoActors(demoState.t);
     syncHud();
     syncBadges();
   }
@@ -2338,6 +2884,8 @@
     syncDurationUI();
     syncHud();
     syncBadges();
+    // v0.8.4: 판 시작과 동시에 고른 시간의 자장가 BGM 시작 (3분 → 3min · 5분 → 5min)
+    bgmStart(bgmTrackForDuration(state.selectedDuration));
     const notice = ticketNoticeText();
     toast(state.ticketApplied ? (notice + " · 잔여 " + state.tickets + "장") : notice);
   }
@@ -2360,6 +2908,7 @@
     adOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     waitPrompt.classList.add("hidden");
+    bgmStop(); // v0.8.4: 판 종료와 함께 배경음악 페이드 아웃·정리
     showResultModal();
     refreshDaily();
     syncHud();
@@ -2380,6 +2929,7 @@
     state.lastSpeedToast = "";
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
+    bgmStop(); // v0.8.4: 시작 화면으로 돌아가면 배경음악 정지
     setupIdleScene();
     refreshDaily();
     syncHud();
@@ -2867,27 +3417,8 @@
 
   function updateIdle(dt) {
     state.elapsed += dt;
-    const spreadX = Math.min(110, state.vw * 0.26);
-    const spreadY = Math.min(85, state.vh * 0.16);
-    const multi = hillCount() > 1;
-    for (let i = 0; i < ants.length; i++) {
-      const a = ants[i];
-      const home = hillOf(a.side, a.homeHill);
-      const dir = a.side === "player" ? -1 : 1;
-      a.idleT += dt;
-      const ang = a.idleT * 0.45 + a.id * 1.9;
-      const sx = multi ? Math.min(42, state.vw * 0.1) : spreadX;
-      const tx = home.x + Math.cos(ang) * sx;
-      const ty = home.y + dir * (28 + (Math.sin(ang * 1.3) * 0.5 + 0.5) * spreadY);
-      const dx = tx - a.x, dy = ty - a.y;
-      const d = Math.hypot(dx, dy);
-      if (d > 1) {
-        const step = Math.min(d, dt * 46);
-        a.x += dx / d * step;
-        a.y += dy / d * step;
-        a.angle = Math.atan2(dy, dx);
-      }
-    }
+    // v0.8.4: 시작 화면에서는 기존 게임 캔버스 위에서 10초 무한 반복 실시간 데모를 돌린다
+    updateDemo(dt);
     updateNests(dt);
     updateParticles(dt);
   }
@@ -3135,6 +3666,7 @@
       pauseInfo.textContent = "남은 시간 " + fmtTime(state.timeLeft) + " · 내 " + state.playerScore + " : AI " + state.aiScore;
       pauseBtn.textContent = "▶";
       pauseBtn.setAttribute("aria-label", "계속하기");
+      bgmPause(); // v0.8.4: 일시정지 중에는 배경음악도 잠시 멈춤
       syncWaitPrompt();
       syncBadges();
     } else if (state.phase === "paused" && force !== true) {
@@ -3142,6 +3674,7 @@
       pauseOverlay.classList.add("hidden");
       pauseBtn.textContent = "⏸";
       pauseBtn.setAttribute("aria-label", "일시정지");
+      bgmResume(); // v0.8.4: 계속하기와 함께 배경음악 재개
       syncWaitPrompt();
       syncBadges();
     }
@@ -3196,8 +3729,7 @@
     syncBadges();
   }
   function syncSupportCopy() {
-    tipSupportGap.textContent = supportGap() + "점";
-    if (tipMilestones) tipMilestones.textContent = durCfg().milestoneHint;
+    // v0.8.4: 시작 화면 7줄 설명 박스 제거 — 규칙 문구는 ? 도움말 모달에만 존재한다.
   }
   function syncDurationUI() {
     const dur = durationInfo(state.selectedDuration);
@@ -3219,6 +3751,7 @@
 
   /* ───────────────────────── HUD / buttons sync ───────────────────────── */
   function syncHud() {
+    appEl.classList.toggle("idle", state.phase === "idle"); // v0.8.4: 시작 화면에서는 뒤 HUD 숨김(레이아웃 유지)
     const str = fmtTime(state.timeLeft);
     if (timerText.textContent !== str) timerText.textContent = str;
     const playing = state.phase === "playing";
@@ -4239,7 +4772,7 @@
   function drawFrogPredator(g, f, t) {
     // 예고: 부드러운 분홍 점선 혀선 + 대상 링
     if (f.phase === "telegraph") {
-      const tgt = getAntById(f.targetId);
+      const tgt = f.targetRef || getAntById(f.targetId);
       if (tgt) {
         const mx = f.x + f.dir * 12, my = f.y - 3;
         g.save();
@@ -4343,7 +4876,7 @@
   function drawWaspPredator(g, f, t) {
     // 예고: 부드러운 호박색 점선 링 + 활공선
     if (f.phase === "telegraph") {
-      const tgt = getAntById(f.targetId);
+      const tgt = f.targetRef || getAntById(f.targetId);
       if (tgt) {
         g.save();
         g.strokeStyle = "rgba(230,160,20,0.55)"; g.lineWidth = 1.8;
@@ -4366,73 +4899,150 @@
     g.save();
     g.translate(f.x, f.y + bob);
     g.fillStyle = "rgba(42,54,24,0.16)";
-    g.beginPath(); g.ellipse(0, 30, 11, 3.4, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(0, 24, 17, 3.0, 0, 0, Math.PI * 2); g.fill();
     const face = f.look || f.dir || 1;
     if (isDart) {
       const ang = Math.atan2(f.aimY - f.fromY, f.aimX - f.fromX);
       g.rotate(clamp(Math.sin(ang) * 0.5, -0.6, 0.6));
     }
     g.scale(face, 1);
-    // fluttering wings
-    const flap = Math.sin(t * 46 + f.bob) * 0.55;
+
+    // ── v0.8.4: 뒤로 젖힌 뾰족한 반투명 호박빛 날개 2장 (얇은 말벌 날개 — 꿀벌처럼 둥글지 않게) ──
+    const flap = Math.sin(t * 46 + f.bob) * 0.5;
     for (let s = 0; s < 2; s++) {
       g.save();
-      g.translate(-4 + s * 7, -8);
-      g.rotate(-0.55 + flap * (s === 0 ? 1 : 0.8));
-      g.fillStyle = "rgba(255,255,244,0.72)";
-      g.strokeStyle = "rgba(140,120,70,0.55)"; g.lineWidth = 1;
-      g.beginPath(); g.ellipse(-9, -6, 11, 5.2, -0.3, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.translate(7.2 - s * 2.4, -3.0);
+      g.rotate(-0.06 + flap * (s === 0 ? 1 : 0.72) + (s === 1 ? -0.12 : 0));
+      const wl = s === 0 ? 1 : 0.82;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.quadraticCurveTo(-7 * wl, -6.5 * wl, -20.5 * wl, -11.8 * wl); // 뒤로 젖힌 뾰족한 날개끝
+      g.quadraticCurveTo(-12.5 * wl, -4.6 * wl, -2.6 * wl, 0.4);
+      g.closePath();
+      g.fillStyle = s === 0 ? "rgba(251,191,36,0.42)" : "rgba(245,158,11,0.30)";
+      g.strokeStyle = "rgba(120,80,20,0.70)"; g.lineWidth = 0.9;
+      g.fill(); g.stroke();
+      g.strokeStyle = "rgba(120,80,20,0.45)"; g.lineWidth = 0.7;
+      g.beginPath(); g.moveTo(-1.5, -0.4); g.quadraticCurveTo(-9 * wl, -4.2 * wl, -17.2 * wl, -9.6 * wl); g.stroke();
       g.restore();
     }
-    // plump striped body
-    const bodyGrad = g.createRadialGradient(-4, -6, 1, 0, 0, 15);
-    bodyGrad.addColorStop(0, "#FFE58E");
-    bodyGrad.addColorStop(0.55, "#F7C343");
-    bodyGrad.addColorStop(1, "#D89A1E");
-    g.fillStyle = bodyGrad;
-    g.strokeStyle = "#5A3E12"; g.lineWidth = 1.3;
-    g.beginPath(); g.ellipse(0, 2, 11.5, 9.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+
+    // ── 가느다란 검정 다리 3쌍 (몸 아래로 뒤로 젖힌 말벌 다리) ──
+    g.strokeStyle = "#18181B"; g.lineWidth = 1.25; g.lineCap = "round"; g.lineJoin = "round";
+    for (let i = 0; i < 3; i++) {
+      const lx = 8.6 - i * 3.1;
+      const sw = Math.sin(t * 30 + f.bob + i) * 0.6;
+      g.beginPath(); g.moveTo(lx, 2.6);
+      g.quadraticCurveTo(lx - 2.2, 5.6, lx - 5.4, 6.9 + i * 0.5);
+      g.lineTo(lx - 9.0 + sw, 8.0 + i * 0.7); g.stroke();
+    }
+
+    // ── 꼬리 끝 뾰족한 독침 ──
+    g.fillStyle = "#101012";
+    g.beginPath(); g.moveTo(-17.0, -1.7); g.lineTo(-25.2, 0.3); g.lineTo(-17.2, 1.9); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(255,214,110,0.55)"; g.lineWidth = 0.7;
+    g.beginPath(); g.moveTo(-17.8, -0.9); g.lineTo(-23.4, 0.0); g.stroke();
+
+    // ── 길쭉한 어뢰형 배 (잘록한 개미허리에서 부풀어 꼬리로 뾰족하게) ──
+    const abd = () => {
+      g.beginPath();
+      g.moveTo(2.6, -1.15);
+      g.bezierCurveTo(0.6, -2.6, -2.2, -4.6, -6.0, -4.9);
+      g.bezierCurveTo(-10.5, -5.2, -14.4, -3.9, -17.4, -1.2);
+      g.lineTo(-17.6, 1.0);
+      g.bezierCurveTo(-14.0, 4.2, -9.8, 5.2, -6.0, 5.0);
+      g.bezierCurveTo(-2.0, 4.8, 0.8, 2.8, 2.6, 1.35);
+      g.closePath();
+    };
+    const ag = g.createLinearGradient(0, -5.2, 0, 5.2);
+    ag.addColorStop(0, "#3A3A40");
+    ag.addColorStop(0.35, "#18181B");
+    ag.addColorStop(1, "#0C0C0E");
+    abd(); g.fillStyle = ag; g.fill();
     g.save();
-    g.beginPath(); g.ellipse(0, 2, 11.5, 9.5, 0, 0, Math.PI * 2); g.clip();
-    g.fillStyle = "#4A3315";
-    g.fillRect(-5.5, -8, 3.4, 21);
-    g.fillRect(1.4, -8, 3.4, 21);
+    abd(); g.clip();
+    // 뾰족하게 비스듬한 호박색 줄무늬 (#F59E0B / #D97706)와 먹색 (#18181B) 교차
+    const stripes = [
+      { x: -1.4, w: 2.6, col: "#F59E0B" },
+      { x: -6.2, w: 2.9, col: "#D97706" },
+      { x: -11.2, w: 2.5, col: "#F59E0B" },
+      { x: -15.3, w: 1.6, col: "#D97706" }
+    ];
+    for (let i = 0; i < stripes.length; i++) {
+      const s = stripes[i];
+      g.fillStyle = s.col;
+      g.beginPath();
+      g.moveTo(s.x + 1.5, -6.5);
+      g.lineTo(s.x + 1.5 + s.w, -6.5);
+      g.lineTo(s.x - 0.9 + s.w * 0.8, 6.5);
+      g.lineTo(s.x - 0.9, 6.5);
+      g.closePath(); g.fill();
+    }
+    g.strokeStyle = "rgba(255,255,255,0.28)"; g.lineWidth = 0.9; g.lineCap = "round";
+    g.beginPath(); g.moveTo(-1.5, -3.4); g.quadraticCurveTo(-7, -4.3, -13, -2.8); g.stroke();
     g.restore();
-    // cute head
-    g.fillStyle = "#5A3E12";
-    g.beginPath(); g.arc(8, -3, 6.2, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#6E4D1A";
-    g.beginPath(); g.arc(8.6, -4.2, 5, 0, Math.PI * 2); g.fill();
-    // big cute eyes
-    g.fillStyle = "#FFFDF4";
-    g.beginPath(); g.arc(10.4, -4.4, 3.1, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#1E1A10";
-    g.beginPath(); g.arc(11.2, -4.2, 1.65, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#FFFFFF";
-    g.beginPath(); g.arc(10.6, -5, 0.6, 0, Math.PI * 2); g.fill();
-    // rosy cheek
-    g.fillStyle = "rgba(244,150,140,0.6)";
-    g.beginPath(); g.ellipse(9.4, 0.6, 2.2, 1.5, 0, 0, Math.PI * 2); g.fill();
-    // antennae
-    g.strokeStyle = "#3A2A10"; g.lineWidth = 1.2; g.lineCap = "round";
-    g.beginPath(); g.moveTo(10, -8.5); g.quadraticCurveTo(13, -12, 15.5, -11.5); g.stroke();
-    g.beginPath(); g.moveTo(8.2, -9.4); g.quadraticCurveTo(9.4, -13.4, 12, -13.8); g.stroke();
-    // tiny stinger & arms
-    g.fillStyle = "#3A2A10";
-    g.beginPath(); g.moveTo(-11, 4.5); g.lineTo(-16.5, 6.2); g.lineTo(-11, 8.2); g.closePath(); g.fill();
-    g.strokeStyle = "#3A2A10"; g.lineWidth = 1.4;
-    g.beginPath(); g.moveTo(6, 5.5); g.lineTo(9, 8.2); g.stroke();
-    g.beginPath(); g.moveTo(2, 6.5); g.lineTo(4, 9.4); g.stroke();
-    // wing shimmer
-    g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = 1;
-    g.beginPath(); g.arc(-6, -9, 5, 3.5, 5.4); g.stroke();
+    abd(); g.strokeStyle = "#08080A"; g.lineWidth = 1.0; g.stroke();
+
+    // ── 아주 잘록한 말벌 허리(개미허리, petiole) ──
+    g.fillStyle = "#141417";
+    g.beginPath(); g.ellipse(3.4, 0.1, 1.9, 1.25, -0.08, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#08080A"; g.lineWidth = 0.7; g.stroke();
+
+    // ── 매끈하고 좁은 가슴 ──
+    const thg = g.createLinearGradient(0, -4, 0, 4);
+    thg.addColorStop(0, "#3B3B42"); thg.addColorStop(0.5, "#18181B"); thg.addColorStop(1, "#0C0C0E");
+    g.fillStyle = thg;
+    g.beginPath();
+    g.moveTo(4.4, -2.6);
+    g.quadraticCurveTo(6.5, -3.9, 9.4, -3.2);
+    g.lineTo(11.0, -1.2);
+    g.lineTo(11.0, 1.6);
+    g.quadraticCurveTo(9.2, 3.4, 5.6, 3.0);
+    g.quadraticCurveTo(4.2, 1.2, 4.4, -2.6);
+    g.closePath(); g.fill();
+    g.strokeStyle = "#08080A"; g.lineWidth = 0.9; g.stroke();
+    g.fillStyle = "#F59E0B";
+    g.beginPath(); g.ellipse(8.2, -2.2, 1.6, 0.8, -0.25, 0, Math.PI * 2); g.fill();
+
+    // ── 각진 머리 + 매서운 사선 눈썹·기울어진 호박색 눈 + 날카로운 작은 큰턱 ──
+    g.fillStyle = "#232327";
+    g.beginPath();
+    g.moveTo(10.6, -3.6);
+    g.lineTo(14.4, -4.2);
+    g.lineTo(17.2, -2.6);
+    g.lineTo(18.2, 0.4);
+    g.lineTo(16.8, 3.4);
+    g.lineTo(13.2, 4.2);
+    g.lineTo(10.2, 2.2);
+    g.closePath(); g.fill();
+    g.strokeStyle = "#08080A"; g.lineWidth = 0.9; g.stroke();
+    // 작은 날카로운 큰턱 2개
+    g.fillStyle = "#101012";
+    g.beginPath(); g.moveTo(17.2, 1.2); g.quadraticCurveTo(20.2, 1.5, 21.0, 2.8); g.quadraticCurveTo(18.8, 2.9, 17.0, 2.6); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(16.6, 3.0); g.quadraticCurveTo(19.0, 4.2, 19.4, 5.4); g.quadraticCurveTo(17.6, 4.9, 16.0, 4.0); g.closePath(); g.fill();
+    // 기울어진 호박색 눈 + 검은 동공
+    g.save();
+    g.translate(14.3, -0.4); g.rotate(0.32);
+    g.fillStyle = "#FDE68A";
+    g.beginPath(); g.ellipse(0, 0, 2.5, 1.35, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#111114";
+    g.beginPath(); g.ellipse(0.55, 0.1, 1.0, 1.05, 0, 0, Math.PI * 2); g.fill();
     g.restore();
-    // v0.8.2: 남은 습격 횟수 핍 배지 (●● → ●○) — 작은 말풍선 필로 표시
+    // 매서운 사선 눈썹 (앞쪽으로 내리꽂히는 검은 칼날)
+    g.fillStyle = "#050506";
+    g.beginPath(); g.moveTo(11.2, -3.8); g.lineTo(18.2, -2.2); g.lineTo(17.6, -0.9); g.lineTo(11.8, -2.0); g.closePath(); g.fill();
+    // 짧고 날카로운 더듬이 2개
+    g.strokeStyle = "#111114"; g.lineWidth = 1.15; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(16.4, -3.6); g.lineTo(19.2, -6.2); g.lineTo(21.4, -5.8); g.stroke();
+    g.beginPath(); g.moveTo(14.4, -4.0); g.lineTo(16.2, -7.4); g.lineTo(18.6, -8.0); g.stroke();
+    g.restore();
+
+    // v0.8.2/v0.8.4: 남은 습격 횟수 핍 배지 ●●● → ●●○ → ●○○ → ○○○ — 길쭉한 말벌 위에 neatly 중앙 정렬
     if (f.phase !== "flyout" && f.phase !== "gone") {
       const total = f.strikesMax || 2;
       const left = f.strikesLeft != null ? f.strikesLeft : Math.max(0, total - f.eaten);
       const gap = 5.8, pw = total * gap + 8, phh = 12;
-      const px = f.x - pw / 2, py = f.y - 34;
+      const px = f.x - pw / 2, py = f.y + bob - 38;
       g.save();
       g.globalAlpha = f.phase === "scared" ? Math.max(0, 1 - f.t / 0.35) : 1;
       g.fillStyle = "rgba(255,250,235,0.95)"; g.strokeStyle = "rgba(150,110,40,0.6)"; g.lineWidth = 1;
@@ -4522,12 +5132,17 @@
     drawNestContents(ctx, "player", t);
     drawNestEntrance(ctx, state.hillsA[0], t, "ai");
     drawNestEntrance(ctx, state.hillsP[0], t, "player");
-    drawFlagPath(ctx, t);
-    for (let i = 0; i < foods.length; i++) drawFood(ctx, foods[i], t);
-    drawFlag(ctx, t);
-    for (let i = 0; i < ants.length; i++) if (ants[i].role === "worker") drawAnt(ctx, ants[i], t);
-    for (let i = 0; i < ants.length; i++) if (ants[i].role === "soldier") drawAnt(ctx, ants[i], t);
-    for (let i = 0; i < state.predators.length; i++) drawPredator(ctx, state.predators[i], t);
+    if (state.phase === "idle") {
+      // v0.8.4: 시작 화면 실시간 데모 (개미 → 청개구리 → 말벌)
+      drawDemoActors(ctx, t);
+    } else {
+      drawFlagPath(ctx, t);
+      for (let i = 0; i < foods.length; i++) drawFood(ctx, foods[i], t);
+      drawFlag(ctx, t);
+      for (let i = 0; i < ants.length; i++) if (ants[i].role === "worker") drawAnt(ctx, ants[i], t);
+      for (let i = 0; i < ants.length; i++) if (ants[i].role === "soldier") drawAnt(ctx, ants[i], t);
+      for (let i = 0; i < state.predators.length; i++) drawPredator(ctx, state.predators[i], t);
+    }
     drawParticles(ctx);
     drawFloaters(ctx);
     ctx.restore();
@@ -4586,7 +5201,7 @@
     const bh = bandHeight(), bh06 = bandHeightV06();
     const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.8.3",
+      version: "v0.8.4",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -4781,6 +5396,51 @@
         return { side: r.side, role: r.role, tLeft: +r.tLeft.toFixed(2), total: r.total, originId: r.originId };
       }),
       help: { open: !helpOverlay.classList.contains("hidden"), btnText: helpBtn.textContent.trim() },
+      // v0.8.4: 시작 화면 10초 실시간 데모 상태 (읽기 전용)
+      demoTime: +demoState.t.toFixed(2),
+      demo: {
+        active: state.phase === "idle" && !!startModal && !startModal.classList.contains("hidden"),
+        time: +demoState.t.toFixed(2),
+        loopSec: DEMO_LOOP,
+        segment: demoState.t < DEMO_FROG.start ? "ants" : (demoState.t < DEMO_WASP.start ? "frog" : "wasp"),
+        paused: !!demoState.paused,
+        win: demoState.win ? { y0: +demoState.win.y0.toFixed(1), y1: +demoState.win.y1.toFixed(1), h: +demoState.win.h.toFixed(1) } : null,
+        antCount: demoState.ants.length,
+        antSides: { player: demoState.ants.filter(function (a) { return a.side === "player"; }).length, ai: demoState.ants.filter(function (a) { return a.side === "ai"; }).length },
+        antFruits: demoState.ants.map(function (a) { return a.carriedType; }),
+        ants: demoState.ants.map(function (a) { return { id: a.id, side: a.side, fruit: a.carriedType, x: Math.round(a.x), y: Math.round(a.y) }; }),
+        frog: demoState.frog ? { phase: demoState.frog.phase, t: +demoState.frog.t.toFixed(2), x: Math.round(demoState.frog.x), y: Math.round(demoState.frog.y), targetId: demoState.frog.targetId, aimX: Math.round(demoState.frog.aimX), aimY: Math.round(demoState.frog.aimY) } : null,
+        wasp: demoState.wasp ? { phase: demoState.wasp.phase, t: +demoState.wasp.t.toFixed(2), x: Math.round(demoState.wasp.x), y: Math.round(demoState.wasp.y), strikesMax: demoState.wasp.strikesMax, strikesLeft: demoState.wasp.strikesLeft, targetId: demoState.wasp.targetId, targetAimX: Math.round(demoState.wasp.aimX), targetAimY: Math.round(demoState.wasp.aimY) } : null
+      },
+      // v0.8.4: 자장가풍 배경음악 상태 (읽기 전용)
+      bgm: {
+        enabled: !!bgmSettings.enabled,
+        track: bgm.track,
+        playing: !!(bgm.playing && !bgm.paused && bgm.track),
+        paused: !!bgm.paused,
+        supported: !!bgm.supported,
+        ctxState: bgm.ctx ? bgm.ctx.state : "none",
+        filterHz: bgm.chain ? bgm.chain.filter.frequency.value : 0,
+        masterGain: bgm.chain ? bgm.chain.master.gain.value : 0,
+        trackGain: bgm.trackGain ? +bgm.trackGain.gain.value.toFixed(4) : 0,
+        targetTrackGain: BGM_CFG.TRACK_GAIN,
+        attackSec: BGM_CFG.ATTACK_SEC,
+        barsScheduled: bgm.barsScheduled,
+        notesScheduled: bgm.notesScheduled,
+        activeSources: bgm.sources.length,
+        barIndex: bgm.barIndex,
+        hasTimer: !!bgm.timer,
+        trackLabel: bgm.track && BGM_TRACKS[bgm.track] ? BGM_TRACKS[bgm.track].label : null,
+        meter: bgm.track && BGM_TRACKS[bgm.track] ? BGM_TRACKS[bgm.track].meter : null,
+        bpm: bgm.track && BGM_TRACKS[bgm.track] ? BGM_TRACKS[bgm.track].bpm : null,
+        key: bgm.track && BGM_TRACKS[bgm.track] ? BGM_TRACKS[bgm.track].key : null,
+        loopsBars: bgm.track && BGM_TRACKS[bgm.track] ? BGM_TRACKS[bgm.track].melody.length : 0,
+        storage: lsGet(LS_KEYS.audioSettings) || "",
+        toggleText: bgmCfgToggle ? bgmCfgToggle.textContent.trim() : "",
+        toggleAria: bgmCfgToggle ? (bgmCfgToggle.getAttribute("aria-checked") || "") : "",
+        modalOpen: warnCfgOverlay ? !warnCfgOverlay.classList.contains("hidden") : false,
+        sfxCount: 0
+      },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
         aiWorker: +antSpeed({ side: "ai", role: "worker" }).toFixed(2),
@@ -4862,8 +5522,19 @@
   }
 
   window.__antWars = {
-    version: "v0.8.3",
+    version: "v0.8.4",
     state: snapshot,
+    // v0.8.4 테스트 훅: 10초 데모 시간 이동/일시고정 · 배경음악 토글
+    setDemoTime: function (sec) {
+      const n = Number(sec) || 0;
+      demoState.t = ((n % DEMO_LOOP) + DEMO_LOOP) % DEMO_LOOP;
+      refreshDemoWindow();
+      buildDemoActors(demoState.t);
+      render();
+      return snapshot();
+    },
+    setDemoPaused: function (on) { demoState.paused = !!on; return snapshot(); },
+    toggleBgm: function () { toggleBgmSetting(); return snapshot(); },
     // v0.8.1 테스트 훅: 09:00 일일 리셋 검증용 가짜 현재 시각 · 출석/부활권 · 완료 판 수
     setNow: function (ms) { state.nowOverride = (ms == null ? null : Number(ms)); refreshDaily(); return snapshot(); },
     refreshDaily: function () { const ch = refreshDaily(); return snapshot(); },
@@ -4979,6 +5650,8 @@
   if (helpOverlay) helpOverlay.addEventListener("click", function (e) { if (e.target === helpOverlay) closeHelp(); });
   // v0.8.2: ⚙️ 설정 — 막간 20초 경고 테두리 ON/OFF · 색상 · 밝기 1~5단계
   if (warnCfgBtn) warnCfgBtn.addEventListener("click", function () { openWarnSettings(); });
+  // v0.8.4: ⚙️ 설정 — 배경음악 ON/OFF
+  if (bgmCfgToggle) bgmCfgToggle.addEventListener("click", function () { toggleBgmSetting(); });
   if (warnCfgToggle) warnCfgToggle.addEventListener("click", function () {
     warnSettings.on = !warnSettings.on; saveWarnSettings(); applyWarnSettings();
   });
@@ -5005,6 +5678,8 @@
     loadProgress();
     loadWarnSettings();
     applyWarnSettings();
+    loadAudioSettings();
+    renderAudioSettingsUI();
     syncDurationUI();
     resizeCanvas(true);
     if (window.ResizeObserver) {
