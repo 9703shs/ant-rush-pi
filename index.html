@@ -108,14 +108,25 @@
   }
   .ant-pill.p { background: #FFFDF5; color: #4A3E2A; border: 1px solid rgba(120,100,60,0.45); }
   .ant-pill.a { background: #232327; color: #F4F1E8; border: 1px solid #101013; }
-  .rise-pill {
+  /* v0.8: HUD 중앙 = Rise Up 표시 + 1분 단위 속도 배지(💨 115%) — 과일 위에 뜨지 않음 */
+  .hud-center {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    pointer-events: none; white-space: nowrap;
+  }
+  .rise-pill {
     font-family: var(--font-title); font-size: 10.5px; line-height: 1;
     padding: 4px 9px; border-radius: 999px; white-space: nowrap; pointer-events: none;
     color: #7A4B05; background: linear-gradient(180deg, #FFF3B0, #FFD75E);
     border: 1px solid #E2A72B;
     box-shadow: 0 0 10px rgba(255,196,55,0.8), inset 0 1px 0 #fff;
     animation: riseGlow 0.8s ease-in-out infinite alternate;
+  }
+  .speed-pill {
+    font-family: var(--font-num); font-weight: 700; font-size: 12px; line-height: 1;
+    padding: 3px 8px 2px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    color: #1F4E78; background: linear-gradient(180deg, #EEF8FF, #C9E6FF);
+    border: 1px solid #7FB4DE; box-shadow: 0 1px 0 rgba(46,96,140,0.25), inset 0 1px 0 #fff;
   }
   @keyframes riseGlow {
     from { box-shadow: 0 0 6px rgba(255,196,55,0.55), inset 0 1px 0 #fff; }
@@ -480,7 +491,10 @@
     </div>
     <div class="hud-status">
       <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
-      <span id="risePill" class="rise-pill hidden" aria-live="polite">⚡ Rise Up! 가속 중</span>
+      <div class="hud-center">
+        <span id="risePill" class="rise-pill hidden" aria-live="polite">⚡ Rise Up! 가속 중</span>
+        <span id="speedPill" class="speed-pill hidden" aria-live="polite">💨 115%</span>
+      </div>
       <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
     </div>
   </header>
@@ -496,7 +510,7 @@
 <!-- 시작 모달 -->
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <div class="kicker">🎨 르누아르 햇살 정원 · v0.7</div>
+    <div class="kicker">🎨 르누아르 햇살 정원 · v0.8</div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
     <div class="team-legend" aria-label="팀 색상 안내">
@@ -508,7 +522,8 @@
       <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발 · 개미가 나눠 운반해요</span></div>
       <div class="tip"><span class="tip-ico">✨</span><span><b>300점마다 자동 투입!</b> 높은 점수가 닿으면 양쪽 동시 합류<br><span id="tipMilestones">3분: 300점 일+1·병+1 → 600점 일+1</span></span></div>
       <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up! 자동 발동</b><br>버튼·광고 없이 ×1.75 가속 · 30점 이내면 자동 종료</span></div>
-      <div class="tip"><span class="tip-ico">📺</span><span><b>광고는 매판 종료 후 딱 1번!</b> 광고 보고 다시 하기<br>시간이 끝났을 때 점수가 높으면 승리</span></div>
+      <div class="tip"><span class="tip-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져요 · 마지막 +30%</span></div>
+      <div class="tip"><span class="tip-ico">📺</span><span><b>매판 끝난 뒤 광고 1회 자동 재생!</b><br>다시 하기·처음으로 누르면 3초 광고 후 자동으로 이어져요</span></div>
     </div>
     <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
@@ -565,8 +580,8 @@
       </div>
     </div>
     <div class="res-actions">
-      <button type="button" id="retryBtn" class="primary-btn">📺 광고 보고 다시 하기</button>
-      <button type="button" id="resultTimeBtn" class="ghost-btn">🏠 처음으로</button>
+      <button type="button" id="retryBtn" class="primary-btn">다시 하기</button>
+      <button type="button" id="resultTimeBtn" class="ghost-btn">처음으로</button>
     </div>
   </div>
 </div>
@@ -577,8 +592,7 @@
     <div class="ad-badge" id="adBadge">📺 모의 광고 · 추후 Pi Ad Network 연동</div>
     <div class="ad-title" id="adTitle">📺 광고 재생 중… (3초)</div>
     <div class="ad-bar" aria-hidden="true"><div id="adBarFill" class="ad-bar-fill"></div></div>
-    <div class="ad-note" id="adNote">3초 후 다시 하기 버튼이 열려요</div>
-    <button type="button" id="adRetryBtn" class="primary-btn hidden">🔄 다시 하기</button>
+    <div class="ad-note" id="adNote">3초 뒤 자동으로 이어집니다</div>
   </div>
 </div>
 
@@ -593,10 +607,12 @@
   //   5분: 시작 일5·병0 → 300점 일+1·병+1(일6·병1) → 600점 일+1·병+1(일7·병2) → 900점 일+1·병+1(일8·병3)
   const DURATIONS = [
     { sec: 180, label: "3분", tier: 1, startWorkers: 4, maxWorkers: 6, maxSoldiers: 1, supportGap: 100,
+      speedSteps: [1.00, 1.15, 1.30],
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 0 } ],
       milestoneHint: "3분: 300점 일+1·병+1 → 600점 일+1",
       regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 5 },
     { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3, supportGap: 200,
+      speedSteps: [1.00, 1.075, 1.15, 1.225, 1.30],
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 1 }, { score: 900, workers: 1, soldiers: 1 } ],
       milestoneHint: "5분: 300점 일+1·병+1 → 600점 일+1·병+1 → 900점 일+1·병+1",
       regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 4.5, bigFirstRange: 1.5, bigNextMin: 5,  bigNextRange: 2 }
@@ -607,6 +623,7 @@
     SOLDIER_RANGE: 95,
     RISE_UP_STOP_GAP: 30,
     RISE_UP_MULT: 1.75,
+    PLAYER_SPEED_CAP: 1.90, // v0.8: Rise Up(×1.75) + 시간 속도 상승 중복 시 내 개미 배율 상한
     END_AD_TIME: 3.0,
     SOLDIER_HIT_DIST: 21,
     ANTHILL_CLEAR: 104
@@ -669,6 +686,7 @@
   const playerAntsEl = $("playerAnts");
   const aiAntsEl = $("aiAnts");
   const risePillEl = $("risePill");
+  const speedPillEl = $("speedPill");
   const duelBarEl = $("duelBar");
   const barPlayerEl = $("barPlayer");
   const barAiEl = $("barAi");
@@ -681,7 +699,6 @@
   const adTitle = $("adTitle");
   const adBarFill = $("adBarFill");
   const adNote = $("adNote");
-  const adRetryBtn = $("adRetryBtn");
   const toastEl = $("toast");
   const startModal = $("startModal");
   const startBtn = $("startBtn");
@@ -721,6 +738,9 @@
     supportActive: false, // v0.7: 자동 Rise Up! 가속 (뒤질 때 즉시 발동 · 30점 이내면 종료)
     adLeft: 0,            // 매판 종료 모의 광고 남은 시간
     adDone: false,
+    adPending: null,      // v0.8: 광고 끝난 뒤 자동으로 실행할 동작 ("restart" | "home")
+    speedStepIdx: 0,      // v0.8: 1분 단위 속도 단계 (0 = 100%)
+    lastSpeedToast: "",
     milestoneIdx: 0,
     lastMilestoneMsg: "",
     best: { key: null, value: 0, prev: 0, isNew: false },
@@ -842,6 +862,23 @@
   function hillCount() { return 1; } // v0.6: 3분·5분 모두 팀당 입구 1개(단일 지하 개미집)
   function hillCfg() { return durCfg(); }
   function supportGap() { return durCfg().supportGap; }
+  // v0.8: 1분 단위 공통 속도 단계 (양쪽 개미 동일 배율) — 3분 100→115→130% · 5분 100→107.5→115→122.5→130%
+  //       경과 시간 = 제한 시간(duration) - 남은 시간(timeLeft).
+  function speedRampSteps() { return durCfg().speedSteps; }
+  function speedRampIndex() {
+    const elapsed = Math.max(0, durCfg().sec - state.timeLeft);
+    return clamp(Math.floor(elapsed / 60 + 1e-9), 0, speedRampSteps().length - 1);
+  }
+  function speedRampMult() { return speedRampSteps()[speedRampIndex()]; }
+  function speedPctText(m) {
+    const pct = Math.round(m * 1000) / 10;
+    return (pct % 1 === 0 ? String(pct) : pct.toFixed(1)) + "%";
+  }
+  function playerCombinedSpeedMult() {
+    let mult = SPEED.playerMul * speedRampMult();
+    if (state.supportActive) mult *= CFG.RISE_UP_MULT;
+    return Math.min(CFG.PLAYER_SPEED_CAP, mult); // v0.8: Rise Up 중복 시 최대 1.90배
+  }
   function maxWorkers() { return durCfg().maxWorkers; }
   function maxSoldiers() { return durCfg().maxSoldiers; }
   function maxTotal() { return maxWorkers() + maxSoldiers(); }
@@ -1250,7 +1287,8 @@
     state.hasForaged = false;
     state.elapsed = 0; state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.supportActive = false; state.adLeft = 0; state.adDone = false;
+    state.supportActive = false; state.adLeft = 0; state.adDone = false; state.adPending = null;
+    state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     resetNest(state.hillsP[0], 3);
@@ -1280,7 +1318,8 @@
     state.elapsed = 0;
     state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.supportActive = false; state.adLeft = 0; state.adDone = false;
+    state.supportActive = false; state.adLeft = 0; state.adDone = false; state.adPending = null;
+    state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     state.flags.length = 0;
@@ -1328,6 +1367,7 @@
     state.supportActive = false;
     state.adLeft = 0;
     state.adDone = false;
+    state.adPending = null;
     state.foraging = false;
     toastEl.classList.remove("show");
     adOverlay.classList.add("hidden");
@@ -1346,6 +1386,9 @@
     state.phase = "idle";
     state.adLeft = 0;
     state.adDone = false;
+    state.adPending = null;
+    state.speedStepIdx = 0;
+    state.lastSpeedToast = "";
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
     setupIdleScene();
@@ -1364,12 +1407,12 @@
   }
 
   function antSpeed(a) {
+    const ramp = speedRampMult(); // v0.8: 양쪽 개미 공통 시간 속도 배율
     if (a.side === "player") {
-      let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.playerMul;
-      if (state.supportActive) sp *= CFG.RISE_UP_MULT; // v0.7: 자동 Rise Up! 가속 ×1.75
-      return sp;
+      const base = a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED;
+      return base * playerCombinedSpeedMult(); // v0.7 Rise Up! ×1.75 · v0.8 상한 1.90배
     }
-    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor();
+    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor() * ramp;
   }
 
   function pickFoodFor(ant, excludeFlagged) {
@@ -1722,6 +1765,7 @@
     }
     // v0.7: 자동 Rise Up! 판정 — 뒤질 때 즉시 가속, 30점 이내로 따라잡으면 자동 종료 (버튼·광고 없음)
     updateRiseUp();
+    updateSpeedStep(); // v0.8: 1분 경계를 넘을 때 속도 단계 상승 + 토스트
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = Math.max(0, state.hillsP[i].pulse - dt * 2.2);
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
@@ -1813,6 +1857,19 @@
     } else if (gap <= CFG.RISE_UP_STOP_GAP) {
       state.supportActive = false;
       if (!state.simSilent) toast("✅ 30점 이내! ⚡ Rise Up! 자동 종료");
+    }
+  }
+
+  // v0.8: 1분마다 속도 단계가 오를 때 은은한 토스트를 한 번만 띄운다 (단계당 1회).
+  function updateSpeedStep() {
+    const idx = speedRampIndex();
+    if (idx > state.speedStepIdx) {
+      state.speedStepIdx = idx;
+      const msg = "💨 속도 상승! " + speedPctText(speedRampMult());
+      state.lastSpeedToast = msg;
+      if (!state.simSilent) toast(msg);
+    } else if (idx < state.speedStepIdx) {
+      state.speedStepIdx = idx;
     }
   }
 
@@ -1979,16 +2036,18 @@
     handleCanvasTap(e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
-  /* v0.7: 매판 종료 시 딱 1번 보는 모의 광고 (추후 Pi Ad Network 연동 자리) */
-  function openEndAd() {
-    if (state.phase !== "result") return;
+  /* v0.8: 매판 종료 모의 광고 (추후 Pi Ad Network 연동 자리)
+     결과 창에서 다시 하기·처음으로를 누르면 광고가 자동으로 3초 재생된 뒤 선택한 화면으로 자동 이동한다. */
+  function openEndAd(action) {
+    if (state.phase !== "result" || !action) return;
+    if (state.adLeft > 0 || state.adPending) return; // 광고 재생 중 중복 입력 무시
     state.adLeft = CFG.END_AD_TIME;
     state.adDone = false;
+    state.adPending = action;
     adBadge.textContent = "📺 모의 광고 · 추후 Pi Ad Network 연동";
     adTitle.textContent = "📺 광고 재생 중… (3초)";
-    adNote.textContent = "3초 후 다시 하기 버튼이 열려요";
+    adNote.textContent = "3초 뒤 자동으로 이어집니다";
     adBarFill.style.width = "0%";
-    adRetryBtn.classList.add("hidden");
     adOverlay.classList.remove("hidden");
     resultModal.classList.add("hidden");
     syncHud();
@@ -2001,19 +2060,28 @@
     adBarFill.style.width = (100 * (1 - state.adLeft / CFG.END_AD_TIME)).toFixed(1) + "%";
     if (state.adLeft > 0) {
       const sec = Math.ceil(state.adLeft - 1e-6);
-      adNote.textContent = sec + "초 남음 · 광고가 끝나면 다시 하기가 열려요";
+      adNote.textContent = sec + "초 남음 · 끝나면 자동으로 이어져요";
     } else {
       state.adDone = true;
       adTitle.textContent = "📺 광고 시청 완료!";
-      adNote.textContent = "이제 다시 도전할 수 있어요";
-      adRetryBtn.classList.remove("hidden");
+      adNote.textContent = "자동으로 이동합니다";
+      finishEndAd();
     }
+  }
+
+  function finishEndAd() {
+    const action = state.adPending;
+    if (!action) return;
+    closeEndAd();
+    if (action === "restart") startGame(true);
+    else if (action === "home") backToTimeSelect();
   }
 
   function closeEndAd() {
     adOverlay.classList.add("hidden");
     state.adLeft = 0;
     state.adDone = false;
+    state.adPending = null;
   }
 
   function togglePause(force) {
@@ -2143,6 +2211,14 @@
     if (aiAntsEl.textContent !== aTxt) aiAntsEl.textContent = aTxt;
     const chasing = state.phase === "playing" && state.supportActive;
     risePillEl.classList.toggle("hidden", !chasing);
+    // v0.8: 1분 단위 속도 배지 — 재생 중 속도가 100%보다 높을 때만 HUD 중앙에 표시
+    const ramp = speedRampMult();
+    const rampOn = state.phase === "playing" && ramp > 1.0001;
+    speedPillEl.classList.toggle("hidden", !rampOn);
+    if (rampOn) {
+      const sTxt = "💨 " + speedPctText(ramp);
+      if (speedPillEl.textContent !== sTxt) speedPillEl.textContent = sTxt;
+    }
     syncWaitPrompt();
   }
 
@@ -3176,7 +3252,7 @@
     const bh = bandHeight(), bh06 = bandHeightV06();
     const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.7",
+      version: "v0.8",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -3253,15 +3329,29 @@
         pillText: risePillEl.textContent,
         speedNow: +antSpeed({ side: "player", role: "worker" }).toFixed(2)
       },
+      speedRamp: {
+        step: speedRampIndex(),
+        steps: speedRampSteps().slice(),
+        mult: +speedRampMult().toFixed(4),
+        pct: speedPctText(speedRampMult()),
+        elapsed: +Math.max(0, dur.sec - state.timeLeft).toFixed(2),
+        cap: CFG.PLAYER_SPEED_CAP,
+        playerCombinedMult: +playerCombinedSpeedMult().toFixed(4),
+        active: state.phase === "playing" && speedRampMult() > 1.0001,
+        pillVisible: !speedPillEl.classList.contains("hidden"),
+        pillText: speedPillEl.textContent.trim(),
+        lastToast: state.lastSpeedToast,
+        stepIdx: state.speedStepIdx
+      },
       endAd: {
         open: !adOverlay.classList.contains("hidden"),
         left: +state.adLeft.toFixed(2),
         done: state.adDone,
-        unlocked: !adRetryBtn.classList.contains("hidden"),
+        pending: state.adPending,
         title: adTitle.textContent,
         note: adNote.textContent,
         badge: adBadge.textContent,
-        buttonText: adRetryBtn.textContent.trim()
+        hasButton: !!document.querySelector("#adOverlay button")
       },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
@@ -3276,6 +3366,10 @@
         aiAnts: aiAntsEl.textContent,
         riseHidden: risePillEl.classList.contains("hidden"),
         riseText: risePillEl.textContent,
+        speedHidden: speedPillEl.classList.contains("hidden"),
+        speedText: speedPillEl.textContent.trim(),
+        resultRetryText: retryBtn.textContent.trim(),
+        resultHomeText: resultTimeBtn.textContent.trim(),
         timerRush: timerPill.classList.contains("rush"),
         stageRush: stage.classList.contains("rush"),
         adOpen: !adOverlay.classList.contains("hidden"),
@@ -3331,7 +3425,7 @@
   }
 
   window.__antWars = {
-    version: "v0.7",
+    version: "v0.8",
     state: snapshot,
     // 기존 테스트 훅 호환용: 항상 normal 고정
     selectSpeed: function () { return "normal"; },
@@ -3415,9 +3509,11 @@
   });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
   pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
-  retryBtn.addEventListener("click", function () { openEndAd(); });
-  adRetryBtn.addEventListener("click", function () { if (state.phase !== "result" || !state.adDone || state.adLeft > 0) return; closeEndAd(); startGame(true); });
-  resultTimeBtn.addEventListener("click", function () { backToTimeSelect(); });
+  retryBtn.addEventListener("click", function () { openEndAd("restart"); });
+  resultTimeBtn.addEventListener("click", function () { openEndAd("home"); });
+  // v0.8: 광고 재생 중 조기 탭은 무시 — 광고가 끝나면 열린 동작을 자동으로 실행한다.
+  adOverlay.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false, capture: true });
+  adOverlay.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); }, { capture: true });
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && state.phase === "playing") {
