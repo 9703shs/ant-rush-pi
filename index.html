@@ -31,12 +31,14 @@
     overscroll-behavior: none;
   }
   button { font-family: inherit; }
+  .hidden { display: none !important; }
 
   #app {
     position: fixed; inset: 0;
     height: 100vh; height: 100dvh;
     display: flex; flex-direction: column;
     overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
     background: #93AC68;
   }
 
@@ -94,11 +96,31 @@
     display: flex; align-items: center; gap: 4px;
     font-size: 10.5px; font-weight: 800; color: #6A5338; white-space: nowrap;
   }
-  .score-label em {
-    font-style: normal; background: #FFEFC2; border: 1px solid rgba(190,145,60,0.45);
-    color: #7A4B06; border-radius: 999px; padding: 0 5px; font-size: 10px; font-weight: 800;
-  }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  /* v0.7: 개미 마릿수 배지(일4 · 병0) + 자동 Rise Up! HUD 표시 (과일 위에 뜨지 않음) */
+  .hud-status {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    height: 20px; margin-top: 2px;
+  }
+  .ant-pill {
+    font-family: var(--font-body); font-size: 10px; font-weight: 800; line-height: 1;
+    padding: 4px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .ant-pill.p { background: #FFFDF5; color: #4A3E2A; border: 1px solid rgba(120,100,60,0.45); }
+  .ant-pill.a { background: #232327; color: #F4F1E8; border: 1px solid #101013; }
+  .rise-pill {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font-family: var(--font-title); font-size: 10.5px; line-height: 1;
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    color: #7A4B05; background: linear-gradient(180deg, #FFF3B0, #FFD75E);
+    border: 1px solid #E2A72B;
+    box-shadow: 0 0 10px rgba(255,196,55,0.8), inset 0 1px 0 #fff;
+    animation: riseGlow 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes riseGlow {
+    from { box-shadow: 0 0 6px rgba(255,196,55,0.55), inset 0 1px 0 #fff; }
+    to { box-shadow: 0 0 14px 2px rgba(255,196,55,0.95), inset 0 1px 0 #fff; }
+  }
   .dot.p { background: #FFFFFF; border: 1.5px solid #5E5545; }
   .dot.a { background: #1D1D21; border: 1.5px solid #FFFDF5; }
   .score-main {
@@ -181,108 +203,29 @@
     box-shadow: inset 0 0 32px 6px rgba(255,196,55,0.42);
   }
 
-  .support-btn {
-    position: absolute; right: 8px; top: 40%; transform: translateY(-50%);
-    z-index: 5; width: 168px; min-height: 44px; padding: 5px 6px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    border-radius: 13px; border: 1.5px solid #7DB089;
-    background: linear-gradient(180deg, rgba(244,255,244,0.96), rgba(214,240,220,0.95));
-    color: #1E5A37; cursor: pointer; font-family: inherit;
-    box-shadow: 0 3px 10px rgba(30,60,35,0.25), inset 0 1px 0 rgba(255,255,255,0.8);
-    animation: supIn .28s ease;
-  }
-  .support-btn:active { transform: translateY(-50%) scale(0.96); }
-  .support-btn .sup-title { font-family: var(--font-title); font-size: 12px; line-height: 1.15; white-space: nowrap; }
-  .support-btn .sup-sub { font-size: 9.5px; font-weight: 800; color: #2C6B45; line-height: 1.15; white-space: nowrap; }
-  .support-btn .sup-sub-ad { font-size: 9px; font-weight: 700; color: #4D7A5B; }
-  .support-btn.hidden { display: none; }
-  @keyframes supIn { from { opacity: 0; transform: translateY(-50%) scale(0.9); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
-
-  #adOverlay {
-    position: absolute; inset: 0; z-index: 8;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(40, 32, 16, 0.55);
-    padding: 16px;
-  }
-  #adOverlay.hidden { display: none; }
+  /* ───── End-of-match Ad (모의 · 추후 Pi Ad Network 연동) ───── */
+  #adOverlay { z-index: 70; background: rgba(40, 32, 16, 0.72); }
   .ad-card {
-    width: 100%; max-width: 250px; text-align: center;
+    width: 100%; max-width: 300px; text-align: center;
     background: linear-gradient(165deg, #FFF9EA, #F6E7BF);
-    border: 1.5px solid rgba(255,255,255,0.9); border-radius: 20px;
-    box-shadow: 0 14px 30px rgba(30,20,5,0.4);
-    padding: 14px 14px 12px; color: #4A3420;
+    border: 1.5px solid rgba(255,255,255,0.9); border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(30,20,5,0.45);
+    padding: 18px 16px 16px; color: #4A3420;
   }
   .ad-badge {
     display: inline-block; font-size: 10.5px; font-weight: 800; color: #7A4B06;
     background: #FFEFC2; border: 1px solid rgba(190,145,60,0.45);
-    border-radius: 999px; padding: 2px 8px; margin-bottom: 6px;
+    border-radius: 999px; padding: 2px 8px; margin-bottom: 8px;
   }
-  .ad-title { font-family: var(--font-title); font-size: 15.5px; line-height: 1.25; margin-bottom: 6px; }
-  .ad-rules { margin-bottom: 8px; }
-  .ad-rule { font-size: 10px; font-weight: 800; color: #6E5220; line-height: 1.35; }
-  .ad-bar { height: 10px; border-radius: 999px; background: #EDE0C2; overflow: hidden; margin-bottom: 6px; }
-  .ad-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FFD24A, #F2A21E); animation: adFill 1s linear forwards; }
-  @keyframes adFill { from { width: 0%; } to { width: 100%; } }
-  .ad-note { font-size: 10.5px; font-weight: 700; color: #7D684B; }
-
-  /* ───── Bottom Controls ───── */
-  #controls {
-    flex-shrink: 0; position: relative; z-index: 10;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    background: linear-gradient(0deg, rgba(253,247,231,0.99), rgba(250,240,214,0.96));
-    border-top: 1px solid rgba(166,132,76,0.28);
-    box-shadow: 0 -3px 10px rgba(92,70,30,0.12);
-  }
-  .action-btn {
-    position: relative; overflow: hidden;
-    min-height: 66px; min-width: 0; padding: 6px 3px 5px;
-    border-radius: 16px; border: 1.5px solid #C4B79C;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F1EBDA 100%);
-    color: #3B3223; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 1px;
-    cursor: pointer; box-shadow: 0 3px 0 rgba(140,105,55,0.25);
-    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease, opacity .15s ease;
-  }
-  .action-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(140,105,55,0.25); }
-  .action-btn .act-title {
-    font-family: var(--font-title); font-size: clamp(12px, 3.2vw, 14px); line-height: 1.15;
-    white-space: nowrap;
-  }
-  .action-btn .act-count {
-    font-family: var(--font-body); font-weight: 800;
-    font-size: clamp(10.5px, 2.9vw, 12.5px); color: #3F301E; line-height: 1.15;
-    white-space: nowrap; letter-spacing: -0.1px;
-  }
-  .action-btn .act-sub {
-    font-family: var(--font-body); font-weight: 800;
-    font-size: clamp(10px, 2.6vw, 11.5px); color: #855710; line-height: 1.1;
-    white-space: nowrap;
-  }
-  .action-btn.soldier {
-    background: linear-gradient(180deg, #FFFFFF 0%, #E8E2D1 100%);
-    border-color: #8F8570;
-  }
-  .action-btn.cant { opacity: 0.55; filter: saturate(0.65); }
-  .action-btn.ready {
-    border-color: #F0B63C;
-    box-shadow: 0 0 0 2px rgba(255,196,55,0.9), 0 0 16px 2px rgba(255,186,40,0.75), 0 3px 0 rgba(185,135,30,0.35);
-    animation: readyPulse .8s ease-in-out infinite alternate;
-  }
-  .action-btn.ready::before {
-    content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.85), transparent);
-    transform: skewX(-18deg); pointer-events: none;
-    animation: readyShine 1.5s linear infinite;
-  }
-  @keyframes readyPulse { from { filter: brightness(1); } to { filter: brightness(1.09); } }
-  @keyframes readyShine { 0% { left: -70%; } 70% { left: 130%; } 100% { left: 130%; } }
-  @keyframes btnShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
-  .action-btn.shake { animation: btnShake .28s ease; }
+  .ad-title { font-family: var(--font-title); font-size: 19px; line-height: 1.25; margin-bottom: 10px; }
+  .ad-bar { height: 12px; border-radius: 999px; background: #EDE0C2; overflow: hidden; margin-bottom: 8px; box-shadow: inset 0 1px 2px rgba(90,66,25,0.25); }
+  .ad-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FFD24A, #F2A21E); }
+  .ad-note { font-size: 11.5px; font-weight: 700; color: #7D684B; margin-bottom: 10px; }
+  .ad-card .primary-btn { min-height: 50px; font-size: 19px; }
 
   /* ───── Toast ───── */
   #toast {
-    position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
+    position: fixed; left: 50%; bottom: calc(114px + env(safe-area-inset-bottom));
     transform: translate(-50%, 8px);
     z-index: 80; pointer-events: none;
     background: rgba(58,44,26,0.93); color: #FFF7E2;
@@ -479,8 +422,21 @@
     .tips { gap: 4px; padding: 7px 9px; margin-bottom: 8px; }
     .dur-btn { min-height: 44px; }
     .dur-grid { margin-bottom: 9px; }
-    .action-btn { min-height: 62px; }
     .start-card .footnote { margin-top: 6px; }
+  }
+  @media (max-height: 800px) {
+    .hud-top { height: 40px; }
+    .hud-status { height: 18px; margin-top: 1px; }
+    .start-card { padding: 12px 14px 11px; }
+    .game-title { font-size: 21px; }
+    .subtitle { font-size: 13px; margin-bottom: 7px; }
+    .fruit-guide { margin-bottom: 8px; }
+    .tips { gap: 4px; padding: 7px 9px; margin-bottom: 8px; }
+    .tip { font-size: 11px; line-height: 1.3; }
+    .pick-head { margin-bottom: 4px; }
+    .dur-btn { min-height: 50px; }
+    .dur-grid { margin-bottom: 8px; }
+    .primary-btn { min-height: 50px; font-size: 19px; }
   }
 </style>
 </head>
@@ -502,7 +458,7 @@
     </div>
     <div class="hud-scores">
       <div class="pbox">
-        <span class="score-label"><i class="dot p"></i>내 점수 <em id="playerSugar">🍬 30</em></span>
+        <span class="score-label"><i class="dot p"></i>내 점수</span>
         <strong class="score-main" id="playerScore">0</strong>
       </div>
       <div class="duel" id="duelBar" role="img" aria-label="점수 차 0, 동점">
@@ -522,43 +478,17 @@
         <strong class="score-main" id="aiScore">0</strong>
       </div>
     </div>
+    <div class="hud-status">
+      <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
+      <span id="risePill" class="rise-pill hidden" aria-live="polite">⚡ Rise Up! 가속 중</span>
+      <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
+    </div>
   </header>
 
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
     <div id="waitPrompt" class="hidden" aria-live="polite">🍓 과일을 눌러 시작하세요!</div>
-    <button type="button" id="supportBtn" class="support-btn hidden" aria-label="Rise Up!: 100점 이상 뒤질 때 3분마다 사용, 광고 보고 햇살 가속, AI와 30점 이내로 근접하면 자동 종료">
-      <span class="sup-title">⚡ Rise Up!</span>
-      <span class="sup-sub" id="supSubGap">100점 뒤질 때 · 3분마다</span>
-      <span class="sup-sub">AI와 30점 이내면 자동 종료</span>
-      <span class="sup-sub sup-sub-ad">광고 보고 햇살 가속</span>
-    </button>
-    <div id="adOverlay" class="hidden" aria-live="polite">
-      <div class="ad-card">
-        <div class="ad-badge">📺 모의 광고</div>
-        <div class="ad-title">잠깐! ⚡ Rise Up! · 햇살 속도 업</div>
-        <div class="ad-rules">
-          <div class="ad-rule" id="adRuleGap">⏱️ 100점 이상 뒤질 때 3분마다 사용</div>
-          <div class="ad-rule">🎯 AI와 30점 이내로 근접하면 자동 종료</div>
-        </div>
-        <div class="ad-bar"><div id="adBarFill" class="ad-bar-fill"></div></div>
-        <div class="ad-note">광고 보고 햇살 가속 · 시제품용 1초 데모 광고예요</div>
-      </div>
-    </div>
   </main>
-
-  <footer id="controls">
-    <button type="button" class="action-btn worker" id="btnWorker">
-      <span class="act-title">🐜 일개미 +1</span>
-      <span class="act-count" id="workerCount">🐜 4/6</span>
-      <span class="act-sub" id="workerSub">🍬 18</span>
-    </button>
-    <button type="button" class="action-btn soldier" id="btnSoldier">
-      <span class="act-title">⚔️ 병정개미 +1</span>
-      <span class="act-count" id="soldierCount">⚔️ 0/1</span>
-      <span class="act-sub" id="soldierSub">🍬 28</span>
-    </button>
-  </footer>
 </div>
 
 <div id="toast" aria-live="polite"></div>
@@ -566,7 +496,7 @@
 <!-- 시작 모달 -->
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <div class="kicker">🎨 르누아르 햇살 정원 · v0.6</div>
+    <div class="kicker">🎨 르누아르 햇살 정원 · v0.7</div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
     <div class="team-legend" aria-label="팀 색상 안내">
@@ -575,10 +505,10 @@
     </div>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
     <div class="tips">
-      <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시에 깃발 · 개미들이 나눠 운반해요</span></div>
-      <div class="tip"><span class="tip-ico">🐜</span><span><b>🐜 일개미 · ⚔️ 병정개미</b> 버튼 딱 2개</span></div>
-      <div class="tip"><span class="tip-ico">🏆</span><span>시간이 끝났을 때 <b>점수가 높으면 승리!</b></span></div>
-      <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up!</b><br>광고 보고 햇살 가속 · 3분마다 · 30점 이내면 자동 종료</span></div>
+      <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발 · 개미가 나눠 운반해요</span></div>
+      <div class="tip"><span class="tip-ico">✨</span><span><b>300점마다 자동 투입!</b> 높은 점수가 닿으면 양쪽 동시 합류<br><span id="tipMilestones">3분: 300점 일+1·병+1 → 600점 일+1</span></span></div>
+      <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up! 자동 발동</b><br>버튼·광고 없이 ×1.75 가속 · 30점 이내면 자동 종료</span></div>
+      <div class="tip"><span class="tip-ico">📺</span><span><b>광고는 매판 종료 후 딱 1번!</b> 광고 보고 다시 하기<br>시간이 끝났을 때 점수가 높으면 승리</span></div>
     </div>
     <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
@@ -586,7 +516,7 @@
         <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span>
       </button>
       <button type="button" class="dur-btn" data-duration="300" aria-pressed="false">
-        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 2</span>
+        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span>
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
@@ -635,9 +565,20 @@
       </div>
     </div>
     <div class="res-actions">
-      <button type="button" id="retryBtn" class="primary-btn">🔄 다시 도전</button>
-      <button type="button" id="resultTimeBtn" class="ghost-btn">⏱️ 시간 선택</button>
+      <button type="button" id="retryBtn" class="primary-btn">📺 광고 보고 다시 하기</button>
+      <button type="button" id="resultTimeBtn" class="ghost-btn">🏠 처음으로</button>
     </div>
+  </div>
+</div>
+
+<!-- 매판 종료 광고 (모의 · 추후 Pi Ad Network 연동) -->
+<div id="adOverlay" class="overlay hidden" aria-live="polite">
+  <div class="ad-card" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="ad-badge" id="adBadge">📺 모의 광고 · 추후 Pi Ad Network 연동</div>
+    <div class="ad-title" id="adTitle">📺 광고 재생 중… (3초)</div>
+    <div class="ad-bar" aria-hidden="true"><div id="adBarFill" class="ad-bar-fill"></div></div>
+    <div class="ad-note" id="adNote">3초 후 다시 하기 버튼이 열려요</div>
+    <button type="button" id="adRetryBtn" class="primary-btn hidden">🔄 다시 하기</button>
   </div>
 </div>
 
@@ -646,28 +587,27 @@
   "use strict";
 
   /* ───────────────────────── Configuration ───────────────────────── */
-  // v0.6: 시간 선택은 3분·5분 두 가지. 두 시간 모두 팀당 입구 1개(단일 지하 개미집).
+  // v0.7: 시간 선택은 3분·5분 두 가지. 두 시간 모두 팀당 입구 1개(단일 지하 개미집).
+  //   수동 조작 없음 — 점수 마일스톤 도달 시 어느 쪽이든 먼저 닿으면 양쪽에 동시 자동 투입(1:1 공정).
+  //   3분: 시작 일4·병0 → 300점 일+1·병+1(일5·병1) → 600점 일+1(일6·병1)
+  //   5분: 시작 일5·병0 → 300점 일+1·병+1(일6·병1) → 600점 일+1·병+1(일7·병2) → 900점 일+1·병+1(일8·병3)
   const DURATIONS = [
     { sec: 180, label: "3분", tier: 1, startWorkers: 4, maxWorkers: 6, maxSoldiers: 1, supportGap: 100,
+      milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 0 } ],
+      milestoneHint: "3분: 300점 일+1·병+1 → 600점 일+1",
       regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 5 },
-    { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 2, supportGap: 200,
+    { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3, supportGap: 200,
+      milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 1 }, { score: 900, workers: 1, soldiers: 1 } ],
+      milestoneHint: "5분: 300점 일+1·병+1 → 600점 일+1·병+1 → 900점 일+1·병+1",
       regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 4.5, bigFirstRange: 1.5, bigNextMin: 5,  bigNextRange: 2 }
   ];
   const CFG = {
-    START_SUGAR: 30,
     WORKER_SPEED: 64,
     SOLDIER_SPEED: 68,
     SOLDIER_RANGE: 95,
-    WORKER_COST: 18,
-    WORKER_STEP: 4,
-    SOLDIER_COST: 28,
-    SOLDIER_STEP: 6,
-    SUPPORT_HIDE: 30,
-    SUPPORT_AD_TIME: 1.0,
-    SUPPORT_COOLDOWN: 180,
-    SUPPORT_RUSH_MULT: 1.75,
-    SUPPORT_RUSH_MAX: 8,
-    SUPPORT_RUSH_STOP_GAP: 30,
+    RISE_UP_STOP_GAP: 30,
+    RISE_UP_MULT: 1.75,
+    END_AD_TIME: 3.0,
     SOLDIER_HIT_DIST: 21,
     ANTHILL_CLEAR: 104
   };
@@ -682,9 +622,9 @@
     player: { body: "#FFFDF4", hi: "#FFFFFF", edge: "#6E6656", dark: "#4A4436", leg: "#756E5E", helm: "#3F392C", eye: "#332E24", chevron: "#B57A12" },
     ai:     { body: "#26262B", hi: "#5C5C66", edge: "#08080A", dark: "#DDDDE4", leg: "#141417", helm: "#E6E4DA", eye: "#F6F2E2", chevron: "#FFD76E" }
   };
-  // v0.5: 고득점 과일(멜론·수박)은 AI 개미집 쪽에 가까운 중앙 상단(y 0.36~0.46)에 스폰
-  const BIG_SPAWN_Y_MIN = 0.36;
-  const BIG_SPAWN_Y_RANGE = 0.10;
+  // v0.7: 고득점 과일(멜론·수박)은 정중앙(0.50)보다 내 쪽(여왕집·아래쪽)으로 10~15% 아래인 y 0.60~0.65에 스폰
+  const BIG_SPAWN_Y_MIN = 0.60;
+  const BIG_SPAWN_Y_RANGE = 0.05;
 
   // v0.6: 큰 과일(멜론·수박) 약 26~29% 축소, 사과·배·딸기도 비율에 맞춰 소폭 조정 (작은 과일은 읽기 편하게 유지)
   const FOOD_SPEC = {
@@ -726,24 +666,22 @@
   const restartBtn = $("restartBtn");
   const playerScoreEl = $("playerScore");
   const aiScoreEl = $("aiScore");
-  const playerSugarEl = $("playerSugar");
+  const playerAntsEl = $("playerAnts");
+  const aiAntsEl = $("aiAnts");
+  const risePillEl = $("risePill");
   const duelBarEl = $("duelBar");
   const barPlayerEl = $("barPlayer");
   const barAiEl = $("barAi");
   const leadDiffEl = $("leadDiff");
   const waitPrompt = $("waitPrompt");
-  const btnWorker = $("btnWorker");
-  const btnSoldier = $("btnSoldier");
-  const workerCount = $("workerCount");
-  const soldierCount = $("soldierCount");
-  const workerSub = $("workerSub");
-  const soldierSub = $("soldierSub");
-  const supportBtn = $("supportBtn");
-  const supSubGap = $("supSubGap");
-  const adRuleGap = $("adRuleGap");
   const tipSupportGap = $("tipSupportGap");
+  const tipMilestones = $("tipMilestones");
   const adOverlay = $("adOverlay");
+  const adBadge = $("adBadge");
+  const adTitle = $("adTitle");
   const adBarFill = $("adBarFill");
+  const adNote = $("adNote");
+  const adRetryBtn = $("adRetryBtn");
   const toastEl = $("toast");
   const startModal = $("startModal");
   const startBtn = $("startBtn");
@@ -780,20 +718,16 @@
     timeLeft: 180,
     playerScore: 0,
     aiScore: 0,
-    playerSugar: CFG.START_SUGAR,
-    aiSugar: CFG.START_SUGAR,
-    supportUses: 0,
-    supportCd: 0,
-    supportUnlocked: false,
-    supportRushLeft: 0,
-    adLeft: 0,
+    supportActive: false, // v0.7: 자동 Rise Up! 가속 (뒤질 때 즉시 발동 · 30점 이내면 종료)
+    adLeft: 0,            // 매판 종료 모의 광고 남은 시간
+    adDone: false,
+    milestoneIdx: 0,
+    lastMilestoneMsg: "",
     best: { key: null, value: 0, prev: 0, isNew: false },
     flags: [],
     foraging: false,
     hasForaged: false,
     nest: null,
-    workerBought: { player: 0, ai: 0 },
-    soldierBought: { player: 0, ai: 0 },
     hillsP: [],
     hillsA: [],
     spawnCount: { player: 0, ai: 0 },
@@ -811,7 +745,7 @@
 
   function freshStats() {
     return {
-      deliveries: 0, bites: 0, drops: 0, knockdowns: 0, purchases: 0,
+      deliveries: 0, bites: 0, drops: 0, knockdowns: 0, autoSpawns: 0,
       spawned: { tomato: 0, strawberry: 0, pear: 0, apple: 0, melon: 0, watermelon: 0 },
       byType: { tomato: 0, strawberry: 0, pear: 0, apple: 0, melon: 0, watermelon: 0 }
     };
@@ -912,9 +846,15 @@
   function maxSoldiers() { return durCfg().maxSoldiers; }
   function maxTotal() { return maxWorkers() + maxSoldiers(); }
   function startWorkerCount() { return durCfg().startWorkers; }
-  function bandHeight() { return Math.round(clamp(state.vw * 0.335, 112, 140)); }
+  function milestoneList() { return durCfg().milestones || []; }
+  // v0.7: 지하 개미집 띠 높이를 v0.6의 약 55%로 축소 — 줄어든 높이만큼 햇살 정원 그라운드가 위아래로 넓어진다.
+  const NEST_BAND_RATIO = 0.55;
+  function bandHeight() { return Math.round(clamp(state.vw * 0.335 * NEST_BAND_RATIO, 59, 78)); }
+  function bandHeightV06() { return Math.round(clamp(state.vw * 0.335, 112, 140)); }
+  const NEST_LABELS = { player: "여왕집", ai: "AI 여왕집" };
 
-  // v0.6: 지하 개미집 단면(디오라마) 기하 — 입구 1개 + 우(저장고·얕음) · 좌(알방·중간) · 중앙(여왕방·가장 깊고 큼)
+  // v0.7: 납작한 단면 띠에 맞춘 지하 개미집 기하 — 입구 1개 + 우(저장고·얕음) · 좌(알방·중간) · 중앙(여왕방·가장 깊고 큼)
+  //       방·여왕개미·알·미니 과일은 모두 균일 스케일(자연 비율 유지)로 다시 배치.
   function computeNestLayout(side) {
     const w = state.vw, h = state.vh;
     const bandH = bandHeight();
@@ -925,16 +865,16 @@
     const dir = side === "player" ? 1 : -1; // depth direction (screen y) from the surface edge into the soil
     const surfaceY = side === "player" ? panel.y : panel.y + panel.h;
     const ph = panel.h;
-    const hole = { x: w / 2, y: surfaceY + dir * 5, rx: 16, ry: 6.5 };
+    const hole = { x: w / 2, y: surfaceY + dir * 5, rx: 15, ry: 5.6 };
     const mk = (fx, depthF, wF, hF) => {
       const cw = panel.w * wF, ch = ph * hF;
       const cy = surfaceY + dir * ph * depthF;
       return { cx: panel.x + panel.w * fx, cy: cy, w: cw, h: ch, topY: cy - ch / 2, floorY: cy + ch / 2 };
     };
     const chambers = {
-      right:  mk(0.79, 0.275, 0.19,  0.205), // 미니 과일 저장고 — 가장 얕은 층
-      left:   mk(0.21, 0.52,  0.215, 0.25),  // 알/육아 방 — 중간 층
-      center: mk(0.50, 0.775, 0.29,  0.30)   // 여왕개미 방 — 가장 깊고 큰 방
+      right:  mk(0.785, 0.33,  0.215, 0.36), // 미니 과일 저장고 — 가장 얕은 층
+      left:   mk(0.21,  0.54,  0.225, 0.48), // 알/육아 방 — 중간 층
+      center: mk(0.50,  0.685, 0.30,  0.60)  // 여왕개미 방 — 가장 깊고 큰 방
     };
     return { side: side, bandH: bandH, panel: panel, surfaceY: surfaceY, dir: dir, hole: hole, chambers: chambers };
   }
@@ -988,7 +928,7 @@
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     layoutHills();
-    waitPrompt.style.top = (bandHeight() + 10) + "px";
+    waitPrompt.style.top = (bandHeight() + 44) + "px"; // v0.7: 여왕집 라벨 아래 · 과일 위 뜨는 안내 (pointer-events:none)
     for (const f of foods) {
       f.x = clamp(f.x, 26, w - 26);
       f.y = clamp(f.y, topPad() + 10, h - botPad() - 10);
@@ -1173,9 +1113,6 @@
     for (let i = 0; i < ants.length; i++) if (ants[i].side === side) n++;
     return n;
   }
-  function workerCost(side) { return CFG.WORKER_COST + CFG.WORKER_STEP * state.workerBought[side]; }
-  function soldierCost(side) { return CFG.SOLDIER_COST + CFG.SOLDIER_STEP * state.soldierBought[side]; }
-
   function pickSpawnPos(r, central) {
     const w = state.vw, h = state.vh;
     // v0.6: the garden arena sits between the two underground nest diorama bands
@@ -1185,7 +1122,7 @@
     for (let tries = 0; tries < 70; tries++) {
       let x, y;
       if (central) {
-        // big fruits (melon / watermelon): just above the center, slightly toward the AI side (y ≈ 0.36–0.46 of the stage)
+        // v0.7: big fruits (melon / watermelon): 10–15% below center toward the player side (y ≈ 0.60–0.65 of the stage)
         x = w * 0.5 + (Math.random() - 0.5) * w * 0.42;
         y = clamp(h * (BIG_SPAWN_Y_MIN + Math.random() * BIG_SPAWN_Y_RANGE), minY + r, maxY - r);
       } else {
@@ -1313,10 +1250,8 @@
     state.hasForaged = false;
     state.elapsed = 0; state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
-    state.supportUses = 0; state.supportCd = 0; state.supportUnlocked = false; state.supportRushLeft = 0; state.adLeft = 0;
-    state.workerBought.player = 0; state.workerBought.ai = 0;
-    state.soldierBought.player = 0; state.soldierBought.ai = 0;
+    state.supportActive = false; state.adLeft = 0; state.adDone = false;
+    state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     resetNest(state.hillsP[0], 3);
     resetNest(state.hillsA[0], 2);
@@ -1335,9 +1270,8 @@
       if (i === 0) { a.carried = 5; a.carriedType = "tomato"; }
     }
     adOverlay.classList.add("hidden");
-    supportBtn.classList.add("hidden");
     syncHud();
-    syncButtons();
+    syncBadges();
   }
 
   function startGame(isRestart) {
@@ -1346,14 +1280,12 @@
     state.elapsed = 0;
     state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
-    state.supportUses = 0; state.supportCd = 0; state.supportUnlocked = false; state.supportRushLeft = 0; state.adLeft = 0;
+    state.supportActive = false; state.adLeft = 0; state.adDone = false;
+    state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
     state.flags.length = 0;
     state.foraging = false; // #9: first flag tap starts foraging; timer keeps counting down
     state.hasForaged = false;
-    state.workerBought.player = 0; state.workerBought.ai = 0;
-    state.soldierBought.player = 0; state.soldierBought.ai = 0;
     state.stats = freshStats();
     state.shake = 0;
     nestFx.length = 0; nestHearts.length = 0;
@@ -1380,12 +1312,11 @@
     resultModal.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     adOverlay.classList.add("hidden");
-    supportBtn.classList.add("hidden");
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
     syncDurationUI();
     syncHud();
-    syncButtons();
+    syncBadges();
     const dur = durationInfo(state.selectedDuration);
     toast(isRestart ? "🔄 처음부터 다시 시작!" : "🐜 " + dur.label + " 대결 시작!");
   }
@@ -1394,26 +1325,32 @@
     if (state.phase === "result") return;
     state.phase = "result";
     state.timeLeft = 0;
+    state.supportActive = false;
     state.adLeft = 0;
+    state.adDone = false;
     state.foraging = false;
+    toastEl.classList.remove("show");
     adOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     waitPrompt.classList.add("hidden");
     showResultModal();
     syncHud();
-    syncButtons();
+    syncBadges();
   }
 
   function backToTimeSelect() {
     resultModal.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
+    adOverlay.classList.add("hidden");
     startModal.classList.remove("hidden");
     state.phase = "idle";
+    state.adLeft = 0;
+    state.adDone = false;
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
     setupIdleScene();
     syncHud();
-    syncButtons();
+    syncBadges();
   }
 
   /* ───────────────────────── Simulation ───────────────────────── */
@@ -1429,7 +1366,7 @@
   function antSpeed(a) {
     if (a.side === "player") {
       let sp = (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.playerMul;
-      if (state.supportRushLeft > 0) sp *= CFG.SUPPORT_RUSH_MULT;
+      if (state.supportActive) sp *= CFG.RISE_UP_MULT; // v0.7: 자동 Rise Up! 가속 ×1.75
       return sp;
     }
     return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor();
@@ -1522,19 +1459,18 @@
     const pts = a.carried;
     if (a.side === "player") {
       state.playerScore += pts;
-      state.playerSugar += pts;
       const bw = a.carriedType || "tomato";
       if (state.stats.byType[bw] != null) state.stats.byType[bw] += pts;
     } else {
       state.aiScore += pts;
-      state.aiSugar += pts;
     }
+    checkMilestones(); // v0.7: 둘 중 높은 점수가 마일스톤에 닿으면 양쪽에 동시 자동 투입
     home.pulse = 1;
     state.stats.deliveries++;
     // v0.6: a mini fruit piece is stacked in the right storage chamber of this team's nest (visual)
     if (home.store) {
       home.store.push(a.carriedType || "tomato");
-      if (home.store.length > 15) home.store.shift();
+      if (home.store.length > 10) home.store.shift();
     }
     if (!state.simSilent) {
       addFloater("+" + pts, home.x + rand(-36, 36), home.y + dir * 30,
@@ -1775,31 +1711,7 @@
     }
   }
 
-  function startWorkerCount() { return durCfg().startWorkers; }
-  // Normal ants the player owns: initial workers + purchases
-  function playerNormalTotal() { return startWorkerCount() + state.workerBought.player + state.soldierBought.player; }
-  // v0.6: AI mirrors the player 1:1 — exact same total and role counts, NO +1 head-start anywhere.
-  function reinforceAI(preferRole, animate) {
-    let added = 0;
-    const target = Math.min(maxTotal(), playerNormalTotal());
-    while (countSide("ai") < target && countSide("ai") < maxTotal()) {
-      let role = preferRole === "soldier" ? "soldier" : "worker";
-      if (countAnts("ai", role) >= (role === "soldier" ? maxSoldiers() : maxWorkers())) {
-        role = role === "soldier" ? "worker" : "soldier";
-      }
-      if (countAnts("ai", role) >= (role === "soldier" ? maxSoldiers() : maxWorkers())) break;
-      spawnAnt("ai", role, animate !== false);
-      added++;
-    }
-    return added;
-  }
-
   function updateGame(dt) {
-    if (state.adLeft > 0) {
-      state.adLeft -= dt;
-      if (state.adLeft <= 0) { state.adLeft = 0; completeSupport(); }
-      return;
-    }
     state.elapsed += dt;
     // #9: the match timer always counts down while playing — only the manual Pause button stops it.
     state.timeLeft -= dt;
@@ -1808,12 +1720,8 @@
       endGame();
       return;
     }
-    // emergency chase rush: player-only speed boost, turns off the moment the gap closes to <= 30 points
-    if (state.supportRushLeft > 0) {
-      if (state.aiScore - state.playerScore <= CFG.SUPPORT_RUSH_STOP_GAP) state.supportRushLeft = 0;
-      else state.supportRushLeft = Math.max(0, state.supportRushLeft - dt);
-    }
-    if (state.supportCd > 0) state.supportCd = Math.max(0, state.supportCd - dt);
+    // v0.7: 자동 Rise Up! 판정 — 뒤질 때 즉시 가속, 30점 이내로 따라잡으면 자동 종료 (버튼·광고 없음)
+    updateRiseUp();
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = Math.max(0, state.hillsP[i].pulse - dt * 2.2);
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
@@ -1821,7 +1729,7 @@
     if (state.foraging) {
       updateSpawns(dt);
       for (let i = 0; i < ants.length; i++) updateAnt(ants[i], dt);
-      if (state.supportRushLeft > 0 && !state.simSilent) {
+      if (state.supportActive && !state.simSilent) {
         for (let i = 0; i < ants.length; i++) {
           const a = ants[i];
           if (a.side === "player" && Math.random() < dt * 6) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
@@ -1835,28 +1743,77 @@
       for (let i = 0; i < ants.length; i++) updateAntIdle(ants[i], dt);
     }
 
+    checkMilestones();
     updateNests(dt);
     updateParticles(dt);
-
-    // emergency booster shows while the AI leads by the duration's threshold (3분 100 / 5분 200),
-    // hides once the gap narrows below SUPPORT_HIDE, and stays hidden during the 180s cooldown after a use
-    updateSupportGate();
 
     if (!state.simSilent) {
       state.uiSyncTimer -= dt;
       if (state.uiSyncTimer <= 0) {
         state.uiSyncTimer = 0.1;
         syncHud();
-        syncButtons();
+        syncBadges();
       }
     }
   }
 
-  function updateSupportGate() {
-    if (state.adLeft > 0 || state.supportRushLeft > 0 || state.supportCd > 0) { state.supportUnlocked = false; return; }
+  // v0.7: 점수 마일스톤 자동 투입 — 둘 중 높은 점수(Math.max)가 기준에 처음 닿으면 양쪽(player·AI)에
+  //       같은 병력을 동시에 투입해 1:1 공정을 자동 유지. 팀당 한 판에 한 번씩만 발동.
+  function checkMilestones() {
+    if (state.phase !== "playing") return;
+    const list = milestoneList();
+    const top = Math.max(state.playerScore, state.aiScore);
+    let fired = false;
+    while (state.milestoneIdx < list.length && top >= list[state.milestoneIdx].score) {
+      const m = list[state.milestoneIdx];
+      state.milestoneIdx++;
+      for (let i = 0; i < m.workers; i++) {
+        spawnAnt("player", "worker", true);
+        spawnAnt("ai", "worker", true);
+      }
+      for (let i = 0; i < m.soldiers; i++) {
+        spawnAnt("player", "soldier", true);
+        spawnAnt("ai", "soldier", true);
+      }
+      state.stats.autoSpawns++;
+      const parts = [];
+      if (m.workers) parts.push("일+" + m.workers);
+      if (m.soldiers) parts.push("병+" + m.soldiers);
+      state.lastMilestoneMsg = "✨ " + m.score + "점 돌파! " + parts.join(" · ") + " 투입";
+      fired = true;
+      if (!state.simSilent) {
+        toast(state.lastMilestoneMsg);
+        const homeP = state.hillsP[0], homeA = state.hillsA[0];
+        if (homeP) addRing(homeP.x, homeP.y, "#FFFFFF");
+        if (homeA) addRing(homeA.x, homeA.y, "#2E2E33");
+        for (let i = 0; i < ants.length; i++) {
+          const a = ants[i];
+          if (a.spawnAnim > 0) addBurst(a.x, a.y, 2, a.side === "player" ? "#FFFFFF" : "#3A3A41");
+        }
+      }
+    }
+    if (fired) { syncHud(); syncBadges(); }
+  }
+
+  // v0.7: ⚡ Rise Up! 자동 발동/종료 — 3분 100점 · 5분 200점 이상 뒤지면 버튼·광고 없이 즉시 가속(내 개미 ×1.75),
+  //       AI와 차이가 30점 이하로 좁혀지면 자동 종료. 과일을 가리는 팝업 없음 — HUD 표시만.
+  function updateRiseUp() {
+    if (state.phase !== "playing") return;
     const gap = state.aiScore - state.playerScore;
-    if (!state.supportUnlocked && gap >= supportGap()) state.supportUnlocked = true;
-    else if (state.supportUnlocked && gap < CFG.SUPPORT_HIDE) state.supportUnlocked = false;
+    if (!state.supportActive) {
+      if (gap >= supportGap()) {
+        state.supportActive = true;
+        if (!state.simSilent) {
+          toast("⚡ Rise Up! 자동 발동 · 개미 ×1.75 가속!");
+          addFloater("⚡ Rise Up!", state.vw / 2, state.vh * 0.42, "#A86B08", 1.2, 17);
+          for (let i = 0; i < state.hillsP.length; i++) addRing(state.hillsP[i].x, state.hillsP[i].y, "#FFD76E");
+          for (let i = 0; i < ants.length; i++) if (ants[i].side === "player") addBurst(ants[i].x, ants[i].y, 2, "#FFE48A");
+        }
+      }
+    } else if (gap <= CFG.RISE_UP_STOP_GAP) {
+      state.supportActive = false;
+      if (!state.simSilent) toast("✅ 30점 이내! ⚡ Rise Up! 자동 종료");
+    }
   }
 
   function updateIdle(dt) {
@@ -1965,14 +1922,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1500);
   }
-  function doShakeBtn(el) {
-    if (!el) return;
-    el.classList.remove("shake");
-    void el.offsetWidth;
-    el.classList.add("shake");
-    setTimeout(function () { el.classList.remove("shake"); }, 320);
-  }
-
   function rebalanceWorkersForFlags() {
     for (let i = 0; i < ants.length; i++) {
       const a = ants[i];
@@ -2004,7 +1953,7 @@
     if (idx < 0) addBurst(f.x, f.y, 5, "#FFE7B0");
     syncWaitPrompt();
     syncHud();
-    syncButtons();
+    syncBadges();
   }
 
   function handleCanvasTap(cx, cy) {
@@ -2030,69 +1979,41 @@
     handleCanvasTap(e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
-  function startSupportAd() {
-    if (state.phase !== "playing" || state.adLeft > 0 || state.supportCd > 0 || state.supportRushLeft > 0 || !state.supportUnlocked) return;
-    state.adLeft = CFG.SUPPORT_AD_TIME;
+  /* v0.7: 매판 종료 시 딱 1번 보는 모의 광고 (추후 Pi Ad Network 연동 자리) */
+  function openEndAd() {
+    if (state.phase !== "result") return;
+    state.adLeft = CFG.END_AD_TIME;
+    state.adDone = false;
+    adBadge.textContent = "📺 모의 광고 · 추후 Pi Ad Network 연동";
+    adTitle.textContent = "📺 광고 재생 중… (3초)";
+    adNote.textContent = "3초 후 다시 하기 버튼이 열려요";
+    adBarFill.style.width = "0%";
+    adRetryBtn.classList.add("hidden");
     adOverlay.classList.remove("hidden");
-    adBarFill.style.animation = "none";
-    void adBarFill.offsetWidth;
-    adBarFill.style.animation = "";
-    syncButtons();
+    resultModal.classList.add("hidden");
+    syncHud();
+    syncBadges();
   }
 
-  function completeSupport() {
+  function updateEndAd(dt) {
+    if (state.adLeft <= 0) return;
+    state.adLeft = Math.max(0, state.adLeft - dt);
+    adBarFill.style.width = (100 * (1 - state.adLeft / CFG.END_AD_TIME)).toFixed(1) + "%";
+    if (state.adLeft > 0) {
+      const sec = Math.ceil(state.adLeft - 1e-6);
+      adNote.textContent = sec + "초 남음 · 광고가 끝나면 다시 하기가 열려요";
+    } else {
+      state.adDone = true;
+      adTitle.textContent = "📺 광고 시청 완료!";
+      adNote.textContent = "이제 다시 도전할 수 있어요";
+      adRetryBtn.classList.remove("hidden");
+    }
+  }
+
+  function closeEndAd() {
     adOverlay.classList.add("hidden");
-    state.supportUses++;
-    state.supportCd = CFG.SUPPORT_COOLDOWN;
-    state.supportUnlocked = false;
-    state.supportRushLeft = CFG.SUPPORT_RUSH_MAX;
-    addFloater("⚡ Rise Up!", state.vw / 2, state.vh * 0.42, "#A86B08", 1.2, 17);
-    for (let i = 0; i < state.hillsP.length; i++) addRing(state.hillsP[i].x, state.hillsP[i].y, "#FFD76E");
-    for (let i = 0; i < ants.length; i++) {
-      if (ants[i].side === "player") addBurst(ants[i].x, ants[i].y, 3, "#FFE48A");
-    }
-    toast("⚡ Rise Up! 광고 보고 햇살 가속 · 30점 이내면 자동 종료");
-    syncHud(); syncButtons();
-  }
-
-  function performBuy(act) {
-    if (state.phase === "paused") { toast("⏸ 일시정지 중이에요. 계속하기를 먼저 눌러 주세요!"); return; }
-    if (state.phase !== "playing") return;
-    if (state.adLeft > 0) return;
-    const sugar = state.playerSugar;
-
-    if (act === "worker") {
-      const w = countAnts("player", "worker"), total = countSide("player");
-      if (total >= maxTotal() || w >= maxWorkers()) { toast("🐜 개미집이 가득 찼어요!"); doShakeBtn(btnWorker); return; }
-      const cost = workerCost("player");
-      if (sugar < cost) { toast("🍬 양식 포인트가 " + (cost - sugar) + " 모자라요!"); doShakeBtn(btnWorker); return; }
-      state.playerSugar -= cost;
-      state.workerBought.player++;
-      const na = spawnAnt("player", "worker", true);
-      state.stats.purchases++;
-      const nh = hillOf("player", na.homeHill);
-      addFloater("🐜 +1", nh.x, nh.y - 70, "#4A3B24", 0.9, 14);
-      // AI answers the normal reinforcement immediately, staying +1 ant ahead within caps
-      reinforceAI("worker");
-      syncHud(); syncButtons();
-      return;
-    }
-
-    if (act === "soldier") {
-      const s = countAnts("player", "soldier"), total = countSide("player");
-      if (total >= maxTotal() || s >= maxSoldiers()) { toast("⚔️ 병정개미가 가득 찼어요!"); doShakeBtn(btnSoldier); return; }
-      const cost = soldierCost("player");
-      if (sugar < cost) { toast("🍬 양식 포인트가 " + (cost - sugar) + " 모자라요!"); doShakeBtn(btnSoldier); return; }
-      state.playerSugar -= cost;
-      state.soldierBought.player++;
-      const na = spawnAnt("player", "soldier", true);
-      state.stats.purchases++;
-      const nh = hillOf("player", na.homeHill);
-      addFloater("⚔️ +1", nh.x, nh.y - 70, "#4A3B24", 0.9, 14);
-      reinforceAI("soldier");
-      syncHud(); syncButtons();
-      return;
-    }
+    state.adLeft = 0;
+    state.adDone = false;
   }
 
   function togglePause(force) {
@@ -2103,14 +2024,14 @@
       pauseBtn.textContent = "▶";
       pauseBtn.setAttribute("aria-label", "계속하기");
       syncWaitPrompt();
-      syncButtons();
+      syncBadges();
     } else if (state.phase === "paused" && force !== true) {
       state.phase = "playing";
       pauseOverlay.classList.add("hidden");
       pauseBtn.textContent = "⏸";
       pauseBtn.setAttribute("aria-label", "일시정지");
       syncWaitPrompt();
-      syncButtons();
+      syncBadges();
     }
   }
 
@@ -2159,14 +2080,11 @@
     syncDurationUI();
     if (state.phase === "idle") setupIdleScene();
     syncHud();
-    syncButtons();
+    syncBadges();
   }
   function syncSupportCopy() {
-    const g = supportGap() + "점";
-    supSubGap.textContent = g + " 뒤질 때 · 3분마다";
-    adRuleGap.textContent = "⏱️ " + g + " 이상 뒤질 때 3분마다 사용";
-    tipSupportGap.textContent = g;
-    supportBtn.setAttribute("aria-label", "Rise Up!: " + g + " 이상 뒤질 때 3분마다 사용, 광고 보고 햇살 가속, AI와 30점 이내로 근접하면 자동 종료");
+    tipSupportGap.textContent = supportGap() + "점";
+    if (tipMilestones) tipMilestones.textContent = durCfg().milestoneHint;
   }
   function syncDurationUI() {
     const dur = durationInfo(state.selectedDuration);
@@ -2191,14 +2109,12 @@
     const str = fmtTime(state.timeLeft);
     if (timerText.textContent !== str) timerText.textContent = str;
     const playing = state.phase === "playing";
-    const chasing = playing && state.supportRushLeft > 0;
+    const chasing = playing && state.supportActive;
     timerPill.classList.toggle("urgent", playing && state.timeLeft <= 15.5 && !chasing);
     timerPill.classList.toggle("rush", chasing);
     stage.classList.toggle("rush", chasing);
     if (playerScoreEl.textContent !== String(state.playerScore)) playerScoreEl.textContent = String(state.playerScore);
     if (aiScoreEl.textContent !== String(state.aiScore)) aiScoreEl.textContent = String(state.aiScore);
-    const sTxt = "🍬 " + state.playerSugar;
-    if (playerSugarEl.textContent !== sTxt) playerSugarEl.textContent = sTxt;
     const durLabel = "⏱️ " + durationInfo(state.selectedDuration).label;
     if (durationBadge.textContent !== durLabel) durationBadge.textContent = durLabel;
     // v0.6: center-zero bidir bar — white grows LEFT for player lead, black grows RIGHT for AI lead (100 diff = 100% of one half)
@@ -2214,37 +2130,19 @@
     if (leadDiffEl.className !== leadCls) leadDiffEl.className = leadCls;
     const barLabel = diff === 0 ? "점수 차 0, 동점" : (diff > 0 ? ("내가 " + diff + "점 앞섬") : ("AI가 " + (-diff) + "점 앞섬"));
     if (duelBarEl.getAttribute("aria-label") !== barLabel) duelBarEl.setAttribute("aria-label", barLabel);
+    syncBadges();
   }
 
-  function syncButtons() {
-    const pW = countAnts("player", "worker");
-    const pS = countAnts("player", "soldier");
-    const pTotal = pW + pS;
-    const wCap = maxWorkers(), sCap = maxSoldiers(), tCap = maxTotal();
-    const wCost = workerCost("player");
-    const sCost = soldierCost("player");
-    const playing = state.phase === "playing";
-    const idle = state.phase === "idle";
-
-    workerCount.textContent = "🐜 " + pW + "/" + wCap;
-    soldierCount.textContent = "⚔️ " + pS + "/" + sCap;
-
-    const wMaxed = pTotal >= tCap || pW >= wCap;
-    const wCant = wMaxed || state.playerSugar < wCost;
-    btnWorker.classList.toggle("cant", wCant && !idle);
-    btnWorker.classList.toggle("ready", playing && !wCant);
-    workerSub.textContent = wMaxed ? "가득 참" : "🍬 " + wCost;
-
-    const sMaxed = pTotal >= tCap || pS >= sCap;
-    const sCant = sMaxed || state.playerSugar < sCost;
-    btnSoldier.classList.toggle("cant", sCant && !idle);
-    btnSoldier.classList.toggle("ready", playing && !sCant);
-    soldierSub.textContent = sMaxed ? "가득 참" : "🍬 " + sCost;
-
-    const showSup = playing && state.adLeft <= 0 && state.supportCd <= 0 && state.supportRushLeft <= 0 && state.supportUnlocked;
-    supportBtn.classList.toggle("hidden", !showSup);
-    if (state.adLeft > 0) adOverlay.classList.remove("hidden");
-    else adOverlay.classList.add("hidden");
+  // v0.7: 개미 마릿수 배지(일4 · 병0)와 자동 Rise Up! HUD 표시를 동기화 — 과일을 가리는 버튼/팝업 없음
+  function syncBadges() {
+    const pW = countAnts("player", "worker"), pS = countAnts("player", "soldier");
+    const aW = countAnts("ai", "worker"), aS = countAnts("ai", "soldier");
+    const pTxt = "일" + pW + " · 병" + pS;
+    const aTxt = "일" + aW + " · 병" + aS;
+    if (playerAntsEl.textContent !== pTxt) playerAntsEl.textContent = pTxt;
+    if (aiAntsEl.textContent !== aTxt) aiAntsEl.textContent = aTxt;
+    const chasing = state.phase === "playing" && state.supportActive;
+    risePillEl.classList.toggle("hidden", !chasing);
     syncWaitPrompt();
   }
 
@@ -2306,8 +2204,9 @@
     g.fillRect(p.x - 3, shY, p.w + 6, 16);
     g.restore();
 
+    const frameR = clamp(p.h * 0.16, 8, 12);
     g.save();
-    rrect(g, p.x, p.y, p.w, p.h, 13);
+    rrect(g, p.x, p.y, p.w, p.h, frameR);
     g.clip();
 
     // subsoil (deepest, darkest)
@@ -2384,7 +2283,7 @@
     }
 
     // ── excavated tunnels: dark compacted rim + pale dug interior ──
-    const tw = clamp(ph * 0.072, 8, 11);
+    const tw = clamp(ph * 0.085, 5.5, 8);
     const rc = nest.chambers.right, lc = nest.chambers.left, cc = nest.chambers.center;
     const holeY = nest.hole.y;
     const shallowY = (ch) => dir > 0 ? ch.topY + 2 : ch.floorY - 2; // edge of the chamber nearest the surface
@@ -2421,9 +2320,9 @@
     const drawCh = (ch) => {
       chamberPath(g, ch);
       g.lineJoin = "round";
-      g.strokeStyle = "rgba(36,22,10,0.26)"; g.lineWidth = 9; g.stroke();
+      g.strokeStyle = "rgba(36,22,10,0.26)"; g.lineWidth = clamp(ph * 0.085, 5, 7); g.stroke();
       chamberPath(g, ch);
-      g.strokeStyle = "rgba(40,24,12,0.88)"; g.lineWidth = 3; g.stroke();
+      g.strokeStyle = "rgba(40,24,12,0.88)"; g.lineWidth = 2.2; g.stroke();
       const cg = g.createLinearGradient(0, ch.topY, 0, ch.floorY);
       cg.addColorStop(0, "#C7A473");
       cg.addColorStop(0.55, "#E1C598");
@@ -2456,35 +2355,35 @@
     g.restore();
 
     // acrylic frame border (crisp glass edge)
-    rrect(g, p.x, p.y, p.w, p.h, 13);
+    rrect(g, p.x, p.y, p.w, p.h, frameR);
     g.strokeStyle = "rgba(255,250,235,0.72)"; g.lineWidth = 2; g.stroke();
-    rrect(g, p.x + 1.5, p.y + 1.5, p.w - 3, p.h - 3, 11.5);
+    rrect(g, p.x + 1.5, p.y + 1.5, p.w - 3, p.h - 3, Math.max(1, frameR - 1.5));
     g.strokeStyle = "rgba(64,42,20,0.45)"; g.lineWidth = 1; g.stroke();
 
-    // entrance mound + the single entrance hole on the garden-facing edge
+    // entrance mound + the single entrance hole on the garden-facing edge (compact v0.7 scale)
     const hx = nest.hole.x, hy = nest.hole.y, my = nest.surfaceY;
     g.save();
     g.fillStyle = "rgba(40,30,12,0.18)";
-    g.beginPath(); g.ellipse(hx + 2, my + dir * 4, 42, 9, 0, 0, Math.PI * 2); g.fill();
-    const mg = g.createLinearGradient(0, my - dir * 16, 0, my + dir * 12);
+    g.beginPath(); g.ellipse(hx + 2, my + dir * 4, 36, 7.5, 0, 0, Math.PI * 2); g.fill();
+    const mg = g.createLinearGradient(0, my - dir * 12, 0, my + dir * 9);
     mg.addColorStop(0, "#D9B581");
     mg.addColorStop(0.6, "#C39A63");
     mg.addColorStop(1, "#9E7646");
     g.fillStyle = mg;
-    g.beginPath(); g.ellipse(hx, my, 34, 16, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(hx, my, 30, 12.5, 0, 0, Math.PI * 2); g.fill();
     g.strokeStyle = "rgba(84,56,28,0.55)"; g.lineWidth = 1.4; g.stroke();
     g.strokeStyle = "#5E8640"; g.lineWidth = 1.6; g.lineCap = "round";
     for (let i = 0; i < 7; i++) {
-      const gx = hx - 26 + i * 8.6 + (rnd() - 0.5) * 3;
-      const gy = my - dir * (Math.abs(Math.cos((gx - hx) / 34 * 1.4)) * 8);
-      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx - 2 + rnd() * 4, gy - dir * (4 + rnd() * 4)); g.stroke();
+      const gx = hx - 23 + i * 7.6 + (rnd() - 0.5) * 3;
+      const gy = my - dir * (Math.abs(Math.cos((gx - hx) / 30 * 1.4)) * 6.5);
+      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx - 2 + rnd() * 4, gy - dir * (3 + rnd() * 3.5)); g.stroke();
     }
     g.fillStyle = "#B08A5C";
-    g.beginPath(); g.ellipse(hx, hy, 18, 8.2, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(hx, hy, 16, 7.2, 0, 0, Math.PI * 2); g.fill();
     g.fillStyle = "#3A2818";
-    g.beginPath(); g.ellipse(hx, hy, 15, 6.4, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(hx, hy, 13.5, 5.8, 0, 0, Math.PI * 2); g.fill();
     g.fillStyle = "#1D130B";
-    g.beginPath(); g.ellipse(hx, hy + dir * 1.2, 10.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(hx, hy + dir * 1.2, 9.5, 3.8, 0, 0, Math.PI * 2); g.fill();
     g.restore();
   }
 
@@ -2500,11 +2399,12 @@
     const side = nest.side;
     const cc = nest.chambers.center;
     const pal = ANT_PALETTE[side === "player" ? "player" : "ai"];
-    const s = clamp(cc.h / 33, 0.9, 1.32);
+    // v0.7: 납작한 여왕방에 맞춰 균일 스케일만 줄임(세로로 찌그러뜨리지 않음)
+    const s = clamp(cc.h / 42, 0.55, 1.1);
     const breathe = Math.sin(t * 1.9 + (side === "player" ? 0.4 : 2.1));
     const munch = (home && home.munch > 0) ? Math.sin((1 - home.munch / 0.8) * Math.PI) * 0.08 : 0;
     const qx = cc.cx + Math.sin(t * 0.45 + (side === "player" ? 1 : 2.4)) * cc.w * 0.05;
-    const qy = cc.floorY - 4.2;
+    const qy = cc.floorY - 6.6 * s;
     g.save();
     g.translate(qx, qy);
     g.fillStyle = "rgba(70,45,20,0.25)";
@@ -2563,27 +2463,29 @@
     // right chamber: mini fruit pieces stacked on the flat floor
     const store = home.store || [];
     if (store.length) {
-      const cols = 5, rows = 3;
-      const floorW = rc.w * 0.8;
+      // v0.7: 납작한 저장고에 맞춰 5×2 타일 · 미니 과일은 균일 축소(찌그러짐 없음)
+      const cols = 5, rows = 2;
+      const floorW = rc.w * 0.80;
       const stepX = floorW / cols;
-      const stepY = clamp(rc.h * 0.32, 7.2, 10.2);
+      const fruitR = clamp(rc.h * 0.19, 3.2, 4.6);
+      const stepY = fruitR * 2.0;
       const shown = Math.min(store.length, cols * rows);
       for (let i = 0; i < shown; i++) {
         const row = (i / cols) | 0, col = i % cols;
-        const fx = rc.cx - floorW / 2 + stepX * (col + 0.5) + (row % 2 ? stepX * 0.22 : 0);
-        const fy = rc.floorY - 4.6 - row * stepY;
+        const fx = rc.cx - floorW / 2 + stepX * (col + 0.5) + (row % 2 ? stepX * 0.18 : 0);
+        const fy = rc.floorY - 1.5 - fruitR - row * stepY;
         const type = store[i];
         const big = isBigType(type);
         g.save();
         g.translate(fx, fy);
-        drawFruitIcon(g, type, big ? 5.6 : 4.9, t, i * 7 + 3);
+        drawFruitIcon(g, type, big ? fruitR * 1.08 : fruitR, t, i * 7 + 3);
         g.restore();
       }
     }
 
-    // left chamber: cluster of white ant eggs on the flat floor
-    const eggS = clamp(lc.h * 0.155, 3.0, 4.6);
-    const eW = lc.w * 0.62;
+    // left chamber: cluster of white ant eggs on the flat floor (uniformly scaled for the compact chamber)
+    const eggS = clamp(lc.h * 0.135, 2.8, 4.4);
+    const eW = lc.w * 0.66;
     const rowsSpec = [[5, 0], [3, 1], [2, 2]];
     let ei = 0;
     for (let r = 0; r < rowsSpec.length; r++) {
@@ -2591,7 +2493,7 @@
       const step = eW / 5;
       for (let c = 0; c < cnt; c++) {
         const ex = lc.cx + (c - (cnt - 1) / 2) * step;
-        const ey = lc.floorY - 3.6 - row * (eggS * 1.65) + Math.sin(t * 1.4 + ei * 0.9) * 0.35;
+        const ey = lc.floorY - 3.0 - row * (eggS * 1.65) + Math.sin(t * 1.4 + ei * 0.9) * 0.35;
         g.save();
         g.translate(ex, ey);
         g.rotate(Math.sin(ei * 1.7) * 0.18);
@@ -2682,8 +2584,8 @@
     g.closePath(); g.fill();
     g.strokeStyle = side === "player" ? "rgba(90,76,50,0.9)" : "rgba(255,253,245,0.75)"; g.lineWidth = 1.1; g.stroke();
     g.restore();
-    // team label pill beside the hole on the garden side
-    drawPill(g, side === "player" ? "내 개미집" : "AI 여왕집", hx + 88, hy - dir * 30, {
+    // team label pill beside the hole on the garden side (v0.7: 위 AI 여왕집 · 아래 여왕집)
+    drawPill(g, NEST_LABELS[side], hx + 88, hy - dir * 30, {
       bg: side === "player" ? "rgba(255,253,246,0.96)" : "rgba(30,30,34,0.94)",
       border: side === "player" ? "rgba(110,95,70,0.55)" : "rgba(255,253,245,0.55)",
       color: side === "player" ? "#4A3B24" : "#F6F2E6",
@@ -2708,7 +2610,7 @@
           const rc = nest.chambers.right, cc = nest.chambers.center;
           nestFx.push({
             side: side, t: 0, dur: 1.25, type: type,
-            x0: rc.cx, y0: rc.floorY - 8, x1: cc.cx + Math.sin(state.animT * 3.1) * 4, y1: cc.cy - 4
+            x0: rc.cx, y0: rc.floorY - rc.h * 0.32, x1: cc.cx + Math.sin(state.animT * 3.1) * 4, y1: cc.cy - cc.h * 0.05
           });
           home.feedTimer = 8 + Math.random() * 4;
         } else {
@@ -2723,7 +2625,7 @@
         const nest = state.nest ? state.nest[fx.side] : null;
         if (nest) {
           const cc = nest.chambers.center;
-          nestHearts.push({ side: fx.side, x: cc.cx + (Math.random() - 0.5) * 16, y: cc.topY + 6, life: 1.1, maxLife: 1.1, s: 6.5 });
+          nestHearts.push({ side: fx.side, x: cc.cx + (Math.random() - 0.5) * cc.w * 0.16, y: cc.topY + clamp(cc.h * 0.14, 4, 6.5), life: 1.1, maxLife: 1.1, s: clamp(cc.h * 0.16, 4.2, 6.5) });
           const home = fx.side === "player" ? state.hillsP[0] : state.hillsA[0];
           if (home) home.munch = 0.8;
         }
@@ -3103,7 +3005,7 @@
     g.fillStyle = "rgba(42,54,24,0.22)";
     g.beginPath(); g.ellipse(0, 3 * big, 8.5 * big, 3.6 * big, 0, 0, Math.PI * 2); g.fill();
     // emergency chase rush: golden glow on player ants only
-    if (a.side === "player" && state.supportRushLeft > 0 && state.phase === "playing") {
+    if (a.side === "player" && state.supportActive && state.phase === "playing") {
       if (state.moteSprite) {
         g.globalAlpha = 0.5 + Math.sin(t * 10 + a.id) * 0.14;
         g.drawImage(state.moteSprite, -17 * big, -17 * big, 34 * big, 34 * big);
@@ -3223,7 +3125,7 @@
     if (state.shake > 0.2 && state.phase === "playing") {
       ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
     }
-    if (state.supportRushLeft > 0 && state.phase === "playing") {
+    if (state.supportActive && state.phase === "playing") {
       const rg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.72);
       rg.addColorStop(0, "rgba(255,214,90,0.16)");
       rg.addColorStop(1, "rgba(255,214,90,0.02)");
@@ -3259,6 +3161,7 @@
     } else if (state.phase === "result") {
       if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
       updateParticles(dt);
+      updateEndAd(dt); // v0.7: 매판 종료 모의 광고 3초 카운트다운
     }
     render();
     requestAnimationFrame(frame);
@@ -3267,10 +3170,13 @@
   /* ───────────────────────── Test / debug hooks ───────────────────────── */
   function snapshot() {
     const dur = durationInfo(state.selectedDuration);
-    const normalTotal = playerNormalTotal();
-    const aiTotal = countSide("ai");
+    const pW = countAnts("player", "worker"), pS = countAnts("player", "soldier");
+    const aW = countAnts("ai", "worker"), aS = countAnts("ai", "soldier");
+    const msList = milestoneList();
+    const bh = bandHeight(), bh06 = bandHeightV06();
+    const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.6",
+      version: "v0.7",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -3283,39 +3189,41 @@
       animT: +state.animT.toFixed(2),
       playerScore: state.playerScore,
       aiScore: state.aiScore,
-      playerSugar: state.playerSugar,
-      aiSugar: state.aiSugar,
-      playerWorkers: countAnts("player", "worker"),
-      playerSoldiers: countAnts("player", "soldier"),
-      aiWorkers: countAnts("ai", "worker"),
-      aiSoldiers: countAnts("ai", "soldier"),
+      playerWorkers: pW,
+      playerSoldiers: pS,
+      aiWorkers: aW,
+      aiSoldiers: aS,
       counts: {
-        workers: countAnts("player", "worker"), workersMax: maxWorkers(),
-        soldiers: countAnts("player", "soldier"), soldiersMax: maxSoldiers(),
+        workers: pW, workersMax: maxWorkers(),
+        soldiers: pS, soldiersMax: maxSoldiers(),
         totalMax: maxTotal()
       },
       balance: {
         startWorkers: startWorkerCount(),
-        playerNormalTotal: normalTotal,
         playerTotal: countSide("player"),
-        aiTotal: aiTotal,
-        aiLead: aiTotal - normalTotal,
-        aiFollows: aiTotal - normalTotal,
-        playerWorkers: countAnts("player", "worker"),
-        playerSoldiers: countAnts("player", "soldier"),
-        aiWorkerCount: countAnts("ai", "worker"),
-        aiSoldierCount: countAnts("ai", "soldier"),
-        roleMatch: countAnts("ai", "worker") === countAnts("player", "worker") && countAnts("ai", "soldier") === countAnts("player", "soldier")
+        aiTotal: countSide("ai"),
+        playerWorkers: pW,
+        playerSoldiers: pS,
+        aiWorkerCount: aW,
+        aiSoldierCount: aS,
+        parity: pW === aW && pS === aS && countSide("player") === countSide("ai"),
+        roleMatch: pW === aW && pS === aS
       },
       hills: {
         player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; }),
         ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; })
       },
       nest: state.nest ? {
-        bandH: bandHeight(),
+        bandH: bh,
+        bandHv06: bh06,
+        ratio: +(bh / bh06).toFixed(3),
+        gardenTop: bh,
+        gardenBottom: state.vh - bh,
+        gardenHeight: state.vh - bh * 2,
         player: { band: state.nest.player.bandH, hole: state.nest.player.hole, surfaceY: state.nest.player.surfaceY, dir: state.nest.player.dir, panel: state.nest.player.panel, chambers: state.nest.player.chambers },
         ai: { band: state.nest.ai.bandH, hole: state.nest.ai.hole, surfaceY: state.nest.ai.surfaceY, dir: state.nest.ai.dir, panel: state.nest.ai.panel, chambers: state.nest.ai.chambers }
       } : null,
+      labels: { player: NEST_LABELS.player, ai: NEST_LABELS.ai },
       arena: { w: state.vw, h: state.vh },
       antStyle: {
         scale: ANT_SCALE,
@@ -3326,22 +3234,34 @@
         fruitRadii: { tomato: FOOD_SPEC.tomato.baseR, strawberry: FOOD_SPEC.strawberry.baseR, pear: FOOD_SPEC.pear.baseR, apple: FOOD_SPEC.apple.baseR, melon: FOOD_SPEC.melon.baseR, watermelon: FOOD_SPEC.watermelon.baseR }
       },
       foodTarget: hillCfg().regularTarget,
-      support: {
-        uses: state.supportUses,
-        unlocked: state.supportUnlocked,
-        adLeft: +state.adLeft.toFixed(2),
-        visible: !supportBtn.classList.contains("hidden"),
+      milestones: {
+        fired: state.milestoneIdx,
+        total: msList.length,
+        list: msList.map(function (m) { return { score: m.score, workers: m.workers, soldiers: m.soldiers }; }),
+        hint: dur.milestoneHint,
+        lastMsg: state.lastMilestoneMsg,
+        toastText: toastEl.textContent,
+        toastShowing: toastEl.classList.contains("show")
+      },
+      riseUp: {
+        active: state.supportActive,
         gap: supportGap(),
-        gap3: DURATIONS[0].supportGap,
-        gap5: DURATIONS[1].supportGap,
-        hideGap: CFG.SUPPORT_HIDE,
-        cooldown: +state.supportCd.toFixed(2),
-        cooldownMax: CFG.SUPPORT_COOLDOWN,
-        rushLeft: +state.supportRushLeft.toFixed(2),
-        rushMax: CFG.SUPPORT_RUSH_MAX,
-        rushMult: CFG.SUPPORT_RUSH_MULT,
-        stopGap: CFG.SUPPORT_RUSH_STOP_GAP,
-        gapNow: state.aiScore - state.playerScore
+        stopGap: CFG.RISE_UP_STOP_GAP,
+        mult: CFG.RISE_UP_MULT,
+        gapNow: gapNow,
+        visible: !risePillEl.classList.contains("hidden"),
+        pillText: risePillEl.textContent,
+        speedNow: +antSpeed({ side: "player", role: "worker" }).toFixed(2)
+      },
+      endAd: {
+        open: !adOverlay.classList.contains("hidden"),
+        left: +state.adLeft.toFixed(2),
+        done: state.adDone,
+        unlocked: !adRetryBtn.classList.contains("hidden"),
+        title: adTitle.textContent,
+        note: adNote.textContent,
+        badge: adBadge.textContent,
+        buttonText: adRetryBtn.textContent.trim()
       },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
@@ -3352,17 +3272,10 @@
       best: state.best,
       ui: {
         durationBadge: durationBadge.textContent,
-        workerCount: workerCount.textContent,
-        soldierCount: soldierCount.textContent,
-        workerSub: workerSub.textContent,
-        soldierSub: soldierSub.textContent,
-        workerReady: btnWorker.classList.contains("ready"),
-        soldierReady: btnSoldier.classList.contains("ready"),
-        workerCant: btnWorker.classList.contains("cant"),
-        soldierCant: btnSoldier.classList.contains("cant"),
-        supportHidden: supportBtn.classList.contains("hidden"),
-        supportTitle: supportBtn.querySelector(".sup-title").textContent,
-        supportSub: Array.prototype.map.call(supportBtn.querySelectorAll(".sup-sub"), function (e) { return e.textContent; }).join(" / "),
+        playerAnts: playerAntsEl.textContent,
+        aiAnts: aiAntsEl.textContent,
+        riseHidden: risePillEl.classList.contains("hidden"),
+        riseText: risePillEl.textContent,
         timerRush: timerPill.classList.contains("rush"),
         stageRush: stage.classList.contains("rush"),
         adOpen: !adOverlay.classList.contains("hidden"),
@@ -3382,9 +3295,8 @@
         hills: hillCount(), regularTarget: hillCfg().regularTarget, bigMax: hillCfg().bigMax,
         bigFirstMin: hillCfg().bigFirstMin, bigNextMin: hillCfg().bigNextMin
       },
-      costs: { worker: workerCost("player"), soldier: soldierCost("player") },
       foods: foods.map(function (f) {
-        return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), remaining: f.remaining, r: +foodRadius(f).toFixed(1) };
+        return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), yFrac: +(f.y / state.vh).toFixed(4), remaining: f.remaining, r: +foodRadius(f).toFixed(1) };
       }),
       ants: ants.map(function (a) {
         return { id: a.id, side: a.side, role: a.role, state: a.state, targetFoodId: a.targetFoodId, carried: a.carried, carriedType: a.carriedType, stun: +a.stun.toFixed(2), x: Math.round(a.x), y: Math.round(a.y), homeHill: a.homeHill, targetHill: a.targetHill, aiSlot: a.aiSlot, aiContester: !!a.aiContester };
@@ -3394,7 +3306,7 @@
         bites: state.stats.bites,
         drops: state.stats.drops,
         knockdowns: state.stats.knockdowns,
-        purchases: state.stats.purchases,
+        autoSpawns: state.stats.autoSpawns,
         spawned: Object.assign({}, state.stats.spawned),
         byType: Object.assign({}, state.stats.byType)
       }
@@ -3414,12 +3326,12 @@
     }
     state.simSilent = false;
     syncHud();
-    syncButtons();
+    syncBadges();
     return snapshot();
   }
 
   window.__antWars = {
-    version: "v0.6",
+    version: "v0.7",
     state: snapshot,
     // 기존 테스트 훅 호환용: 항상 normal 고정
     selectSpeed: function () { return "normal"; },
@@ -3433,8 +3345,8 @@
     setScores: function (p, a) {
       if (p != null) state.playerScore = Math.max(0, Math.floor(p));
       if (a != null) state.aiScore = Math.max(0, Math.floor(a));
-      updateSupportGate();
-      syncHud(); syncButtons();
+      if (state.phase === "playing") { checkMilestones(); updateRiseUp(); }
+      syncHud(); syncBadges();
       return snapshot();
     },
     finish: function (opts) {
@@ -3444,7 +3356,7 @@
       if (state.phase === "paused") { state.phase = "playing"; pauseOverlay.classList.add("hidden"); }
       state.timeLeft = 0;
       if (state.phase === "playing") endGame();
-      syncHud(); syncButtons();
+      syncHud(); syncBadges();
       return snapshot();
     },
     foodPositions: function () {
@@ -3455,32 +3367,31 @@
     },
     flagFood: function (id) { const f = getFood(id); if (f) { toggleFlag(f); return true; } return false; },
     tapAt: function (x, y) { handleCanvasTap(x, y); return state.flags.slice(); },
-    buy: function (act) { performBuy(act); return snapshot(); },
-    support: function () { startSupportAd(); return snapshot(); },
     spawnFruit: function (type, x, y) {
       if (!FOOD_SPEC[type]) return 0;
       const opts = (x != null && y != null) ? { x: x, y: y } : undefined;
       return spawnFood(type, opts).id;
     },
-    clearFoods: function () { foods.length = 0; state.flags.length = 0; state.foraging = false; syncWaitPrompt(); syncButtons(); return snapshot(); },
+    clearFoods: function () { foods.length = 0; state.flags.length = 0; state.foraging = false; syncWaitPrompt(); syncBadges(); return snapshot(); },
     feedNow: function (side) { const home = (side === "ai") ? state.hillsA[0] : state.hillsP[0]; if (home) { if (!home.store.length) home.store.push("strawberry"); home.feedTimer = 0; } return snapshot(); },
     holdSpawns: function (on) { state.spawnHold = !!on; return state.spawnHold; },
     layout: function () {
       const r = stage.getBoundingClientRect();
       const c = canvas.getBoundingClientRect();
-      const btns = [btnWorker, btnSoldier].map(function (b) {
-        const br = b.getBoundingClientRect();
-        return { id: b.id, x: br.x, y: br.y, w: br.width, h: br.height, bottom: br.bottom, right: br.right };
-      });
-      const sb = supportBtn.getBoundingClientRect();
+      const hud = $("hud").getBoundingClientRect();
+      const pa = playerAntsEl.getBoundingClientRect();
+      const aa = aiAntsEl.getBoundingClientRect();
+      const rp = risePillEl.getBoundingClientRect();
       return {
         innerWidth: window.innerWidth, innerHeight: window.innerHeight,
         scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
         scrollHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
-        stage: { x: r.x, y: r.y, w: r.width, h: r.height },
-        canvas: { x: c.x, y: c.y, w: c.width, h: c.height },
-        buttons: btns,
-        supportBtn: { x: sb.x, y: sb.y, w: sb.width, h: sb.height, right: sb.right, bottom: sb.bottom, hidden: supportBtn.classList.contains("hidden") }
+        hud: { x: hud.x, y: hud.y, w: hud.width, h: hud.height, bottom: hud.bottom },
+        stage: { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom },
+        canvas: { x: c.x, y: c.y, w: c.width, h: c.height, bottom: c.bottom },
+        playerAntBadge: { x: pa.x, y: pa.y, w: pa.width, h: pa.height, right: pa.right, bottom: pa.bottom },
+        aiAntBadge: { x: aa.x, y: aa.y, w: aa.width, h: aa.height, right: aa.right, bottom: aa.bottom },
+        risePill: { x: rp.x, y: rp.y, w: rp.width, h: rp.height, right: rp.right, bottom: rp.bottom, hidden: risePillEl.classList.contains("hidden") }
       };
     }
   };
@@ -3496,9 +3407,6 @@
   startBtn.addEventListener("click", function () {
     startGame(false);
   });
-  btnWorker.addEventListener("click", function () { performBuy("worker"); });
-  btnSoldier.addEventListener("click", function () { performBuy("soldier"); });
-  supportBtn.addEventListener("click", function () { startSupportAd(); });
   pauseBtn.addEventListener("click", function () { togglePause(); });
   restartBtn.addEventListener("click", function () {
     if (state.phase === "playing" || state.phase === "paused" || state.phase === "result") {
@@ -3507,7 +3415,8 @@
   });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
   pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
-  retryBtn.addEventListener("click", function () { startGame(true); });
+  retryBtn.addEventListener("click", function () { openEndAd(); });
+  adRetryBtn.addEventListener("click", function () { if (state.phase !== "result" || !state.adDone || state.adLeft > 0) return; closeEndAd(); startGame(true); });
   resultTimeBtn.addEventListener("click", function () { backToTimeSelect(); });
 
   document.addEventListener("visibilitychange", function () {
@@ -3532,7 +3441,7 @@
     }
     window.addEventListener("resize", function () { resizeCanvas(false); });
     syncHud();
-    syncButtons();
+    syncBadges();
     requestAnimationFrame(frame);
   })();
 })();
