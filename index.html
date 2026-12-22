@@ -106,32 +106,51 @@
     color: #3B3223;
   }
   .abox .score-main { color: #17171B; }
-  .tug-wrap {
-    flex: 1; min-width: 40px; height: 14px; border-radius: 999px;
-    background: #DCCBA2; position: relative; overflow: hidden;
+  /* v0.6: 가운데 0 고정 기준선 양방향 막대 (100점 차 = 반쪽 폭 100%) */
+  .duel { flex: 1 1 auto; min-width: 56px; display: flex; flex-direction: column; gap: 1px; }
+  .duel-track {
+    position: relative; height: 15px; border-radius: 999px;
+    background: #DCCBA2; overflow: hidden;
     border: 1px solid rgba(110,86,45,0.45);
     box-shadow: inset 0 1px 2px rgba(85,65,30,0.22);
   }
-  #tugPlayer {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 50%;
-    background: linear-gradient(90deg, #FFFDF6, #FFFFFF);
-    box-shadow: inset 0 0 0 1px rgba(120,102,68,0.42);
-    transition: width .25s ease; z-index: 1;
+  .duel-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+  .duel-half.l { left: 0; }
+  .duel-half.r { right: 0; }
+  #barPlayer {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 0%;
+    background: #FFFDF4;
+    box-shadow: inset 0 0 0 1px rgba(110,90,58,0.55);
+    transition: width .22s ease;
   }
-  #tugAi {
-    position: absolute; right: 0; top: 0; bottom: 0; width: 50%;
-    background: linear-gradient(90deg, #55555C, #1C1C20);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55);
-    transition: width .25s ease; z-index: 1;
+  #barAi {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: #26262B;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.65);
+    transition: width .22s ease;
   }
-  /* 줄다리기 고정 기준선: 정확히 50% 중앙에 절대 움직이지 않는 기준선 */
-  #tugCenter {
-    position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+  /* 고정 기준선: 정확히 50% 중앙의 빨간 0(동점) 선 */
+  #barCenter {
+    position: absolute; left: 50%; top: -1px; bottom: -1px; width: 3px;
     transform: translateX(-50%);
-    background: #2C2416;
-    box-shadow: 0 0 0 1px rgba(255,252,240,0.95);
+    background: #D9382A;
+    box-shadow: 0 0 0 1.5px rgba(255,250,235,0.95);
     z-index: 3; pointer-events: none;
   }
+  .duel-lead { position: relative; height: 16px; line-height: 16px; }
+  .duel-tag {
+    position: absolute; top: 0; font-family: var(--font-body);
+    font-size: 10px; font-weight: 800; line-height: 16px; color: #6A5338;
+  }
+  .duel-tag.l { left: 2px; }
+  .duel-tag.r { right: 2px; }
+  #leadDiff {
+    position: absolute; top: 0; font-family: var(--font-num); font-weight: 700;
+    font-size: 17px; line-height: 16px;
+  }
+  #leadDiff.left { left: 22px; color: #3B3223; }
+  #leadDiff.right { right: 24px; color: #17171B; }
+  #leadDiff.tie { left: 50%; transform: translateX(-50%); color: #A8946F; font-size: 13px; }
 
   /* ───── Stage / Canvas ───── */
   #stage {
@@ -140,17 +159,22 @@
   }
   #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
-  #tapHint {
-    position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  #waitPrompt {
+    position: absolute; left: 50%; top: 150px; transform: translateX(-50%);
     z-index: 4; pointer-events: none; white-space: nowrap;
-    background: rgba(255,250,235,0.94); color: #58402A;
-    border: 1.5px solid rgba(200,95,70,0.45);
-    border-radius: 999px; padding: 6px 12px;
-    font-family: var(--font-title); font-size: 12.5px;
-    box-shadow: 0 3px 10px rgba(70,55,25,0.16);
+    background: rgba(255,250,235,0.96); color: #7A3A1E;
+    border: 2px solid rgba(214,86,60,0.65);
+    border-radius: 999px; padding: 8px 16px;
+    font-family: var(--font-title); font-size: 14.5px;
+    box-shadow: 0 4px 14px rgba(70,55,25,0.22);
     max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis;
+    animation: waitPulse 1.25s ease-in-out infinite alternate;
   }
-  #tapHint.hidden { display: none; }
+  #waitPrompt.hidden { display: none; }
+  @keyframes waitPulse {
+    from { transform: translateX(-50%) scale(1); box-shadow: 0 4px 14px rgba(70,55,25,0.20); }
+    to { transform: translateX(-50%) scale(1.045); box-shadow: 0 4px 20px rgba(214,86,60,0.35); }
+  }
 
   #stage.rush::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
@@ -351,17 +375,17 @@
     font-family: var(--font-title); font-size: 13.5px; color: #5B4328;
     margin-bottom: 5px;
   }
-  .dur-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px; }
+  .dur-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 11px; }
   .dur-btn {
-    position: relative; min-height: 48px; min-width: 0; padding: 4px 2px;
+    position: relative; min-height: 56px; min-width: 0; padding: 5px 2px;
     border-radius: 14px; border: 2px solid #E4CC9E; background: #FFF9EC;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     cursor: pointer; color: #4B3724; box-shadow: 0 2px 0 rgba(150,115,60,0.18);
     transition: transform .08s, border-color .15s, background .15s, box-shadow .15s;
   }
   .dur-btn:active { transform: scale(0.97); }
-  .dur-btn .d-name { font-family: var(--font-title); font-size: 16px; line-height: 1.1; }
-  .dur-btn .d-sub { font-size: 9.5px; color: #7D684B; font-weight: 700; white-space: nowrap; }
+  .dur-btn .d-name { font-family: var(--font-title); font-size: 19px; line-height: 1.15; }
+  .dur-btn .d-sub { font-size: 10.5px; color: #7D684B; font-weight: 700; white-space: nowrap; }
   .dur-btn.selected {
     border-color: #D2533F;
     background: linear-gradient(180deg, #FFF4E8, #FFE3D3);
@@ -466,10 +490,10 @@
     <div class="hud-top">
       <div class="hud-brand">
         <span>🐜 Ant Rush Pi</span>
-        <span class="brand-badge" id="durationBadge">⏱️ 1분</span>
+        <span class="brand-badge" id="durationBadge">⏱️ 3분</span>
       </div>
       <div class="timer-pill" id="timerPill">
-        <span aria-hidden="true">⏱</span><span id="timerText">01:00</span>
+        <span aria-hidden="true">⏱</span><span id="timerText">03:00</span>
       </div>
       <div class="hud-actions">
         <button type="button" id="pauseBtn" class="icon-btn" aria-label="일시정지">⏸</button>
@@ -481,10 +505,17 @@
         <span class="score-label"><i class="dot p"></i>내 점수 <em id="playerSugar">🍬 30</em></span>
         <strong class="score-main" id="playerScore">0</strong>
       </div>
-      <div class="tug-wrap" aria-hidden="true">
-        <div id="tugPlayer"></div>
-        <div id="tugAi"></div>
-        <div id="tugCenter"></div>
+      <div class="duel" id="duelBar" role="img" aria-label="점수 차 0, 동점">
+        <div class="duel-track" aria-hidden="true">
+          <div class="duel-half l"><div id="barPlayer"></div></div>
+          <div class="duel-half r"><div id="barAi"></div></div>
+          <div id="barCenter"></div>
+        </div>
+        <div class="duel-lead" aria-hidden="true">
+          <span class="duel-tag l">나</span>
+          <span class="duel-tag r">AI</span>
+          <span id="leadDiff" class="tie">0</span>
+        </div>
       </div>
       <div class="abox">
         <span class="score-label">AI 점수 <i class="dot a"></i></span>
@@ -495,7 +526,7 @@
 
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
-    <div id="tapHint" class="hidden">👆 먹이를 톡 누르면 개미들이 달려가요!</div>
+    <div id="waitPrompt" class="hidden" aria-live="polite">🍓 과일을 눌러 시작하세요!</div>
     <button type="button" id="supportBtn" class="support-btn hidden" aria-label="Rise Up!: 100점 이상 뒤질 때 3분마다 사용, 광고 보고 햇살 가속, AI와 30점 이내로 근접하면 자동 종료">
       <span class="sup-title">⚡ Rise Up!</span>
       <span class="sup-sub" id="supSubGap">100점 뒤질 때 · 3분마다</span>
@@ -519,12 +550,12 @@
   <footer id="controls">
     <button type="button" class="action-btn worker" id="btnWorker">
       <span class="act-title">🐜 일개미 +1</span>
-      <span class="act-count" id="workerCount">🐜 0/6</span>
+      <span class="act-count" id="workerCount">🐜 4/6</span>
       <span class="act-sub" id="workerSub">🍬 18</span>
     </button>
     <button type="button" class="action-btn soldier" id="btnSoldier">
       <span class="act-title">⚔️ 병정개미 +1</span>
-      <span class="act-count" id="soldierCount">⚔️ 0/2</span>
+      <span class="act-count" id="soldierCount">⚔️ 0/1</span>
       <span class="act-sub" id="soldierSub">🍬 28</span>
     </button>
   </footer>
@@ -535,7 +566,7 @@
 <!-- 시작 모달 -->
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <div class="kicker">🎨 르누아르 햇살 정원 · v0.5</div>
+    <div class="kicker">🎨 르누아르 햇살 정원 · v0.6</div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
     <div class="team-legend" aria-label="팀 색상 안내">
@@ -544,33 +575,21 @@
     </div>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
     <div class="tips">
-      <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 내 개미들이 줄지어 운반해요</span></div>
+      <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시에 깃발 · 개미들이 나눠 운반해요</span></div>
       <div class="tip"><span class="tip-ico">🐜</span><span><b>🐜 일개미 · ⚔️ 병정개미</b> 버튼 딱 2개</span></div>
       <div class="tip"><span class="tip-ico">🏆</span><span>시간이 끝났을 때 <b>점수가 높으면 승리!</b></span></div>
       <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up!</b><br>광고 보고 햇살 가속 · 3분마다 · 30점 이내면 자동 종료</span></div>
     </div>
-    <div class="pick-head">⏱️ 시간 선택 · 길수록 개미집이 늘어나요</div>
+    <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
-      <button type="button" class="dur-btn selected" data-duration="60" aria-pressed="true">
-        <span class="d-name">1분</span><span class="d-sub">개미집 1개</span>
+      <button type="button" class="dur-btn selected" data-duration="180" aria-pressed="true">
+        <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span>
       </button>
-      <button type="button" class="dur-btn" data-duration="120" aria-pressed="false">
-        <span class="d-name">2분</span><span class="d-sub">개미집 1개</span>
-      </button>
-      <button type="button" class="dur-btn" data-duration="240" aria-pressed="false">
-        <span class="d-name">4분</span><span class="d-sub">개미집 1개</span>
-      </button>
-      <button type="button" class="dur-btn" data-duration="360" aria-pressed="false">
-        <span class="d-name">6분</span><span class="d-sub">개미집 2개</span>
-      </button>
-      <button type="button" class="dur-btn" data-duration="480" aria-pressed="false">
-        <span class="d-name">8분</span><span class="d-sub">개미집 2개</span>
-      </button>
-      <button type="button" class="dur-btn" data-duration="600" aria-pressed="false">
-        <span class="d-name">10분</span><span class="d-sub">개미집 3개</span>
+      <button type="button" class="dur-btn" data-duration="300" aria-pressed="false">
+        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 2</span>
       </button>
     </div>
-    <button type="button" id="startBtn" class="primary-btn">▶ 1분 시작</button>
+    <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
     <p class="footnote">나이·성별 입력 없이 누구나 편하게 · 고른 시간 한 판!</p>
   </div>
 </div>
@@ -583,7 +602,7 @@
     <p id="pauseInfo" class="pause-info">남은 시간 03:00 · 내 0 : AI 0</p>
     <div class="res-actions">
       <button type="button" id="resumeBtn" class="primary-btn">▶ 계속하기</button>
-      <button type="button" id="pauseRestartBtn" class="ghost-btn">🔄 처음부터 다시 시작</button>
+      <button type="button" id="pauseRestartBtn" class="ghost-btn">🏠 처음으로</button>
     </div>
   </div>
 </div>
@@ -609,7 +628,7 @@
       <div id="resBarA" style="width:50%"></div>
     </div>
     <div class="best-box">
-      <span class="best-label" id="resBestLabel">⏱️ 1분 최고 점수</span>
+      <span class="best-label" id="resBestLabel">⏱️ 3분 최고 점수</span>
       <div class="best-value">
         <strong id="resBest">0</strong>
         <span id="resNewRecord" class="new-record hidden">🎉 신기록!</span>
@@ -627,24 +646,15 @@
   "use strict";
 
   /* ───────────────────────── Configuration ───────────────────────── */
+  // v0.6: 시간 선택은 3분·5분 두 가지. 두 시간 모두 팀당 입구 1개(단일 지하 개미집).
   const DURATIONS = [
-    { sec: 60,  label: "1분",  hills: 1 },
-    { sec: 120, label: "2분",  hills: 1 },
-    { sec: 240, label: "4분",  hills: 1 },
-    { sec: 360, label: "6분",  hills: 2 },
-    { sec: 480, label: "8분",  hills: 2 },
-    { sec: 600, label: "10분", hills: 3 }
+    { sec: 180, label: "3분", tier: 1, startWorkers: 4, maxWorkers: 6, maxSoldiers: 1, supportGap: 100,
+      regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 5 },
+    { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 2, supportGap: 200,
+      regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 4.5, bigFirstRange: 1.5, bigNextMin: 5,  bigNextRange: 2 }
   ];
-  const HILL_CFG = {
-    1: { regularTarget: 6,  initialRegular: 5,  bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 5 },
-    2: { regularTarget: 8,  initialRegular: 7,  bigMax: 1, bigFirstMin: 4.5, bigFirstRange: 1.5, bigNextMin: 5,  bigNextRange: 2 },
-    3: { regularTarget: 10, initialRegular: 9,  bigMax: 2, bigFirstMin: 3,   bigFirstRange: 1.5, bigNextMin: 4,  bigNextRange: 2 }
-  };
   const CFG = {
     START_SUGAR: 30,
-    START_WORKERS: 2,
-    MAX_WORKERS_PER_HILL: 4,
-    MAX_SOLDIERS_PER_HILL: 1,
     WORKER_SPEED: 64,
     SOLDIER_SPEED: 68,
     SOLDIER_RANGE: 95,
@@ -652,8 +662,6 @@
     WORKER_STEP: 4,
     SOLDIER_COST: 28,
     SOLDIER_STEP: 6,
-    SUPPORT_GAP_SHORT: 100,
-    SUPPORT_GAP_LONG: 200,
     SUPPORT_HIDE: 30,
     SUPPORT_AD_TIME: 1.0,
     SUPPORT_COOLDOWN: 180,
@@ -661,16 +669,15 @@
     SUPPORT_RUSH_MAX: 8,
     SUPPORT_RUSH_STOP_GAP: 30,
     SOLDIER_HIT_DIST: 21,
-    ANTHILL_CLEAR: 104,
-    TOP_PAD: 112,
-    BOT_PAD: 112
+    ANTHILL_CLEAR: 104
   };
+  const MAX_FLAGS = 3;
 
   // 템포는 normal 하나로 고정 (playerMul 1.00 · aiBase 0.98) · v0.5에서 기본 이동 속도를 15~20% 낮춤
   const SPEED = { playerMul: 1.00, aiBase: 0.98 };
 
-  // v0.5: 개미 크기 0.82배 축소 & 팀 컬러(내 팀 하양색 · AI 팀 검정색)
-  const ANT_SCALE = 0.82;
+  // v0.6: 개미 크기 v0.5(0.82)의 약 2/3 = 0.55 & 팀 컬러(내 팀 흰색 · AI 팀 검정색)
+  const ANT_SCALE = 0.55;
   const ANT_PALETTE = {
     player: { body: "#FFFDF4", hi: "#FFFFFF", edge: "#6E6656", dark: "#4A4436", leg: "#756E5E", helm: "#3F392C", eye: "#332E24", chevron: "#B57A12" },
     ai:     { body: "#26262B", hi: "#5C5C66", edge: "#08080A", dark: "#DDDDE4", leg: "#141417", helm: "#E6E4DA", eye: "#F6F2E2", chevron: "#FFD76E" }
@@ -679,13 +686,14 @@
   const BIG_SPAWN_Y_MIN = 0.36;
   const BIG_SPAWN_Y_RANGE = 0.10;
 
+  // v0.6: 큰 과일(멜론·수박) 약 26~29% 축소, 사과·배·딸기도 비율에 맞춰 소폭 조정 (작은 과일은 읽기 편하게 유지)
   const FOOD_SPEC = {
-    tomato:     { value: 10,  biteValue: 5,  baseR: 13, big: false },
-    strawberry: { value: 25,  biteValue: 10, baseR: 16, big: false },
-    pear:       { value: 35,  biteValue: 12, baseR: 18, big: false },
-    apple:      { value: 45,  biteValue: 15, baseR: 18, big: false },
-    melon:      { value: 60,  biteValue: 15, baseR: 21, big: true },
-    watermelon: { value: 100, biteValue: 20, baseR: 24, big: true }
+    tomato:     { value: 10,  biteValue: 5,  baseR: 12.5, big: false },
+    strawberry: { value: 25,  biteValue: 10, baseR: 13.5, big: false },
+    pear:       { value: 35,  biteValue: 12, baseR: 14,   big: false },
+    apple:      { value: 45,  biteValue: 15, baseR: 14.5, big: false },
+    melon:      { value: 60,  biteValue: 15, baseR: 15.5, big: true },
+    watermelon: { value: 100, biteValue: 20, baseR: 17,   big: true }
   };
   const FRUIT_ORDER = ["tomato", "strawberry", "pear", "apple", "melon", "watermelon"];
   // small fruits fill the garden; big fruits (melon / watermelon) enter just above the center, toward the AI side
@@ -719,9 +727,11 @@
   const playerScoreEl = $("playerScore");
   const aiScoreEl = $("aiScore");
   const playerSugarEl = $("playerSugar");
-  const tugPlayerEl = $("tugPlayer");
-  const tugAiEl = $("tugAi");
-  const tapHint = $("tapHint");
+  const duelBarEl = $("duelBar");
+  const barPlayerEl = $("barPlayer");
+  const barAiEl = $("barAi");
+  const leadDiffEl = $("leadDiff");
+  const waitPrompt = $("waitPrompt");
   const btnWorker = $("btnWorker");
   const btnSoldier = $("btnSoldier");
   const workerCount = $("workerCount");
@@ -759,7 +769,7 @@
   /* ───────────────────────── State ───────────────────────── */
   const state = {
     phase: "idle", // idle | playing | paused | result
-    selectedDuration: 60,
+    selectedDuration: 180,
     vw: 412,
     vh: 600,
     dpr: 1,
@@ -767,7 +777,7 @@
     moteSprite: null,
     animT: 0,
     elapsed: 0,
-    timeLeft: 60,
+    timeLeft: 180,
     playerScore: 0,
     aiScore: 0,
     playerSugar: CFG.START_SUGAR,
@@ -778,7 +788,10 @@
     supportRushLeft: 0,
     adLeft: 0,
     best: { key: null, value: 0, prev: 0, isNew: false },
-    flagFoodId: null,
+    flags: [],
+    foraging: false,
+    hasForaged: false,
+    nest: null,
     workerBought: { player: 0, ai: 0 },
     soldierBought: { player: 0, ai: 0 },
     hillsP: [],
@@ -808,6 +821,8 @@
   let foods = [];
   let particles = [];
   let floaters = [];
+  let nestFx = [];
+  let nestHearts = [];
 
   /* ───────────────────────── Small utilities ───────────────────────── */
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -880,44 +895,86 @@
     for (let i = 0; i < pool.length; i++) { r -= pool[i][1]; if (r <= 0) return pool[i][0]; }
     return pool[pool.length - 1][0];
   }
-  function pickRegularType() { return pickFromPool(REGULAR_POOL[hillCount()] || REGULAR_POOL[1]); }
-  function pickBigType() { return pickFromPool(BIG_POOL[hillCount()] || BIG_POOL[1]); }
+  function pickRegularType() { return pickFromPool(REGULAR_POOL[poolTier()] || REGULAR_POOL[1]); }
+  function pickBigType() { return pickFromPool(BIG_POOL[poolTier()] || BIG_POOL[1]); }
 
   /* ───────────────────────── Duration / anthill helpers ───────────────────────── */
   function durationInfo(sec) {
     for (let i = 0; i < DURATIONS.length; i++) if (DURATIONS[i].sec === Number(sec)) return DURATIONS[i];
     return DURATIONS[0];
   }
-  function hillCount() { return durationInfo(state.selectedDuration).hills; }
-  function supportGap() { return durationInfo(state.selectedDuration).sec <= 120 ? CFG.SUPPORT_GAP_SHORT : CFG.SUPPORT_GAP_LONG; }
-  function hillCfg() { return HILL_CFG[hillCount()]; }
-  function maxWorkers() { return CFG.MAX_WORKERS_PER_HILL * hillCount(); }
-  function maxSoldiers() { return CFG.MAX_SOLDIERS_PER_HILL * hillCount(); }
+  function durCfg() { return durationInfo(state.selectedDuration); }
+  function poolTier() { return durCfg().tier; }
+  function hillCount() { return 1; } // v0.6: 3분·5분 모두 팀당 입구 1개(단일 지하 개미집)
+  function hillCfg() { return durCfg(); }
+  function supportGap() { return durCfg().supportGap; }
+  function maxWorkers() { return durCfg().maxWorkers; }
+  function maxSoldiers() { return durCfg().maxSoldiers; }
   function maxTotal() { return maxWorkers() + maxSoldiers(); }
-  function layoutHills() {
+  function startWorkerCount() { return durCfg().startWorkers; }
+  function bandHeight() { return Math.round(clamp(state.vw * 0.335, 112, 140)); }
+
+  // v0.6: 지하 개미집 단면(디오라마) 기하 — 입구 1개 + 우(저장고·얕음) · 좌(알방·중간) · 중앙(여왕방·가장 깊고 큼)
+  function computeNestLayout(side) {
     const w = state.vw, h = state.vh;
-    const n = hillCount();
-    const xs = n === 1 ? [0.5] : (n === 2 ? [0.24, 0.76] : [0.16, 0.5, 0.84]);
-    const sides = [[state.hillsP, h - 44], [state.hillsA, 44]];
-    for (let s = 0; s < sides.length; s++) {
-      const arr = sides[s][0], y = sides[s][1];
-      while (arr.length < n) arr.push({ x: w / 2, y: y, r: 33, pulse: 0 });
-      while (arr.length > n) arr.pop();
-      for (let i = 0; i < n; i++) { arr[i].x = w * xs[i]; arr[i].y = y; arr[i].r = 33; }
-    }
+    const bandH = bandHeight();
+    const inset = 7;
+    const panel = side === "player"
+      ? { x: inset, y: h - bandH, w: w - inset * 2, h: bandH - 3 }
+      : { x: inset, y: 3, w: w - inset * 2, h: bandH - 3 };
+    const dir = side === "player" ? 1 : -1; // depth direction (screen y) from the surface edge into the soil
+    const surfaceY = side === "player" ? panel.y : panel.y + panel.h;
+    const ph = panel.h;
+    const hole = { x: w / 2, y: surfaceY + dir * 5, rx: 16, ry: 6.5 };
+    const mk = (fx, depthF, wF, hF) => {
+      const cw = panel.w * wF, ch = ph * hF;
+      const cy = surfaceY + dir * ph * depthF;
+      return { cx: panel.x + panel.w * fx, cy: cy, w: cw, h: ch, topY: cy - ch / 2, floorY: cy + ch / 2 };
+    };
+    const chambers = {
+      right:  mk(0.79, 0.275, 0.19,  0.205), // 미니 과일 저장고 — 가장 얕은 층
+      left:   mk(0.21, 0.52,  0.215, 0.25),  // 알/육아 방 — 중간 층
+      center: mk(0.50, 0.775, 0.29,  0.30)   // 여왕개미 방 — 가장 깊고 큰 방
+    };
+    return { side: side, bandH: bandH, panel: panel, surfaceY: surfaceY, dir: dir, hole: hole, chambers: chambers };
   }
+  function ensureHill(arr, x, y) {
+    if (!arr.length) arr.push({ x: x, y: y, r: 17, pulse: 0, store: [], feedTimer: 6, feedCount: 0, munch: 0 });
+    const hill = arr[0];
+    arr.length = 1;
+    hill.x = x; hill.y = y; hill.r = 17; hill.pulse = hill.pulse || 0;
+    if (!hill.store) hill.store = [];
+    if (hill.feedTimer == null) hill.feedTimer = 6;
+    if (hill.feedCount == null) hill.feedCount = 0;
+    return hill;
+  }
+  function layoutHills() {
+    const nestP = computeNestLayout("player");
+    const nestA = computeNestLayout("ai");
+    state.nest = { player: nestP, ai: nestA };
+    ensureHill(state.hillsP, nestP.hole.x, nestP.hole.y);
+    ensureHill(state.hillsA, nestA.hole.x, nestA.hole.y);
+  }
+  function topPad() { return bandHeight() + 18; }
+  function botPad() { return bandHeight() + 18; }
   function hillOf(side, idx) {
     const hills = side === "player" ? state.hillsP : state.hillsA;
-    return hills[((idx || 0) % hills.length + hills.length) % hills.length];
+    return hills[0];
   }
   function nearestHill(side, x, y) {
     const hills = side === "player" ? state.hillsP : state.hillsA;
-    let best = hills[0], bestD = Infinity, bestI = 0;
-    for (let i = 0; i < hills.length; i++) {
-      const d = dist2(hills[i].x, hills[i].y, x, y);
-      if (d < bestD) { bestD = d; best = hills[i]; bestI = i; }
+    return { hill: hills[0], index: 0 };
+  }
+  function resetNest(hill, seedCount) {
+    hill.store = [];
+    hill.pulse = 0;
+    hill.feedTimer = 7 + Math.random() * 4;
+    hill.feedCount = 0;
+    hill.munch = 0;
+    if (seedCount) {
+      const types = ["tomato", "strawberry", "apple", "pear", "strawberry"];
+      for (let i = 0; i < seedCount; i++) hill.store.push(types[i % types.length]);
     }
-    return { hill: best, index: bestI };
   }
 
   /* ───────────────────────── Canvas sizing & background ───────────────────────── */
@@ -931,9 +988,10 @@
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     layoutHills();
+    waitPrompt.style.top = (bandHeight() + 10) + "px";
     for (const f of foods) {
       f.x = clamp(f.x, 26, w - 26);
-      f.y = clamp(f.y, 72, h - 72);
+      f.y = clamp(f.y, topPad() + 10, h - botPad() - 10);
     }
     for (const a of ants) {
       a.x = clamp(a.x, 10, w - 10);
@@ -1050,6 +1108,12 @@
     g.fillStyle = vig;
     g.fillRect(0, 0, w, h);
 
+    // v0.6: 팀별 지하 개미집 단면 디오라마 (정적 레이어: 흙 단면·곡선 굴·방·아크릴 프레임)
+    if (state.nest) {
+      drawNestStatic(g, state.nest.ai);
+      drawNestStatic(g, state.nest.player);
+    }
+
     state.bg = c;
   }
 
@@ -1114,21 +1178,22 @@
 
   function pickSpawnPos(r, central) {
     const w = state.vw, h = state.vh;
-    const minY = Math.min(CFG.TOP_PAD, h * 0.28);
-    const maxY = Math.max(h - CFG.BOT_PAD, h * 0.72);
-    let fallback = { x: w / 2, y: h / 2 };
+    // v0.6: the garden arena sits between the two underground nest diorama bands
+    const minY = topPad() + 34;
+    const maxY = h - botPad() - 34;
+    let fallback = { x: w / 2, y: (minY + maxY) / 2 };
     for (let tries = 0; tries < 70; tries++) {
       let x, y;
       if (central) {
-        // big fruits (melon / watermelon): just above the center, slightly toward the AI anthills (y ≈ 0.36–0.46)
+        // big fruits (melon / watermelon): just above the center, slightly toward the AI side (y ≈ 0.36–0.46 of the stage)
         x = w * 0.5 + (Math.random() - 0.5) * w * 0.42;
-        y = h * (BIG_SPAWN_Y_MIN + Math.random() * BIG_SPAWN_Y_RANGE);
+        y = clamp(h * (BIG_SPAWN_Y_MIN + Math.random() * BIG_SPAWN_Y_RANGE), minY + r, maxY - r);
       } else {
         x = 44 + r + Math.random() * Math.max(10, w - 88 - 2 * r);
         y = minY + r + Math.random() * Math.max(10, maxY - minY - 2 * r);
       }
       x = clamp(x, 40 + r, w - 40 - r);
-      y = clamp(y, 70 + r, h - 70 - r);
+      y = clamp(y, minY + r, maxY - r);
       fallback = { x, y };
       let nearHill = false;
       for (let hi = 0; hi < state.hillsA.length; hi++) {
@@ -1140,6 +1205,8 @@
         }
       }
       if (nearHill) continue;
+      // keep the whole fruit clear of the nest diorama bands
+      if (y - r < bandHeight() + 6 || y + r > h - bandHeight() - 6) continue;
       let ok = true;
       for (let i = 0; i < foods.length; i++) {
         const o = foods[i];
@@ -1158,7 +1225,7 @@
       const amount = Math.max(1, opts.amount || 5);
       const f = {
         id: state.nextId++, type: "crumb", origType: opts.origType || "tomato",
-        x: clamp(opts.x, 24, state.vw - 24), y: clamp(opts.y, 60, state.vh - 60),
+        x: clamp(opts.x, 24, state.vw - 24), y: clamp(opts.y, bandHeight() + 30, state.vh - bandHeight() - 30),
         baseR: 9 + Math.min(6, amount / 6),
         initial: amount, remaining: amount, biteValue: amount,
         isDropped: true, ttl: 8.5
@@ -1214,6 +1281,8 @@
       id: state.nextId++,
       side: side, role: role,
       homeHill: idx,
+      aiSlot: (side === "ai" && role === "worker") ? countAnts("ai", "worker") : -1,
+      aiContester: false,
       x: home.x + (Math.random() - 0.5) * 18,
       y: home.y + dir * (12 + Math.random() * 6),
       vx: 0, vy: 0,
@@ -1228,6 +1297,7 @@
       idleT: 0,
       targetHill: null
     };
+    if (a.aiSlot >= 0) a.aiContester = (a.aiSlot % 2) === 0; // v0.6: ~50% of AI workers contest player flags, ~50% disperse
     ants.push(a);
     if (animate && !state.simSilent) {
       addRing(home.x, home.y + dir * 8, side === "player" ? "#FFFFFF" : "#2E2E33");
@@ -1237,7 +1307,10 @@
 
   function setupIdleScene() {
     ants.length = 0; foods.length = 0; particles.length = 0; floaters.length = 0;
-    state.flagFoodId = null;
+    nestFx.length = 0; nestHearts.length = 0;
+    state.flags.length = 0;
+    state.foraging = false;
+    state.hasForaged = false;
     state.elapsed = 0; state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
     state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
@@ -1245,18 +1318,18 @@
     state.workerBought.player = 0; state.workerBought.ai = 0;
     state.soldierBought.player = 0; state.soldierBought.ai = 0;
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
-    for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = 0;
-    for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = 0;
+    resetNest(state.hillsP[0], 3);
+    resetNest(state.hillsA[0], 2);
     const hc = hillCfg();
     spawnInitialFoods(hc);
-    // idle preview mirrors the 1분 opening: 2 white player workers vs 3 black AI workers (+1 AI lead)
-    for (let i = 0; i < 3; i++) {
+    // idle preview mirrors the 3분 opening: 4 white player workers vs 4 black AI workers (1:1)
+    for (let i = 0; i < 4; i++) {
       const b = spawnAnt("ai", "worker", false);
       b.idleT = i * 1.7 + 1.2;
       if (i === 1) { b.carried = 10; b.carriedType = "strawberry"; }
       if (i === 2) { b.carried = 15; b.carriedType = "apple"; }
     }
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 4; i++) {
       const a = spawnAnt("player", "worker", false);
       a.idleT = i * 1.7 + 0.4;
       if (i === 0) { a.carried = 5; a.carriedType = "tomato"; }
@@ -1276,13 +1349,16 @@
     state.playerSugar = CFG.START_SUGAR; state.aiSugar = CFG.START_SUGAR;
     state.supportUses = 0; state.supportCd = 0; state.supportUnlocked = false; state.supportRushLeft = 0; state.adLeft = 0;
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
-    state.flagFoodId = null;
+    state.flags.length = 0;
+    state.foraging = false; // #9: first flag tap starts foraging; timer keeps counting down
+    state.hasForaged = false;
     state.workerBought.player = 0; state.workerBought.ai = 0;
     state.soldierBought.player = 0; state.soldierBought.ai = 0;
     state.stats = freshStats();
     state.shake = 0;
-    for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = 0;
-    for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = 0;
+    nestFx.length = 0; nestHearts.length = 0;
+    resetNest(state.hillsP[0], 0);
+    resetNest(state.hillsA[0], 0);
     const hc = hillCfg();
     state.regularSpawnTimer = 0.4;
     state.spawnHold = false;
@@ -1293,13 +1369,12 @@
     ants.length = 0; foods.length = 0; particles.length = 0; floaters.length = 0;
 
     spawnInitialFoods(hc);
+    // v0.6: 1:1 start — identical worker count for both teams (3분 4/4 · 5분 5/5), no AI head-start
     const startW = startWorkerCount();
     for (let i = 0; i < startW; i++) {
       spawnAnt("player", "worker", false);
       spawnAnt("ai", "worker", false);
     }
-    // AI preemptive +1 lead: starts one ant ahead of the player's normal ants (within caps)
-    reinforceAI("worker", false);
 
     startModal.classList.add("hidden");
     resultModal.classList.add("hidden");
@@ -1311,7 +1386,6 @@
     syncDurationUI();
     syncHud();
     syncButtons();
-    showTapHint();
     const dur = durationInfo(state.selectedDuration);
     toast(isRestart ? "🔄 처음부터 다시 시작!" : "🐜 " + dur.label + " 대결 시작!");
   }
@@ -1321,9 +1395,10 @@
     state.phase = "result";
     state.timeLeft = 0;
     state.adLeft = 0;
+    state.foraging = false;
     adOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
-    tapHint.classList.add("hidden");
+    waitPrompt.classList.add("hidden");
     showResultModal();
     syncHud();
     syncButtons();
@@ -1360,12 +1435,14 @@
     return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor();
   }
 
-  function pickFoodFor(ant) {
+  function pickFoodFor(ant, excludeFlagged) {
     let best = null;
     let bestScore = ant.side === "ai" ? -Infinity : Infinity;
     for (let i = 0; i < foods.length; i++) {
       const f = foods[i];
       if (f.remaining <= 0) continue;
+      const flagged = state.flags.indexOf(f.id) >= 0;
+      if (excludeFlagged && flagged) continue;
       const d = Math.max(1, Math.hypot(f.x - ant.x, f.y - ant.y));
       let crowd = 0;
       for (let j = 0; j < ants.length; j++) {
@@ -1374,17 +1451,15 @@
         if (o.targetFoodId === f.id && o.state !== "return") crowd++;
       }
       if (ant.side === "ai") {
-        // AI picks by (score / distance) efficiency; v0.5: actively contests big fruit and the player's flagged fruit
+        // AI picks by (score / distance) efficiency; v0.6: flagged fruit is contested by ~50% of AI workers (see updateAnt), dispersers skip it
         const ft = f.isDropped ? f.origType : f.type;
         const bigF = isBigType(ft);
-        const flagged = state.flagFoodId === f.id;
         let eff = foodValueOf(f) / Math.max(24, d);
         if (ft === "watermelon") eff *= 1.85;
         else if (ft === "melon") eff *= 1.60;
         else if (ft === "apple") eff *= 1.14;
-        if (flagged) eff *= bigF ? 1.55 : 1.40;
         if (f.isDropped) eff *= 1.18;
-        eff /= (1 + crowd * (bigF || flagged ? 0.35 : 0.85));
+        eff /= (1 + crowd * (bigF ? 0.35 : 0.85));
         if (eff > bestScore) { bestScore = eff; best = f; }
       } else {
         let score = d;
@@ -1419,7 +1494,8 @@
   function removeFood(f) {
     const idx = foods.indexOf(f);
     if (idx >= 0) foods.splice(idx, 1);
-    if (state.flagFoodId === f.id) state.flagFoodId = null;
+    const fi = state.flags.indexOf(f.id);
+    if (fi >= 0) state.flags.splice(fi, 1); // flag auto-clears when the fruit is depleted/removed
     if (!f.isDropped) {
       const hc = hillCfg();
       if (isBigType(f.type)) state.bigTimer = hc.bigNextMin + Math.random() * hc.bigNextRange;
@@ -1455,6 +1531,11 @@
     }
     home.pulse = 1;
     state.stats.deliveries++;
+    // v0.6: a mini fruit piece is stacked in the right storage chamber of this team's nest (visual)
+    if (home.store) {
+      home.store.push(a.carriedType || "tomato");
+      if (home.store.length > 15) home.store.shift();
+    }
     if (!state.simSilent) {
       addFloater("+" + pts, home.x + rand(-36, 36), home.y + dir * 30,
         a.side === "player" ? "#4A3B24" : "#15151A", 1.0, 14);
@@ -1513,6 +1594,57 @@
     w.targetFoodId = null;
   }
 
+  function isFlagged(foodId) { return state.flags.indexOf(foodId) >= 0; }
+  // v0.6: player workers split evenly across the active flagged fruits (least crowded first)
+  function leastCrowdedFlag(a) {
+    let bestI = 0, bestC = Infinity;
+    for (let fi = 0; fi < state.flags.length; fi++) {
+      const fid = state.flags[fi];
+      let c = 0;
+      for (let j = 0; j < ants.length; j++) {
+        const o = ants[j];
+        if (o === a || o.side !== "player" || o.role !== "worker") continue;
+        if (o.state === "return") continue;
+        if (o.targetFoodId === fid) c++;
+      }
+      if (c < bestC) { bestC = c; bestI = fi; }
+    }
+    return bestI;
+  }
+
+  // #9: when no fruit is flagged, both teams' ants idle gently near their entrance (timer still ticks)
+  function updateAntIdle(a, dt) {
+    if (a.spawnAnim > 0) { a.spawnAnim -= dt; return; }
+    if (a.hitCd > 0) a.hitCd = Math.max(0, a.hitCd - dt);
+    if (a.bumpImmune > 0) a.bumpImmune = Math.max(0, a.bumpImmune - dt);
+    if (a.stun > 0) {
+      a.stun -= dt;
+      a.x += a.kvx * dt; a.y += a.kvy * dt;
+      const damp = Math.exp(-5.5 * dt);
+      a.kvx *= damp; a.kvy *= damp;
+      if (a.stun <= 0) { a.vx = 0; a.vy = 0; }
+      return;
+    }
+    const home = a.side === "player" ? state.hillsP[0] : state.hillsA[0];
+    const dir = a.side === "player" ? -1 : 1;
+    a.idleT = (a.idleT || 0) + dt;
+    const ang = a.idleT * 0.55 + a.id * 1.9;
+    const spreadX = Math.min(78, state.vw * 0.18);
+    const spreadY = Math.min(40, state.vh * 0.06);
+    const tx = home.x + Math.cos(ang) * spreadX;
+    const ty = home.y + dir * (32 + (Math.sin(ang * 1.3) * 0.5 + 0.5) * spreadY) + (a.id % 5) * 2;
+    const dx = tx - a.x, dy = ty - a.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 1) {
+      const step = Math.min(d, dt * 44);
+      a.x += dx / d * step;
+      a.y += dy / d * step;
+      a.angle = Math.atan2(dy, dx);
+    }
+    const damp2 = Math.exp(-6 * dt);
+    a.vx *= damp2; a.vy *= damp2;
+  }
+
   function updateAnt(a, dt) {
     if (a.spawnAnim > 0) {
       a.spawnAnim -= dt;
@@ -1544,16 +1676,26 @@
         return;
       }
       a.state = "seek";
+      a.retarget -= dt;
       let f = a.targetFoodId != null ? getFood(a.targetFoodId) : null;
-      const flagF = state.flagFoodId != null ? getFood(state.flagFoodId) : null;
-      if (flagF && a.side === "player") {
-        if (!f || f.id !== flagF.id) { f = flagF; a.targetFoodId = f.id; a.retarget = 1.0; }
-      } else if (flagF && a.side === "ai") {
-        // v0.5: AI workers also contest the player's flagged fruit head-on
-        if (!f || f.id !== flagF.id || f.remaining <= 0) { f = flagF; a.targetFoodId = f.id; a.retarget = 0.7; }
-      } else {
-        a.retarget -= dt;
-        if (!f || f.remaining <= 0 || a.retarget <= 0) f = pickFoodFor(a);
+      if (state.flags.length > 0) {
+        if (a.side === "player") {
+          // v0.6: player workers split evenly across active flagged fruits
+          if (!f || !isFlagged(f.id) || a.retarget <= 0) {
+            const nf = getFood(state.flags[leastCrowdedFlag(a)]);
+            if (nf) { f = nf; a.targetFoodId = f.id; a.retarget = 0.9; }
+          }
+        } else if (a.aiContester) {
+          // ~50% of AI workers contest the flagged fruits (spread evenly across the flags)
+          const wf = getFood(state.flags[(a.aiSlot >> 1) % state.flags.length]);
+          if (wf) { f = wf; a.targetFoodId = wf.id; }
+          a.retarget = 0.6;
+        } else {
+          // the other ~50% disperse to unflagged fruit
+          if (!f || f.remaining <= 0 || isFlagged(f.id) || a.retarget <= 0) f = pickFoodFor(a, true);
+        }
+      } else if (!f || f.remaining <= 0 || a.retarget <= 0) {
+        f = pickFoodFor(a);
       }
       if (!f || f.remaining <= 0) {
         const tx = state.vw * 0.5 + Math.sin(state.elapsed * 0.6 + a.id * 1.7) * Math.min(70, state.vw * 0.16);
@@ -1603,7 +1745,8 @@
         f.ttl -= dt;
         if (f.ttl <= 0) {
           foods.splice(i, 1);
-          if (state.flagFoodId === f.id) state.flagFoodId = null;
+          const fi = state.flags.indexOf(f.id);
+          if (fi >= 0) state.flags.splice(fi, 1);
         }
       }
     }
@@ -1632,14 +1775,13 @@
     }
   }
 
-  function startWorkerCount() { return CFG.START_WORKERS + (hillCount() - 1); }
-  // Normal ants the player owns: initial workers + normal reinforcements (emergency support bonus ants excluded)
+  function startWorkerCount() { return durCfg().startWorkers; }
+  // Normal ants the player owns: initial workers + purchases
   function playerNormalTotal() { return startWorkerCount() + state.workerBought.player + state.soldierBought.player; }
-  // AI follows the player's normal reinforcements with a preemptive +1 ant lead, fitted within the caps.
-  // Emergency support bonus ants are not counted, so the AI never follows them.
+  // v0.6: AI mirrors the player 1:1 — exact same total and role counts, NO +1 head-start anywhere.
   function reinforceAI(preferRole, animate) {
     let added = 0;
-    const target = Math.min(maxTotal(), playerNormalTotal() + 1);
+    const target = Math.min(maxTotal(), playerNormalTotal());
     while (countSide("ai") < target && countSide("ai") < maxTotal()) {
       let role = preferRole === "soldier" ? "soldier" : "worker";
       if (countAnts("ai", role) >= (role === "soldier" ? maxSoldiers() : maxWorkers())) {
@@ -1659,6 +1801,7 @@
       return;
     }
     state.elapsed += dt;
+    // #9: the match timer always counts down while playing — only the manual Pause button stops it.
     state.timeLeft -= dt;
     if (state.timeLeft <= 0) {
       state.timeLeft = 0;
@@ -1675,22 +1818,27 @@
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
 
-    updateSpawns(dt);
-
-    for (let i = 0; i < ants.length; i++) updateAnt(ants[i], dt);
-
-    if (state.supportRushLeft > 0 && !state.simSilent) {
-      for (let i = 0; i < ants.length; i++) {
-        const a = ants[i];
-        if (a.side === "player" && Math.random() < dt * 6) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
+    if (state.foraging) {
+      updateSpawns(dt);
+      for (let i = 0; i < ants.length; i++) updateAnt(ants[i], dt);
+      if (state.supportRushLeft > 0 && !state.simSilent) {
+        for (let i = 0; i < ants.length; i++) {
+          const a = ants[i];
+          if (a.side === "player" && Math.random() < dt * 6) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
+        }
       }
+      // drop any stale flag ids defensively; when the last flag is gone, both teams stop foraging
+      for (let i = state.flags.length - 1; i >= 0; i--) if (!getFood(state.flags[i])) state.flags.splice(i, 1);
+      if (state.flags.length === 0) state.foraging = false;
+    } else {
+      // #9: no fruit selected — both teams idle near their entrances; no spawning, no scoring (timer still ticks)
+      for (let i = 0; i < ants.length; i++) updateAntIdle(ants[i], dt);
     }
 
+    updateNests(dt);
     updateParticles(dt);
 
-    if (state.flagFoodId != null && !getFood(state.flagFoodId)) state.flagFoodId = null;
-
-    // emergency booster shows while the AI leads by the duration's threshold (1·2분 100 / 4분 이상 200),
+    // emergency booster shows while the AI leads by the duration's threshold (3분 100 / 5분 200),
     // hides once the gap narrows below SUPPORT_HIDE, and stays hidden during the 180s cooldown after a use
     updateSupportGate();
 
@@ -1734,6 +1882,7 @@
         a.angle = Math.atan2(dy, dx);
       }
     }
+    updateNests(dt);
     updateParticles(dt);
   }
 
@@ -1799,15 +1948,14 @@
   }
 
   /* ───────────────────────── Input & actions ───────────────────────── */
-  let tapHintTimer = 0;
-  function showTapHint() {
-    tapHint.classList.remove("hidden");
-    clearTimeout(tapHintTimer);
-    tapHintTimer = setTimeout(function () { tapHint.classList.add("hidden"); }, 6500);
-  }
-  function hideTapHint() {
-    clearTimeout(tapHintTimer);
-    tapHint.classList.add("hidden");
+  // #9: crisp floating prompt while no fruit is flagged (at start / mid-game)
+  function syncWaitPrompt() {
+    const waiting = state.phase === "playing" && !state.foraging;
+    waitPrompt.classList.toggle("hidden", !waiting);
+    if (waiting) {
+      const txt = state.hasForaged ? "🍓 과일을 눌러 계속하세요!" : "🍓 과일을 눌러 목표를 선택하세요!";
+      if (waitPrompt.textContent !== txt) waitPrompt.textContent = txt;
+    }
   }
 
   let toastTimer = 0;
@@ -1825,27 +1973,38 @@
     setTimeout(function () { el.classList.remove("shake"); }, 320);
   }
 
-  function flagFood(f) {
+  function rebalanceWorkersForFlags() {
+    for (let i = 0; i < ants.length; i++) {
+      const a = ants[i];
+      if (a.role !== "worker" || a.state === "return" || a.stun > 0) continue;
+      if (a.side === "player") a.retarget = 0;
+      else if (!a.aiContester) a.retarget = Math.min(a.retarget, 0.12);
+    }
+  }
+
+  // v0.6: toggle a flag on a fruit — up to 3 flags, FIFO when a 4th is tapped, tapping a flagged fruit removes only that flag
+  function toggleFlag(f) {
     if (!f || state.phase !== "playing") return;
-    state.flagFoodId = f.id;
-    hideTapHint();
-    for (let i = 0; i < ants.length; i++) {
-      const a = ants[i];
-      if (a.side === "player" && a.role === "worker" && a.state !== "return" && a.stun <= 0) {
-        a.targetFoodId = f.id;
-        a.retarget = 1.0;
+    const idx = state.flags.indexOf(f.id);
+    if (idx >= 0) {
+      state.flags.splice(idx, 1); // tap an already-flagged fruit -> remove only that flag
+    } else {
+      if (state.flags.length >= MAX_FLAGS) state.flags.shift(); // FIFO: oldest flag moves to the new fruit
+      state.flags.push(f.id);
+      if (!state.foraging) {
+        state.foraging = true;
+        const first = !state.hasForaged;
+        state.hasForaged = true;
+        if (first) toast("🐜 출발! 개미들이 달려가요");
       }
     }
-    // v0.5: AI workers contest the player's flagged fruit just as eagerly
-    for (let i = 0; i < ants.length; i++) {
-      const a = ants[i];
-      if (a.side === "ai" && a.role === "worker" && a.state !== "return" && a.stun <= 0) {
-        a.targetFoodId = f.id;
-        a.retarget = 0.45 + Math.random() * 0.4;
-      }
-    }
-    addRing(f.x, f.y, "#FFFFFF");
-    addBurst(f.x, f.y, 5, "#FFE7B0");
+    if (state.flags.length === 0) state.foraging = false;
+    rebalanceWorkersForFlags();
+    addRing(f.x, f.y, idx >= 0 ? "rgba(255,248,225,0.9)" : "#FFFFFF");
+    if (idx < 0) addBurst(f.x, f.y, 5, "#FFE7B0");
+    syncWaitPrompt();
+    syncHud();
+    syncButtons();
   }
 
   function handleCanvasTap(cx, cy) {
@@ -1858,7 +2017,7 @@
       if (d <= hitR && d < bestD) { bestD = d; best = f; }
     }
     if (best) {
-      flagFood(best);
+      toggleFlag(best);
     } else {
       addRing(cx, cy, "rgba(255,248,225,0.9)");
     }
@@ -1943,11 +2102,15 @@
       pauseInfo.textContent = "남은 시간 " + fmtTime(state.timeLeft) + " · 내 " + state.playerScore + " : AI " + state.aiScore;
       pauseBtn.textContent = "▶";
       pauseBtn.setAttribute("aria-label", "계속하기");
+      syncWaitPrompt();
+      syncButtons();
     } else if (state.phase === "paused" && force !== true) {
       state.phase = "playing";
       pauseOverlay.classList.add("hidden");
       pauseBtn.textContent = "⏸";
       pauseBtn.setAttribute("aria-label", "일시정지");
+      syncWaitPrompt();
+      syncButtons();
     }
   }
 
@@ -2038,10 +2201,19 @@
     if (playerSugarEl.textContent !== sTxt) playerSugarEl.textContent = sTxt;
     const durLabel = "⏱️ " + durationInfo(state.selectedDuration).label;
     if (durationBadge.textContent !== durLabel) durationBadge.textContent = durLabel;
-    const total = state.playerScore + state.aiScore;
-    const pp = total > 0 ? Math.max(8, Math.min(92, state.playerScore / total * 100)) : 50;
-    tugPlayerEl.style.width = pp + "%";
-    tugAiEl.style.width = (100 - pp) + "%";
+    // v0.6: center-zero bidir bar — white grows LEFT for player lead, black grows RIGHT for AI lead (100 diff = 100% of one half)
+    const diff = state.playerScore - state.aiScore;
+    const frac = Math.min(1, Math.abs(diff) / 100);
+    const pw = diff > 0 ? (frac * 100).toFixed(1) + "%" : "0%";
+    const aw = diff < 0 ? (frac * 100).toFixed(1) + "%" : "0%";
+    if (barPlayerEl.style.width !== pw) barPlayerEl.style.width = pw;
+    if (barAiEl.style.width !== aw) barAiEl.style.width = aw;
+    const leadTxt = String(Math.abs(diff));
+    if (leadDiffEl.textContent !== leadTxt) leadDiffEl.textContent = leadTxt;
+    const leadCls = diff > 0 ? "left" : (diff < 0 ? "right" : "tie");
+    if (leadDiffEl.className !== leadCls) leadDiffEl.className = leadCls;
+    const barLabel = diff === 0 ? "점수 차 0, 동점" : (diff > 0 ? ("내가 " + diff + "점 앞섬") : ("AI가 " + (-diff) + "점 앞섬"));
+    if (duelBarEl.getAttribute("aria-label") !== barLabel) duelBarEl.setAttribute("aria-label", barLabel);
   }
 
   function syncButtons() {
@@ -2073,6 +2245,7 @@
     supportBtn.classList.toggle("hidden", !showSup);
     if (state.adLeft > 0) adOverlay.classList.remove("hidden");
     else adOverlay.classList.add("hidden");
+    syncWaitPrompt();
   }
 
   /* ───────────────────────── Rendering ───────────────────────── */
@@ -2104,71 +2277,463 @@
     g.globalAlpha = 1;
   }
 
-  function drawAnthill(g, home, t, side) {
-    const dir = side === "player" ? -1 : 1;
-    const pulse = home.pulse || 0;
-    g.save();
-    g.translate(home.x, home.y);
-    if (pulse > 0) {
-      const pr = 1 - pulse;
-      g.globalAlpha = pulse * 0.55;
-      g.strokeStyle = side === "player" ? "#FFFFFF" : "#2B2B30";
-      g.lineWidth = 3;
-      g.beginPath(); g.arc(0, 0, 34 + pr * 26, 0, Math.PI * 2); g.stroke();
-      g.globalAlpha = 1;
-    }
-    g.fillStyle = "rgba(50,52,25,0.22)";
-    g.beginPath(); g.ellipse(0, 7, 38, 12, 0, 0, Math.PI * 2); g.fill();
-
-    const grad = g.createLinearGradient(0, -24, 0, 24);
-    grad.addColorStop(0, "#F4DFB2");
-    grad.addColorStop(0.55, "#E0C18A");
-    grad.addColorStop(1, "#C19A61");
-    g.fillStyle = grad;
-    g.beginPath(); g.ellipse(0, 0, 35, 23, 0, 0, Math.PI * 2); g.fill();
-
-    g.strokeStyle = "rgba(120,84,42,0.28)"; g.lineWidth = 1.5;
-    g.beginPath(); g.ellipse(0, 4, 27, 15, 0, 0.1, Math.PI - 0.1); g.stroke();
-    g.beginPath(); g.ellipse(0, -3, 18, 9, 0, 0.1, Math.PI - 0.1); g.stroke();
-
-    const ey = dir * 10;
-    g.fillStyle = "#5A412B";
-    g.beginPath(); g.ellipse(0, ey, 8.5, 7.5, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "rgba(250,205,110,0.55)";
-    g.beginPath(); g.ellipse(0, ey + dir * 1.5, 4.6, 3.6, 0, 0, Math.PI * 2); g.fill();
-
-    const poleX = side === "player" ? -22 : 22;
-    g.strokeStyle = "#7B5633"; g.lineWidth = 2.2; g.lineCap = "round";
-    g.beginPath(); g.moveTo(poleX, 2); g.lineTo(poleX, -30); g.stroke();
-    const wob = Math.sin(t * 4 + (side === "player" ? 0 : 1.6)) * 2.2;
-    g.fillStyle = side === "player" ? "#FFFDF5" : "#1E1E22";
+  /* ───────────────────────── Underground nest diorama (v0.6) ───────────────────────── */
+  function chamberPath(g, ch) {
+    const x0 = ch.cx - ch.w / 2, x1 = ch.cx + ch.w / 2;
     g.beginPath();
-    g.moveTo(poleX, -30);
-    g.quadraticCurveTo(poleX + 10, -27 + wob, poleX + 16, -23 + wob * 0.5);
-    g.quadraticCurveTo(poleX + 8, -20 + wob * 0.4, poleX, -18);
-    g.closePath(); g.fill();
-    g.strokeStyle = side === "player" ? "rgba(90,76,50,0.9)" : "rgba(255,253,245,0.75)"; g.lineWidth = 1.1; g.stroke();
+    g.moveTo(x0, ch.floorY);
+    g.lineTo(x1, ch.floorY);
+    g.bezierCurveTo(x1, ch.topY + ch.h * 0.14, ch.cx + ch.w * 0.30, ch.topY, ch.cx, ch.topY);
+    g.bezierCurveTo(ch.cx - ch.w * 0.30, ch.topY, x0, ch.topY + ch.h * 0.14, x0, ch.floorY);
+    g.closePath();
+  }
 
-    const fcols = side === "player" ? ["#FFFFFF", "#F3EEDD", "#E2DAC4"] : ["#2A2A2F", "#4D4D55", "#8E8E99"];
-    const spots = [[-31, 6], [30, 4], [20, -10], [-18, -11]];
-    for (let i = 0; i < spots.length; i++) {
-      const fx = spots[i][0], fy = spots[i][1], rr = 3.2;
-      g.fillStyle = fcols[i % fcols.length];
-      for (let p = 0; p < 5; p++) {
-        const an = p * Math.PI * 2 / 5 + i;
-        g.beginPath(); g.ellipse(fx + Math.cos(an) * rr, fy + Math.sin(an) * rr, rr * 0.9, rr * 0.62, an, 0, Math.PI * 2); g.fill();
-      }
-      g.fillStyle = "#F5CB57";
-      g.beginPath(); g.arc(fx, fy, rr * 0.5, 0, Math.PI * 2); g.fill();
-    }
+  // Static layer, painted into the cached background: soil strata, curved tunnels, 3 chambers, acrylic frame, entrance mound + hole.
+  function drawNestStatic(g, nest) {
+    const p = nest.panel, dir = nest.dir, ph = p.h;
+    const side = nest.side;
+    const yAt = (f) => nest.surfaceY + dir * ph * f;
+    const band = (f0, f1) => { const a = yAt(f0), b = yAt(f1); return { y: Math.min(a, b), h: Math.abs(b - a) }; };
+    const rnd = mulberry32(side === "player" ? 9713 : 4421);
+
+    // soft drop shadow on the garden side of the acrylic frame
+    g.save();
+    const shY = dir > 0 ? nest.surfaceY : nest.surfaceY - 16;
+    const sh = g.createLinearGradient(0, nest.surfaceY, 0, nest.surfaceY + dir * 16);
+    sh.addColorStop(0, "rgba(38,30,12,0.28)");
+    sh.addColorStop(1, "rgba(38,30,12,0)");
+    g.fillStyle = sh;
+    g.fillRect(p.x - 3, shY, p.w + 6, 16);
     g.restore();
 
-    drawPill(g, side === "player" ? "내 개미집" : "AI 여왕집", home.x, home.y + dir * 44, {
+    g.save();
+    rrect(g, p.x, p.y, p.w, p.h, 13);
+    g.clip();
+
+    // subsoil (deepest, darkest)
+    let b = band(0.40, 1.08);
+    let gr = g.createLinearGradient(0, yAt(0.40), 0, yAt(1.08));
+    gr.addColorStop(0, "#6E4C32");
+    gr.addColorStop(0.55, "#573B27");
+    gr.addColorStop(1, "#3F2B1B");
+    g.fillStyle = gr;
+    g.fillRect(p.x, b.y, p.w, b.h + 2);
+
+    // topsoil (warm brown)
+    b = band(0.05, 0.50);
+    gr = g.createLinearGradient(0, yAt(0.05), 0, yAt(0.50));
+    gr.addColorStop(0, "#8E6845");
+    gr.addColorStop(0.55, "#7A5636");
+    gr.addColorStop(1, "rgba(110,76,50,0)");
+    g.fillStyle = gr;
+    g.fillRect(p.x, b.y, p.w, b.h);
+
+    // grass root layer right under the surface
+    b = band(-0.02, 0.20);
+    gr = g.createLinearGradient(0, yAt(0), 0, yAt(0.20));
+    gr.addColorStop(0, "rgba(72,50,30,0.95)");
+    gr.addColorStop(1, "rgba(72,50,30,0)");
+    g.fillStyle = gr;
+    g.fillRect(p.x, b.y, p.w, b.h);
+
+    // soil grains & pebbles
+    for (let i = 0; i < 170; i++) {
+      const f = 0.08 + rnd() * 0.92;
+      const x = p.x + rnd() * p.w;
+      const y = yAt(f) + (rnd() - 0.5) * 5;
+      const rr = 0.6 + rnd() * 1.7;
+      g.fillStyle = rnd() < 0.5 ? "rgba(255,224,180," + (0.05 + rnd() * 0.10) + ")" : "rgba(26,16,8," + (0.10 + rnd() * 0.16) + ")";
+      g.beginPath(); g.ellipse(x, y, rr * 1.6, rr, rnd() * 3, 0, Math.PI * 2); g.fill();
+    }
+    // subtle strata lines
+    g.strokeStyle = "rgba(34,22,10,0.22)"; g.lineWidth = 1;
+    for (let k = 0; k < 3; k++) {
+      const f = 0.36 + k * 0.2;
+      g.beginPath();
+      for (let x = p.x; x <= p.x + p.w + 1; x += 14) {
+        const yy = yAt(f) + Math.sin(x * 0.045 + k * 1.7) * 3;
+        if (x === p.x) g.moveTo(x, yy); else g.lineTo(x, yy);
+      }
+      g.stroke();
+    }
+
+    // grass lip on the surface edge
+    const lip = band(-0.03, 0.045);
+    const lg = g.createLinearGradient(0, lip.y, 0, lip.y + lip.h);
+    if (dir > 0) { lg.addColorStop(0, "#7FA853"); lg.addColorStop(1, "#527437"); }
+    else { lg.addColorStop(0, "#527437"); lg.addColorStop(1, "#7FA853"); }
+    g.fillStyle = lg;
+    g.fillRect(p.x, lip.y, p.w, lip.h);
+    g.strokeStyle = "rgba(46,66,28,0.65)"; g.lineWidth = 1.2; g.lineCap = "round";
+    for (let i = 0; i < 40; i++) {
+      const x = p.x + 5 + rnd() * (p.w - 10);
+      const baseY = nest.surfaceY - dir * 1.2;
+      const len = 3 + rnd() * 5;
+      g.beginPath(); g.moveTo(x, baseY);
+      g.quadraticCurveTo(x + (rnd() - 0.5) * 3, baseY + dir * len * 0.5, x + (rnd() - 0.5) * 5, baseY + dir * len);
+      g.stroke();
+    }
+    // roots hanging from the grass into the top soil
+    g.strokeStyle = "rgba(228,198,152,0.45)"; g.lineWidth = 1;
+    for (let i = 0; i < 18; i++) {
+      const x = p.x + 10 + rnd() * (p.w - 20);
+      const len = 7 + rnd() * 13;
+      g.beginPath(); g.moveTo(x, nest.surfaceY + dir * 2);
+      g.quadraticCurveTo(x + (rnd() - 0.5) * 8, nest.surfaceY + dir * len * 0.55, x + (rnd() - 0.5) * 10, nest.surfaceY + dir * len);
+      g.stroke();
+    }
+
+    // ── excavated tunnels: dark compacted rim + pale dug interior ──
+    const tw = clamp(ph * 0.072, 8, 11);
+    const rc = nest.chambers.right, lc = nest.chambers.left, cc = nest.chambers.center;
+    const holeY = nest.hole.y;
+    const shallowY = (ch) => dir > 0 ? ch.topY + 2 : ch.floorY - 2; // edge of the chamber nearest the surface
+    const rcIn = { x: rc.cx - rc.w * 0.22, y: shallowY(rc) };
+    const ccIn = { x: cc.cx + (dir > 0 ? 0 : -cc.w * 0.24), y: shallowY(cc) };
+    const ports = (ch) => ({
+      l: { x: ch.cx - ch.w * 0.44, y: ch.cy + ch.h * 0.12 },
+      r: { x: ch.cx + ch.w * 0.44, y: ch.cy + ch.h * 0.12 }
+    });
+    const pathAll = () => {
+      g.beginPath();
+      // entrance -> right storage chamber (short, shallow slant)
+      g.moveTo(nest.hole.x, holeY - dir * 3);
+      g.quadraticCurveTo(nest.hole.x + 12, holeY + dir * ph * 0.10, rcIn.x, rcIn.y - dir * 3);
+      // entrance -> center queen chamber (longer slanted curve)
+      g.moveTo(nest.hole.x, holeY - dir * 3);
+      g.quadraticCurveTo(nest.hole.x + (dir > 0 ? -6 : -8), yAt(0.42), ccIn.x, ccIn.y - dir * 3);
+      // center <-> left nursery
+      const pcl = ports(cc).l, plr = ports(lc).r;
+      g.moveTo(pcl.x, pcl.y);
+      g.quadraticCurveTo((pcl.x + plr.x) / 2, (pcl.y + plr.y) / 2 + dir * 4, plr.x, plr.y);
+      // center <-> right storage
+      const pcr = ports(cc).r, prl = ports(rc).l;
+      g.moveTo(pcr.x, pcr.y);
+      g.quadraticCurveTo((pcr.x + prl.x) / 2, (pcr.y + prl.y) / 2 + dir * 3, prl.x, prl.y);
+    };
+    g.lineCap = "round"; g.lineJoin = "round";
+    pathAll(); g.strokeStyle = "rgba(34,20,10,0.40)"; g.lineWidth = tw + 6; g.stroke();
+    pathAll(); g.strokeStyle = "rgba(46,28,14,0.78)"; g.lineWidth = tw + 2.4; g.stroke();
+    pathAll(); g.strokeStyle = "#D9BC90"; g.lineWidth = tw; g.stroke();
+    pathAll(); g.strokeStyle = "rgba(255,244,220,0.35)"; g.lineWidth = Math.max(1.5, tw * 0.28); g.stroke();
+
+    // ── chambers: flat floor, gently domed ceiling, compacted rim, inner shading ──
+    const drawCh = (ch) => {
+      chamberPath(g, ch);
+      g.lineJoin = "round";
+      g.strokeStyle = "rgba(36,22,10,0.26)"; g.lineWidth = 9; g.stroke();
+      chamberPath(g, ch);
+      g.strokeStyle = "rgba(40,24,12,0.88)"; g.lineWidth = 3; g.stroke();
+      const cg = g.createLinearGradient(0, ch.topY, 0, ch.floorY);
+      cg.addColorStop(0, "#C7A473");
+      cg.addColorStop(0.55, "#E1C598");
+      cg.addColorStop(1, "#EDD6AE");
+      chamberPath(g, ch);
+      g.fillStyle = cg; g.fill();
+      g.save(); chamberPath(g, ch); g.clip();
+      const sg = g.createLinearGradient(0, ch.topY, 0, ch.topY + ch.h * 0.55);
+      sg.addColorStop(0, "rgba(58,36,16,0.42)");
+      sg.addColorStop(1, "rgba(58,36,16,0)");
+      g.fillStyle = sg; g.fillRect(ch.cx - ch.w / 2, ch.topY - 2, ch.w, ch.h);
+      g.strokeStyle = "rgba(255,246,222,0.6)"; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(ch.cx - ch.w * 0.42, ch.floorY - 1.5); g.lineTo(ch.cx + ch.w * 0.42, ch.floorY - 1.5); g.stroke();
+      g.restore();
+    };
+    drawCh(lc); drawCh(rc); drawCh(cc);
+
+    // acrylic glass highlight + inner edge shadow
+    const gl = g.createLinearGradient(p.x, p.y, p.x + p.w * 0.75, p.y + p.h);
+    gl.addColorStop(0, "rgba(255,255,255,0.16)");
+    gl.addColorStop(0.22, "rgba(255,255,255,0.03)");
+    gl.addColorStop(0.5, "rgba(255,255,255,0)");
+    g.fillStyle = gl; g.fillRect(p.x, p.y, p.w, p.h);
+    const inner = g.createLinearGradient(0, p.y, 0, p.y + p.h);
+    inner.addColorStop(0, "rgba(20,12,4,0.26)");
+    inner.addColorStop(0.08, "rgba(20,12,4,0)");
+    inner.addColorStop(0.92, "rgba(20,12,4,0)");
+    inner.addColorStop(1, "rgba(20,12,4,0.30)");
+    g.fillStyle = inner; g.fillRect(p.x, p.y, p.w, p.h);
+    g.restore();
+
+    // acrylic frame border (crisp glass edge)
+    rrect(g, p.x, p.y, p.w, p.h, 13);
+    g.strokeStyle = "rgba(255,250,235,0.72)"; g.lineWidth = 2; g.stroke();
+    rrect(g, p.x + 1.5, p.y + 1.5, p.w - 3, p.h - 3, 11.5);
+    g.strokeStyle = "rgba(64,42,20,0.45)"; g.lineWidth = 1; g.stroke();
+
+    // entrance mound + the single entrance hole on the garden-facing edge
+    const hx = nest.hole.x, hy = nest.hole.y, my = nest.surfaceY;
+    g.save();
+    g.fillStyle = "rgba(40,30,12,0.18)";
+    g.beginPath(); g.ellipse(hx + 2, my + dir * 4, 42, 9, 0, 0, Math.PI * 2); g.fill();
+    const mg = g.createLinearGradient(0, my - dir * 16, 0, my + dir * 12);
+    mg.addColorStop(0, "#D9B581");
+    mg.addColorStop(0.6, "#C39A63");
+    mg.addColorStop(1, "#9E7646");
+    g.fillStyle = mg;
+    g.beginPath(); g.ellipse(hx, my, 34, 16, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(84,56,28,0.55)"; g.lineWidth = 1.4; g.stroke();
+    g.strokeStyle = "#5E8640"; g.lineWidth = 1.6; g.lineCap = "round";
+    for (let i = 0; i < 7; i++) {
+      const gx = hx - 26 + i * 8.6 + (rnd() - 0.5) * 3;
+      const gy = my - dir * (Math.abs(Math.cos((gx - hx) / 34 * 1.4)) * 8);
+      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx - 2 + rnd() * 4, gy - dir * (4 + rnd() * 4)); g.stroke();
+    }
+    g.fillStyle = "#B08A5C";
+    g.beginPath(); g.ellipse(hx, hy, 18, 8.2, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#3A2818";
+    g.beginPath(); g.ellipse(hx, hy, 15, 6.4, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#1D130B";
+    g.beginPath(); g.ellipse(hx, hy + dir * 1.2, 10.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  function heartPath(g, x, y, s) {
+    g.beginPath();
+    g.moveTo(x, y + s * 0.9);
+    g.bezierCurveTo(x - s * 1.5, y - s * 0.1, x - s * 0.7, y - s * 1.1, x, y - s * 0.35);
+    g.bezierCurveTo(x + s * 0.7, y - s * 1.1, x + s * 1.5, y - s * 0.1, x, y + s * 0.9);
+    g.closePath();
+  }
+
+  function drawQueen(g, nest, t, home) {
+    const side = nest.side;
+    const cc = nest.chambers.center;
+    const pal = ANT_PALETTE[side === "player" ? "player" : "ai"];
+    const s = clamp(cc.h / 33, 0.9, 1.32);
+    const breathe = Math.sin(t * 1.9 + (side === "player" ? 0.4 : 2.1));
+    const munch = (home && home.munch > 0) ? Math.sin((1 - home.munch / 0.8) * Math.PI) * 0.08 : 0;
+    const qx = cc.cx + Math.sin(t * 0.45 + (side === "player" ? 1 : 2.4)) * cc.w * 0.05;
+    const qy = cc.floorY - 4.2;
+    g.save();
+    g.translate(qx, qy);
+    g.fillStyle = "rgba(70,45,20,0.25)";
+    g.beginPath(); g.ellipse(0, 0.5, 22 * s, 4.6 * s, 0, 0, Math.PI * 2); g.fill();
+    g.scale(s * (1 + 0.018 * breathe), s * (1 + 0.055 * breathe + munch));
+    // legs
+    g.strokeStyle = pal.leg; g.lineWidth = 1.7; g.lineCap = "round";
+    for (let i = 0; i < 3; i++) {
+      const lx = -9 + i * 6.5;
+      const sw = Math.sin(t * 5 + i) * 0.5;
+      g.beginPath(); g.moveTo(lx, 1); g.quadraticCurveTo(lx + 1, 4, lx - 2.5 + sw, 6.5); g.stroke();
+      g.beginPath(); g.moveTo(lx + 4, 1); g.quadraticCurveTo(lx + 4.5, 4, lx + 6.5 + sw, 5.5); g.stroke();
+    }
+    // abdomen (large, gentle bob)
+    const abob = Math.sin(t * 1.9 + (side === "player" ? 0 : 1.3)) * 0.8;
+    g.fillStyle = pal.body;
+    g.beginPath(); g.ellipse(-14, -12 + abob, 14, 10, -0.12, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = pal.edge; g.lineWidth = 1.1; g.stroke();
+    g.fillStyle = side === "player" ? "rgba(112,102,82,0.22)" : pal.hi;
+    g.globalAlpha = side === "player" ? 1 : 0.55;
+    g.beginPath(); g.ellipse(-15, -8.5 + abob, 10.5, 3.8, -0.1, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1;
+    g.fillStyle = side === "player" ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.18)";
+    g.beginPath(); g.ellipse(-17, -16 + abob, 6.4, 2.4, -0.2, 0, Math.PI * 2); g.fill();
+    // thorax
+    g.fillStyle = pal.body;
+    g.beginPath(); g.ellipse(-1, -13, 7, 5.6, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // head
+    g.beginPath(); g.ellipse(9, -14.5, 7.2, 6.4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // antennae
+    g.strokeStyle = pal.leg; g.lineWidth = 1.3;
+    const wig = Math.sin(t * 3.2 + (side === "player" ? 0 : 1.1)) * 1.2;
+    g.beginPath(); g.moveTo(13, -18); g.quadraticCurveTo(19, -23 + wig, 24, -22 + wig); g.stroke();
+    g.beginPath(); g.moveTo(12, -19.5); g.quadraticCurveTo(17, -27, 21, -28 - wig); g.stroke();
+    // eyes
+    g.fillStyle = pal.eye;
+    g.beginPath(); g.arc(11.5, -16.5, 1.5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(13.5, -12.5, 1.2, 0, Math.PI * 2); g.fill();
+    // tiny golden crown
+    g.fillStyle = "#F2C14E"; g.strokeStyle = "#9E6E14"; g.lineWidth = 0.9;
+    g.beginPath();
+    g.moveTo(5, -20.5); g.lineTo(5.4, -25.4); g.lineTo(8, -22.8); g.lineTo(10.4, -26.4); g.lineTo(12.4, -22.8); g.lineTo(15, -25.4); g.lineTo(14.6, -20.5);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#E4574A";
+    g.beginPath(); g.arc(10.2, -21.6, 1.15, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  // Dynamic layer: mini fruit storage (right), egg nursery (left), queen (center), feeding FX + hearts.
+  function drawNestContents(g, side, t) {
+    const nest = state.nest ? state.nest[side] : null;
+    const home = side === "player" ? state.hillsP[0] : state.hillsA[0];
+    if (!nest || !home) return;
+    const rc = nest.chambers.right, lc = nest.chambers.left;
+
+    // right chamber: mini fruit pieces stacked on the flat floor
+    const store = home.store || [];
+    if (store.length) {
+      const cols = 5, rows = 3;
+      const floorW = rc.w * 0.8;
+      const stepX = floorW / cols;
+      const stepY = clamp(rc.h * 0.32, 7.2, 10.2);
+      const shown = Math.min(store.length, cols * rows);
+      for (let i = 0; i < shown; i++) {
+        const row = (i / cols) | 0, col = i % cols;
+        const fx = rc.cx - floorW / 2 + stepX * (col + 0.5) + (row % 2 ? stepX * 0.22 : 0);
+        const fy = rc.floorY - 4.6 - row * stepY;
+        const type = store[i];
+        const big = isBigType(type);
+        g.save();
+        g.translate(fx, fy);
+        drawFruitIcon(g, type, big ? 5.6 : 4.9, t, i * 7 + 3);
+        g.restore();
+      }
+    }
+
+    // left chamber: cluster of white ant eggs on the flat floor
+    const eggS = clamp(lc.h * 0.155, 3.0, 4.6);
+    const eW = lc.w * 0.62;
+    const rowsSpec = [[5, 0], [3, 1], [2, 2]];
+    let ei = 0;
+    for (let r = 0; r < rowsSpec.length; r++) {
+      const cnt = rowsSpec[r][0], row = rowsSpec[r][1];
+      const step = eW / 5;
+      for (let c = 0; c < cnt; c++) {
+        const ex = lc.cx + (c - (cnt - 1) / 2) * step;
+        const ey = lc.floorY - 3.6 - row * (eggS * 1.65) + Math.sin(t * 1.4 + ei * 0.9) * 0.35;
+        g.save();
+        g.translate(ex, ey);
+        g.rotate(Math.sin(ei * 1.7) * 0.18);
+        g.fillStyle = "rgba(70,45,20,0.20)";
+        g.beginPath(); g.ellipse(0.6, eggS * 0.72, eggS * 0.95, eggS * 0.35, 0, 0, Math.PI * 2); g.fill();
+        const eg = g.createRadialGradient(-eggS * 0.3, -eggS * 0.35, eggS * 0.1, 0, 0, eggS * 1.15);
+        eg.addColorStop(0, "#FFFFFF");
+        eg.addColorStop(0.7, "#FFF6E2");
+        eg.addColorStop(1, "#E3D2B2");
+        g.fillStyle = eg;
+        g.beginPath(); g.ellipse(0, 0, eggS * 0.82, eggS * 1.06, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "rgba(150,124,86,0.55)"; g.lineWidth = 0.8; g.stroke();
+        g.restore();
+        ei++;
+      }
+    }
+
+    // center chamber: queen
+    drawQueen(g, nest, t, home);
+
+    // queen feeding visual FX (crumb travels storage -> queen; heart pops near the queen)
+    for (let i = 0; i < nestFx.length; i++) {
+      const fx = nestFx[i];
+      if (fx.side !== side) continue;
+      const p = clamp(fx.t / fx.dur, 0, 1);
+      const e = p * p * (3 - 2 * p);
+      const mx = (fx.x0 + fx.x1) / 2 + (side === "player" ? -8 : 10);
+      const my = (fx.y0 + fx.y1) / 2 - 8;
+      const bx = (1 - e) * (1 - e) * fx.x0 + 2 * (1 - e) * e * mx + e * e * fx.x1;
+      const by = (1 - e) * (1 - e) * fx.y0 + 2 * (1 - e) * e * my + e * e * fx.y1;
+      const al = p < 0.85 ? 1 : (1 - p) / 0.15;
+      g.save();
+      g.globalAlpha = Math.max(0, al);
+      for (let k = 1; k <= 3; k++) {
+        const tp = clamp(e - k * 0.07, 0, 1);
+        const tx2 = (1 - tp) * (1 - tp) * fx.x0 + 2 * (1 - tp) * tp * mx + tp * tp * fx.x1;
+        const ty2 = (1 - tp) * (1 - tp) * fx.y0 + 2 * (1 - tp) * tp * my + tp * tp * fx.y1;
+        g.fillStyle = "rgba(255,236,196," + (0.55 - k * 0.13) + ")";
+        g.beginPath(); g.arc(tx2, ty2, 2.6 - k * 0.55, 0, Math.PI * 2); g.fill();
+      }
+      g.translate(bx, by);
+      drawFruitIcon(g, fx.type, 5.4, t, i * 5 + 1);
+      g.restore();
+    }
+    for (let i = 0; i < nestHearts.length; i++) {
+      const ht = nestHearts[i];
+      if (ht.side !== side) continue;
+      const hp = 1 - ht.life / ht.maxLife;
+      g.save();
+      g.globalAlpha = Math.max(0, Math.min(1, ht.life / 0.4));
+      g.fillStyle = "#F0647A";
+      g.strokeStyle = "rgba(140,40,55,0.55)"; g.lineWidth = 0.9;
+      heartPath(g, ht.x + Math.sin(hp * 6) * 3, ht.y - hp * 16, ht.s * (0.7 + hp * 0.5));
+      g.fill(); g.stroke();
+      g.restore();
+    }
+  }
+
+  function drawNestEntrance(g, home, t, side) {
+    const nest = state.nest ? state.nest[side] : null;
+    if (!nest || !home) return;
+    const hx = home.x, hy = home.y;
+    const dir = nest.dir;
+    const pulse = home.pulse || 0;
+    if (pulse > 0) {
+      const pr = 1 - pulse;
+      g.save();
+      g.globalAlpha = pulse * 0.6;
+      g.strokeStyle = side === "player" ? "#FFFFFF" : "#2B2B30";
+      g.lineWidth = 3;
+      g.beginPath(); g.ellipse(hx, hy, 18 + pr * 26, 8 + pr * 12, 0, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    // little team pennant beside the hole (in the garden, on the garden side of the surface edge)
+    const poleX = hx + (side === "player" ? -36 : 36);
+    const baseY = nest.surfaceY - dir * 3;
+    const topY = baseY - dir * 34;
+    g.save();
+    g.strokeStyle = "#7B5633"; g.lineWidth = 2.2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(poleX, baseY); g.lineTo(poleX, topY); g.stroke();
+    const wob = Math.sin(t * 4 + (side === "player" ? 0 : 1.6)) * 2.2;
+    const fd = side === "player" ? 1 : -1;
+    g.fillStyle = side === "player" ? "#FFFDF5" : "#1E1E22";
+    g.beginPath();
+    g.moveTo(poleX, topY);
+    g.quadraticCurveTo(poleX + fd * 10, topY + dir * 3 + wob, poleX + fd * 16, topY + dir * 7 + wob * 0.5);
+    g.quadraticCurveTo(poleX + fd * 8, topY + dir * 10 + wob * 0.4, poleX, topY + dir * 14);
+    g.closePath(); g.fill();
+    g.strokeStyle = side === "player" ? "rgba(90,76,50,0.9)" : "rgba(255,253,245,0.75)"; g.lineWidth = 1.1; g.stroke();
+    g.restore();
+    // team label pill beside the hole on the garden side
+    drawPill(g, side === "player" ? "내 개미집" : "AI 여왕집", hx + 88, hy - dir * 30, {
       bg: side === "player" ? "rgba(255,253,246,0.96)" : "rgba(30,30,34,0.94)",
       border: side === "player" ? "rgba(110,95,70,0.55)" : "rgba(255,253,245,0.55)",
       color: side === "player" ? "#4A3B24" : "#F6F2E6",
       font: '700 11px Jua, Pretendard, "Noto Sans CJK KR", sans-serif'
     });
+  }
+
+  // Queen feeding ticker: visual only — match scores never change here.
+  function updateNests(dt) {
+    const sides = ["player", "ai"];
+    for (let s = 0; s < sides.length; s++) {
+      const side = sides[s];
+      const home = side === "player" ? state.hillsP[0] : state.hillsA[0];
+      const nest = state.nest ? state.nest[side] : null;
+      if (!home || !nest) continue;
+      if (home.munch > 0) home.munch = Math.max(0, home.munch - dt);
+      home.feedTimer -= dt;
+      if (home.feedTimer <= 0) {
+        if (home.store.length > 0) {
+          const type = home.store.shift();
+          home.feedCount = (home.feedCount || 0) + 1;
+          const rc = nest.chambers.right, cc = nest.chambers.center;
+          nestFx.push({
+            side: side, t: 0, dur: 1.25, type: type,
+            x0: rc.cx, y0: rc.floorY - 8, x1: cc.cx + Math.sin(state.animT * 3.1) * 4, y1: cc.cy - 4
+          });
+          home.feedTimer = 8 + Math.random() * 4;
+        } else {
+          home.feedTimer = 1.2;
+        }
+      }
+    }
+    for (let i = nestFx.length - 1; i >= 0; i--) {
+      const fx = nestFx[i];
+      fx.t += dt;
+      if (fx.t >= fx.dur) {
+        const nest = state.nest ? state.nest[fx.side] : null;
+        if (nest) {
+          const cc = nest.chambers.center;
+          nestHearts.push({ side: fx.side, x: cc.cx + (Math.random() - 0.5) * 16, y: cc.topY + 6, life: 1.1, maxLife: 1.1, s: 6.5 });
+          const home = fx.side === "player" ? state.hillsP[0] : state.hillsA[0];
+          if (home) home.munch = 0.8;
+        }
+        nestFx.splice(i, 1);
+      }
+    }
+    for (let i = nestHearts.length - 1; i >= 0; i--) {
+      nestHearts[i].life -= dt;
+      if (nestHearts[i].life <= 0) nestHearts.splice(i, 1);
+    }
   }
 
   function drawTomatoIcon(g, R, t, id) {
@@ -2476,46 +3041,55 @@
   }
 
   function drawFlagPath(g, t) {
-    const f = getFood(state.flagFoodId);
-    if (!f) return;
-    const home = nearestHill("player", f.x, f.y).hill;
-    const sx = home.x, sy = home.y - 24;
-    const dx = f.x - sx, dy = f.y - sy;
-    const len = Math.hypot(dx, dy);
-    if (len < 50) return;
-    g.fillStyle = "rgba(255,236,196,0.95)";
-    const n = 6;
-    for (let i = 0; i < n; i++) {
-      const p = (t * 0.55 + i / n) % 1;
-      const x = sx + dx * p, y = sy + dy * p;
-      g.globalAlpha = 0.25 + 0.55 * Math.sin(Math.PI * p);
-      g.beginPath(); g.arc(x, y, 2.2 + Math.sin(Math.PI * p) * 1.4, 0, Math.PI * 2); g.fill();
+    for (let fi = 0; fi < state.flags.length; fi++) {
+      const f = getFood(state.flags[fi]);
+      if (!f) continue;
+      const home = nearestHill("player", f.x, f.y).hill;
+      const sx = home.x, sy = home.y - 24;
+      const dx = f.x - sx, dy = f.y - sy;
+      const len = Math.hypot(dx, dy);
+      if (len < 50) continue;
+      g.fillStyle = "rgba(255,236,196,0.95)";
+      const n = 6;
+      for (let i = 0; i < n; i++) {
+        const p = (t * 0.55 + i / n + fi * 0.17) % 1;
+        const x = sx + dx * p, y = sy + dy * p;
+        g.globalAlpha = 0.18 + 0.5 * Math.sin(Math.PI * p);
+        g.beginPath(); g.arc(x, y, 2.2 + Math.sin(Math.PI * p) * 1.4, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
     }
-    g.globalAlpha = 1;
   }
 
   function drawFlag(g, t) {
-    const f = getFood(state.flagFoodId);
-    if (!f) return;
-    const R = foodRadius(f);
-    const px = f.x + R * 0.72, pyTop = f.y - R - 28;
-    const rr = R + 8 + Math.sin(t * 5) * 1.8;
-    g.strokeStyle = "rgba(255,253,244,0.95)"; g.lineWidth = 2.4;
-    g.beginPath(); g.arc(f.x, f.y, rr, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = "rgba(58,48,30,0.55)"; g.lineWidth = 1.3;
-    g.beginPath(); g.arc(f.x, f.y, rr + 3.5, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = "#7B5230"; g.lineWidth = 2.4; g.lineCap = "round";
-    g.beginPath(); g.moveTo(px, f.y - R * 0.2); g.lineTo(px, pyTop); g.stroke();
-    const wob = Math.sin(t * 7) * 2.5;
-    g.fillStyle = "#FFFDF5";
-    g.beginPath();
-    g.moveTo(px, pyTop);
-    g.quadraticCurveTo(px + 10, pyTop + 2 + wob, px + 20, pyTop + 7 + wob * 0.5);
-    g.quadraticCurveTo(px + 10, pyTop + 10 + wob * 0.4, px, pyTop + 14);
-    g.closePath(); g.fill();
-    g.strokeStyle = "rgba(58,48,30,0.85)"; g.lineWidth = 1.2; g.stroke();
-    g.fillStyle = "#3A3122";
-    g.beginPath(); g.arc(px, pyTop, 2.6, 0, Math.PI * 2); g.fill();
+    for (let fi = 0; fi < state.flags.length; fi++) {
+      const f = getFood(state.flags[fi]);
+      if (!f) continue;
+      const R = foodRadius(f);
+      const px = f.x + R * 0.72, pyTop = f.y - R - 28;
+      const rr = R + 8 + Math.sin(t * 5 + fi * 1.3) * 1.8;
+      g.strokeStyle = "rgba(255,253,244,0.95)"; g.lineWidth = 2.4;
+      g.beginPath(); g.arc(f.x, f.y, rr, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "rgba(58,48,30,0.55)"; g.lineWidth = 1.3;
+      g.beginPath(); g.arc(f.x, f.y, rr + 3.5, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "#7B5230"; g.lineWidth = 2.4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(px, f.y - R * 0.2); g.lineTo(px, pyTop); g.stroke();
+      const wob = Math.sin(t * 7 + fi) * 2.5;
+      g.fillStyle = "#FFFDF5";
+      g.beginPath();
+      g.moveTo(px, pyTop);
+      g.quadraticCurveTo(px + 10, pyTop + 2 + wob, px + 20, pyTop + 7 + wob * 0.5);
+      g.quadraticCurveTo(px + 10, pyTop + 10 + wob * 0.4, px, pyTop + 14);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(58,48,30,0.85)"; g.lineWidth = 1.2; g.stroke();
+      g.fillStyle = "#3A3122";
+      g.beginPath(); g.arc(px, pyTop, 2.6, 0, Math.PI * 2); g.fill();
+      // order number on the pennant (1 = oldest flag, FIFO)
+      g.fillStyle = "#3A3122";
+      g.font = '700 9px Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(String(fi + 1), px + 7.5, pyTop + 7.8);
+    }
   }
 
   function drawAnt(g, a, t) {
@@ -2640,8 +3214,9 @@
     if (!state.bg) return;
     const t = state.animT;
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(state.bg, -6, -6, w + 12, h + 12);
+    ctx.fillStyle = "#93AC68";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(state.bg, 0, 0, w, h);
     drawAmbient(ctx, t);
 
     ctx.save();
@@ -2655,8 +3230,10 @@
       ctx.fillStyle = rg;
       ctx.fillRect(0, 0, w, h);
     }
-    for (let i = 0; i < state.hillsA.length; i++) drawAnthill(ctx, state.hillsA[i], t, "ai");
-    for (let i = 0; i < state.hillsP.length; i++) drawAnthill(ctx, state.hillsP[i], t, "player");
+    drawNestContents(ctx, "ai", t);
+    drawNestContents(ctx, "player", t);
+    drawNestEntrance(ctx, state.hillsA[0], t, "ai");
+    drawNestEntrance(ctx, state.hillsP[0], t, "player");
     drawFlagPath(ctx, t);
     for (let i = 0; i < foods.length; i++) drawFood(ctx, foods[i], t);
     drawFlag(ctx, t);
@@ -2674,7 +3251,7 @@
     let dt = lastT ? Math.min(0.05, now - lastT) : 0.016;
     if (dt < 0) dt = 0.016;
     lastT = now;
-    state.animT += dt;
+    if (state.phase !== "paused") state.animT += dt;
     if (state.phase === "playing") {
       updateGame(dt);
     } else if (state.phase === "idle") {
@@ -2693,13 +3270,17 @@
     const normalTotal = playerNormalTotal();
     const aiTotal = countSide("ai");
     return {
-      version: "v0.5",
+      version: "v0.6",
       phase: state.phase,
+      foraging: state.foraging,
+      waiting: state.phase === "playing" && !state.foraging,
+      hasForaged: state.hasForaged,
       speed: "normal",
       duration: state.selectedDuration,
       durationLabel: dur.label,
       timeLeft: +state.timeLeft.toFixed(2),
       elapsed: +state.elapsed.toFixed(2),
+      animT: +state.animT.toFixed(2),
       playerScore: state.playerScore,
       aiScore: state.aiScore,
       playerSugar: state.playerSugar,
@@ -2719,19 +3300,30 @@
         playerTotal: countSide("player"),
         aiTotal: aiTotal,
         aiLead: aiTotal - normalTotal,
-        aiFollows: aiTotal - normalTotal
+        aiFollows: aiTotal - normalTotal,
+        playerWorkers: countAnts("player", "worker"),
+        playerSoldiers: countAnts("player", "soldier"),
+        aiWorkerCount: countAnts("ai", "worker"),
+        aiSoldierCount: countAnts("ai", "soldier"),
+        roleMatch: countAnts("ai", "worker") === countAnts("player", "worker") && countAnts("ai", "soldier") === countAnts("player", "soldier")
       },
       hills: {
-        player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y) }; }),
-        ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y) }; })
+        player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; }),
+        ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; })
       },
+      nest: state.nest ? {
+        bandH: bandHeight(),
+        player: { band: state.nest.player.bandH, hole: state.nest.player.hole, surfaceY: state.nest.player.surfaceY, dir: state.nest.player.dir, panel: state.nest.player.panel, chambers: state.nest.player.chambers },
+        ai: { band: state.nest.ai.bandH, hole: state.nest.ai.hole, surfaceY: state.nest.ai.surfaceY, dir: state.nest.ai.dir, panel: state.nest.ai.panel, chambers: state.nest.ai.chambers }
+      } : null,
       arena: { w: state.vw, h: state.vh },
       antStyle: {
         scale: ANT_SCALE,
         soldierScale: +(ANT_SCALE * 1.28).toFixed(3),
         palette: ANT_PALETTE,
         bigSpawnYMin: BIG_SPAWN_Y_MIN,
-        bigSpawnYRange: BIG_SPAWN_Y_RANGE
+        bigSpawnYRange: BIG_SPAWN_Y_RANGE,
+        fruitRadii: { tomato: FOOD_SPEC.tomato.baseR, strawberry: FOOD_SPEC.strawberry.baseR, pear: FOOD_SPEC.pear.baseR, apple: FOOD_SPEC.apple.baseR, melon: FOOD_SPEC.melon.baseR, watermelon: FOOD_SPEC.watermelon.baseR }
       },
       foodTarget: hillCfg().regularTarget,
       support: {
@@ -2740,8 +3332,8 @@
         adLeft: +state.adLeft.toFixed(2),
         visible: !supportBtn.classList.contains("hidden"),
         gap: supportGap(),
-        gapShort: CFG.SUPPORT_GAP_SHORT,
-        gapLong: CFG.SUPPORT_GAP_LONG,
+        gap3: DURATIONS[0].supportGap,
+        gap5: DURATIONS[1].supportGap,
         hideGap: CFG.SUPPORT_HIDE,
         cooldown: +state.supportCd.toFixed(2),
         cooldownMax: CFG.SUPPORT_COOLDOWN,
@@ -2773,9 +3365,18 @@
         supportSub: Array.prototype.map.call(supportBtn.querySelectorAll(".sup-sub"), function (e) { return e.textContent; }).join(" / "),
         timerRush: timerPill.classList.contains("rush"),
         stageRush: stage.classList.contains("rush"),
-        adOpen: !adOverlay.classList.contains("hidden")
+        adOpen: !adOverlay.classList.contains("hidden"),
+        promptVisible: !waitPrompt.classList.contains("hidden"),
+        promptText: waitPrompt.textContent.trim(),
+        leadDiffText: leadDiffEl.textContent,
+        leadDiffClass: leadDiffEl.className,
+        barPlayerWidth: barPlayerEl.style.width,
+        barAiWidth: barAiEl.style.width
       },
-      flagFoodId: state.flagFoodId,
+      flags: state.flags.slice(),
+      flagFoodId: state.flags.length ? state.flags[0] : null,
+      nestFxCount: nestFx.length,
+      nestHeartsCount: nestHearts.length,
       bigTimer: +state.bigTimer.toFixed(2),
       hillCfg: {
         hills: hillCount(), regularTarget: hillCfg().regularTarget, bigMax: hillCfg().bigMax,
@@ -2786,7 +3387,7 @@
         return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), remaining: f.remaining, r: +foodRadius(f).toFixed(1) };
       }),
       ants: ants.map(function (a) {
-        return { id: a.id, side: a.side, role: a.role, state: a.state, targetFoodId: a.targetFoodId, carried: a.carried, carriedType: a.carriedType, stun: +a.stun.toFixed(2), x: Math.round(a.x), y: Math.round(a.y), homeHill: a.homeHill, targetHill: a.targetHill };
+        return { id: a.id, side: a.side, role: a.role, state: a.state, targetFoodId: a.targetFoodId, carried: a.carried, carriedType: a.carriedType, stun: +a.stun.toFixed(2), x: Math.round(a.x), y: Math.round(a.y), homeHill: a.homeHill, targetHill: a.targetHill, aiSlot: a.aiSlot, aiContester: !!a.aiContester };
       }),
       stats: {
         deliveries: state.stats.deliveries,
@@ -2818,7 +3419,7 @@
   }
 
   window.__antWars = {
-    version: "v0.5",
+    version: "v0.6",
     state: snapshot,
     // 기존 테스트 훅 호환용: 항상 normal 고정
     selectSpeed: function () { return "normal"; },
@@ -2852,8 +3453,8 @@
         return { id: f.id, type: f.type, isDropped: !!f.isDropped, remaining: f.remaining, r: foodRadius(f), cx: f.x, cy: f.y, x: r.left + f.x, y: r.top + f.y };
       });
     },
-    flagFood: function (id) { const f = getFood(id); if (f) { flagFood(f); return true; } return false; },
-    tapAt: function (x, y) { handleCanvasTap(x, y); return state.flagFoodId; },
+    flagFood: function (id) { const f = getFood(id); if (f) { toggleFlag(f); return true; } return false; },
+    tapAt: function (x, y) { handleCanvasTap(x, y); return state.flags.slice(); },
     buy: function (act) { performBuy(act); return snapshot(); },
     support: function () { startSupportAd(); return snapshot(); },
     spawnFruit: function (type, x, y) {
@@ -2861,7 +3462,8 @@
       const opts = (x != null && y != null) ? { x: x, y: y } : undefined;
       return spawnFood(type, opts).id;
     },
-    clearFoods: function () { foods.length = 0; state.flagFoodId = null; return snapshot(); },
+    clearFoods: function () { foods.length = 0; state.flags.length = 0; state.foraging = false; syncWaitPrompt(); syncButtons(); return snapshot(); },
+    feedNow: function (side) { const home = (side === "ai") ? state.hillsA[0] : state.hillsP[0]; if (home) { if (!home.store.length) home.store.push("strawberry"); home.feedTimer = 0; } return snapshot(); },
     holdSpawns: function (on) { state.spawnHold = !!on; return state.spawnHold; },
     layout: function () {
       const r = stage.getBoundingClientRect();
@@ -2904,7 +3506,7 @@
     }
   });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
-  pauseRestartBtn.addEventListener("click", function () { startGame(true); });
+  pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
   retryBtn.addEventListener("click", function () { startGame(true); });
   resultTimeBtn.addEventListener("click", function () { backToTimeSelect(); });
 
