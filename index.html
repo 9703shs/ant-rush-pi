@@ -420,6 +420,106 @@
   .new-record.hidden { display: none; }
   .res-actions .primary-btn { min-height: 54px; font-size: 20px; }
 
+  /* ───── v0.8.1: 사냥꾼 부활 HUD · 부활권 안내 · SEP 26 출석 체크 · 도움말 ───── */
+  .ant-side { display: flex; align-items: center; gap: 3px; min-width: 0; flex-shrink: 0; }
+  .frog-respawn {
+    font-family: var(--font-body); font-size: 9px; font-weight: 800; line-height: 1;
+    padding: 2px 4px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid rgba(110,150,70,0.65); flex-shrink: 0;
+  }
+  .frog-respawn.p { background: #F3FADF; color: #3D5C1C; }
+  .frog-respawn.a { background: #1E2A16; color: #E8F7C9; border-color: #9AC96A; }
+  .frog-respawn.hidden { display: none; }
+  /* 두 팀 모두 부활 대기 중일 때 중앙 Rise Up/속도 배지를 조금 조여 겹침 방지 (412·360 모두) */
+  .hud-status.has-respawn { margin-left: -4px; margin-right: -4px; }
+  .hud-status.has-respawn .ant-pill { font-size: 9.5px; padding: 3px 6px; }
+  .hud-status.has-respawn .rise-pill { font-size: 8px; padding: 3px 4px; }
+  .hud-status.has-respawn .speed-pill { font-size: 9px; padding: 2px 2px; }
+  .hud-status.has-respawn .hud-center { gap: 1px; }
+
+  .hud-notice { display: flex; align-items: center; justify-content: center; height: 15px; margin-top: 2px; }
+  .ticket-pill {
+    font-family: var(--font-title); font-size: 9.5px; line-height: 1;
+    padding: 3px 8px 2px; border-radius: 999px; white-space: nowrap;
+    color: #6B563A; background: rgba(255,250,235,0.94);
+    border: 1px solid rgba(150,120,70,0.38);
+  }
+  .ticket-pill.on {
+    color: #2F5A1B; background: linear-gradient(180deg, #F1FADC, #DDEFBE);
+    border-color: #8BB55A; box-shadow: inset 0 1px 0 #fff;
+  }
+  .ticket-pill.hidden { display: none; }
+
+  .start-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; text-align: left; }
+  .start-top .kicker { margin-bottom: 0; }
+  .help-btn {
+    flex-shrink: 0; min-height: 44px; padding: 0 11px;
+    border-radius: 14px; border: 1.5px solid #DCC08D;
+    background: linear-gradient(180deg, #FFFBF0, #F3E6C8);
+    color: #5B4630; font-family: var(--font-title); font-size: 12.5px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    cursor: pointer; box-shadow: 0 2px 0 rgba(140,105,55,0.22); white-space: nowrap;
+  }
+  .help-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  .checkin-card {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    min-height: 50px; padding: 6px 9px; margin: 0 0 10px;
+    border-radius: 15px; border: 1.5px solid #D8BE8E;
+    background: linear-gradient(160deg, #FFFDF4, #F8EDD2);
+    color: #4B3724; text-align: left; cursor: pointer;
+    box-shadow: 0 2px 0 rgba(150,115,60,0.16), inset 0 1px 0 #fff;
+  }
+  .checkin-card:active { transform: translateY(1px); box-shadow: none; }
+  .checkin-card.done { border-color: #9BC06B; background: linear-gradient(160deg, #F8FCEB, #E9F4D0); }
+  .cal-badge {
+    flex: 0 0 30px; width: 30px; border-radius: 6px; overflow: hidden;
+    border: 1px solid #8A6B3F; background: #FFFDF7;
+    display: flex; flex-direction: column; align-items: stretch;
+    box-shadow: 0 2px 4px rgba(80,55,20,0.18);
+  }
+  .cal-top {
+    background: #E5484D; color: #FFFFFF; font-family: var(--font-body);
+    font-size: 7.5px; font-weight: 800; letter-spacing: 0.3px; line-height: 1;
+    text-align: center; padding: 2px 0 1.5px;
+  }
+  .cal-day {
+    color: #1F2937; font-family: var(--font-num); font-weight: 700;
+    font-size: 16px; line-height: 1; text-align: center; padding: 2px 0 2px;
+  }
+  .chk-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .chk-title {
+    display: flex; align-items: center; gap: 4px; min-width: 0;
+    font-family: var(--font-title); font-size: 12.5px; line-height: 1.1; color: #4A3420; white-space: nowrap;
+  }
+  .chk-reward {
+    font-family: var(--font-body); font-size: 8.5px; font-weight: 800; line-height: 1;
+    color: #3F5C1E; background: #EAF4D4; border: 1px solid rgba(120,150,70,0.5);
+    border-radius: 999px; padding: 2px 5px; white-space: nowrap;
+  }
+  .chk-status { font-size: 11px; font-weight: 800; line-height: 1.15; color: #B8402E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .checkin-card.done .chk-status { color: #3F6B23; }
+  .chk-meta { flex: 0 0 auto; font-size: 9px; font-weight: 700; line-height: 1.3; color: #7D684B; text-align: right; white-space: nowrap; }
+
+  .dur-btn .d-pred { font-size: 9.5px; font-weight: 800; line-height: 1.15; color: #8A5A2B; white-space: nowrap; }
+
+  #helpOverlay { z-index: 68; }
+  .help-card { max-width: 376px; text-align: left; padding: 15px 15px 13px; }
+  .help-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .help-head h2 { font-family: var(--font-title); font-weight: 400; font-size: 21px; margin: 0; color: #4A3420; }
+  .help-sub { font-size: 11px; font-weight: 700; color: #8A6B3F; }
+  .help-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .help-list li { display: flex; gap: 7px; font-size: 11.5px; line-height: 1.4; color: #5A432A; }
+  .help-list li b { color: #44301C; font-weight: 800; }
+  .help-ico { flex: 0 0 20px; text-align: center; font-size: 14px; line-height: 1.35; }
+  .help-card .primary-btn { min-height: 50px; font-size: 18px; }
+
+  @media (max-width: 380px) {
+    .chk-reward { font-size: 8px; padding: 2px 4px; }
+    .chk-meta { font-size: 8.5px; }
+    .help-btn { font-size: 11.5px; padding: 0 9px; }
+  }
+
   @media (max-width: 380px) {
     .hud-top { gap: 4px; }
     .hud-brand { font-size: 13px; gap: 3px; }
@@ -489,13 +589,22 @@
         <strong class="score-main" id="aiScore">0</strong>
       </div>
     </div>
-    <div class="hud-status">
-      <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
+    <div class="hud-status" id="hudStatus">
+      <div class="ant-side p">
+        <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
+        <span class="frog-respawn p hidden" id="playerRespawn" aria-live="polite">🐸 1 · 5초</span>
+      </div>
       <div class="hud-center">
         <span id="risePill" class="rise-pill hidden" aria-live="polite">⚡ Rise Up! 가속 중</span>
         <span id="speedPill" class="speed-pill hidden" aria-live="polite">💨 115%</span>
       </div>
-      <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
+      <div class="ant-side a">
+        <span class="frog-respawn a hidden" id="aiRespawn" aria-live="polite">🐸 1 · 10초</span>
+        <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
+      </div>
+    </div>
+    <div class="hud-notice">
+      <span id="ticketPill" class="ticket-pill hidden" aria-live="polite">🐸 부활권 미적용 판 (10초)</span>
     </div>
   </header>
 
@@ -510,7 +619,10 @@
 <!-- 시작 모달 -->
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <div class="kicker">🎨 르누아르 햇살 정원 · v0.8</div>
+    <div class="start-top">
+      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.1</div>
+      <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
+    </div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
     <div class="team-legend" aria-label="팀 색상 안내">
@@ -518,20 +630,29 @@
       <span class="team-chip a"><i class="dot a"></i>AI 개미 · 검정</span>
     </div>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
+    <button type="button" id="checkinCard" class="checkin-card" aria-label="SEP 26 출석 체크">
+      <span class="cal-badge" aria-hidden="true"><span class="cal-top">SEP</span><span class="cal-day">26</span></span>
+      <span class="chk-main">
+        <span class="chk-title">출석 체크 <span class="chk-reward">🐸🐝 5초 부활권</span></span>
+        <span class="chk-status" id="checkinStatus">미출석 · 탭해서 10장 받기</span>
+      </span>
+      <span class="chk-meta" id="checkinMeta">오전 9시 리셋<br>연속 0일</span>
+    </button>
     <div class="tips">
       <div class="tip"><span class="tip-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발 · 개미가 나눠 운반해요</span></div>
       <div class="tip"><span class="tip-ico">✨</span><span><b>300점마다 자동 투입!</b> 높은 점수가 닿으면 양쪽 동시 합류<br><span id="tipMilestones">3분: 300점 일+1·병+1 → 600점 일+1</span></span></div>
       <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up! 자동 발동</b><br>버튼·광고 없이 ×1.75 가속 · 30점 이내면 자동 종료</span></div>
       <div class="tip"><span class="tip-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져요 · 마지막 +30%</span></div>
-      <div class="tip"><span class="tip-ico">📺</span><span><b>매판 끝난 뒤 광고 1회 자동 재생!</b><br>다시 하기·처음으로 누르면 3초 광고 후 자동으로 이어져요</span></div>
+      <div class="tip"><span class="tip-ico">🐸</span><span><b>중반 사냥꾼 등장!</b> 3분 청개구리 · 5분 말벌이 개미를 노려요<br>먹힌 개미는 10초 뒤 여왕집에서 부활 (부활권 판은 내 개미 5초)</span></div>
+      <div class="tip"><span class="tip-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b><br>홀수 판(1·3·5…) 끝나면 3초 광고 후 자동으로 이어져요 · 짝수 판은 바로!</span></div>
     </div>
     <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
     <div class="dur-grid" role="group" aria-label="시간 선택">
       <button type="button" class="dur-btn selected" data-duration="180" aria-pressed="true">
-        <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span>
+        <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span><span class="d-pred">🐸 청개구리</span>
       </button>
       <button type="button" class="dur-btn" data-duration="300" aria-pressed="false">
-        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span>
+        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span><span class="d-pred">🐝 말벌</span>
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
@@ -549,6 +670,29 @@
       <button type="button" id="resumeBtn" class="primary-btn">▶ 계속하기</button>
       <button type="button" id="pauseRestartBtn" class="ghost-btn">🏠 처음으로</button>
     </div>
+  </div>
+</div>
+
+<!-- 도움말 모달 (v0.8.1) -->
+<div id="helpOverlay" class="overlay hidden">
+  <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-head">
+      <h2 id="helpTitle">? 도움말</h2>
+      <span class="help-sub">Ant Rush Pi · v0.8.1</span>
+    </div>
+    <ul class="help-list">
+      <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI 개미(검정). 3분·5분 중 골라 즐겨요.</span></li>
+      <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발(FIFO) · 개미가 나눠 운반해요. 깃발이 없으면 잠시 대기하고 타이머는 계속 가요.</span></li>
+      <li><span class="help-ico">✨</span><span><b>300점마다 양쪽 자동 투입!</b> 3분: 300점 일+1·병+1 → 600점 일+1 / 5분: 300 → 600 → 900점 일+1·병+1.</span></li>
+      <li><span class="help-ico">🐸</span><span><b>중반 사냥꾼!</b> <b>3분 청개구리</b>(1:00~2:00 · 2마리 · 최대 4마리)와 <b>5분 말벌</b>(1:30~3:30 · 3마리 · 최대 6마리)이 내·AI 개미를 가리지 않고 노려요. 1.5초 예고 뒤 <b>챡! / 콕!</b> 사냥!</span></li>
+      <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 잠시 사라졌다가 10초 뒤 자기 여왕집에서 ✨부활! 부활권이 적용된 판은 내 개미만 5초 (AI는 항상 10초).</span></li>
+      <li><span class="help-ico">📅</span><span><b>SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장 지급. 3분 1장 / 5분 2장 · 2판에 1번 자동 적용, 안 쓴 권은 다음 9시에 소멸.</span></li>
+      <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져 마지막엔 +30%.</span></li>
+      <li><span class="help-ico">⚡</span><span><b>Rise Up! 자동 발동</b> — 100점(5분 200점) 이상 뒤지면 내 개미 ×1.75 가속, 30점 이내면 자동 종료.</span></li>
+      <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b> 홀수 판(1·3·5…)만, 짝수 판은 대기 없이 바로 이어져요.</span></li>
+      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·청개구리·말벌 모두 멈춰요.</span></li>
+    </ul>
+    <button type="button" id="helpCloseBtn" class="primary-btn">닫기</button>
   </div>
 </div>
 
@@ -629,6 +773,42 @@
     ANTHILL_CLEAR: 104
   };
   const MAX_FLAGS = 3;
+
+  // v0.8.1: 중반 사냥꾼 랜덤 이벤트 — 3분은 🐸 배고픈 청개구리 · 5분은 🐝 날쌘 말벌
+  //   초반 워밍업·종반 스퍼트 보호를 위해 중반 창(windowStart~windowEnd)에만 등장하며,
+  //   내·AI 개미를 가리지 않고 노린다. 먹힌 개미는 잠시 사라졌다가 자기 여왕집에서 부활
+  //   (기본 10초 · 5초 부활권이 적용된 판의 내 개미만 5초 · AI는 항상 10초).
+  const PREDATORS = {
+    180: {
+      kind: "frog", label: "청개구리", emoji: "🐸",
+      windowStart: 60, windowEnd: 120, times: [70, 98], jitter: 4, count: 2, maxEaten: 4, maxPerFrog: 2, spacing: 12,
+      toast: "🐸 챡! 개구리가 개미를 꿀꺽!",
+      phases: { enter: 0.30, telegraph: 1.5, snap: 0.24, gulp: 0.70, leave: 0.45 },
+      respawnDefault: 10, respawnFast: 5
+    },
+    300: {
+      kind: "wasp", label: "말벌", emoji: "🐝",
+      windowStart: 90, windowEnd: 210, times: [102, 148, 194], jitter: 4, count: 3, maxEaten: 6, maxPerFrog: 2, spacing: 18,
+      toast: "🐝 콕! 말벌이 개미를 쏘았어요!",
+      phases: { flyin: 0.75, telegraph: 1.5, dart: 0.26, hover: 0.55, flyout: 0.65 },
+      respawnDefault: 10, respawnFast: 5
+    }
+  };
+  // v0.8.1: SEP 26 일일 출석 체크(매일 09:00 현지 시각 리셋 · 5초 부활권 10장 · 2판에 1번 자동 적용)
+  const CHECKIN = {
+    RESET_HOUR: 9,
+    DAILY_TICKETS: 10,
+    TICKET_USE: { 180: 1, 300: 2 },
+    REWARD_LABEL: "🐸🐝 5초 부활권"
+  };
+  const LS_KEYS = {
+    matchCount: "antWars.matchCount",
+    ticketDay: "antWars.ticketDay",
+    ticketCount: "antWars.ticketCount",
+    ticketResolved: "antWars.ticketResolved",
+    checkinDay: "antWars.checkinDay",
+    checkinStreak: "antWars.checkinStreak"
+  };
 
   // 템포는 normal 하나로 고정 (playerMul 1.00 · aiBase 0.98) · v0.5에서 기본 이동 속도를 15~20% 낮춤
   const SPEED = { playerMul: 1.00, aiBase: 0.98 };
@@ -720,6 +900,17 @@
   const resNewRecord = $("resNewRecord");
   const retryBtn = $("retryBtn");
   const resultTimeBtn = $("resultTimeBtn");
+  // v0.8.1 refs
+  const hudStatusEl = $("hudStatus");
+  const playerRespawnEl = $("playerRespawn");
+  const aiRespawnEl = $("aiRespawn");
+  const ticketPillEl = $("ticketPill");
+  const checkinCard = $("checkinCard");
+  const checkinStatusEl = $("checkinStatus");
+  const checkinMetaEl = $("checkinMeta");
+  const helpBtn = $("helpBtn");
+  const helpOverlay = $("helpOverlay");
+  const helpCloseBtn = $("helpCloseBtn");
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
@@ -739,6 +930,29 @@
     adLeft: 0,            // 매판 종료 모의 광고 남은 시간
     adDone: false,
     adPending: null,      // v0.8: 광고 끝난 뒤 자동으로 실행할 동작 ("restart" | "home")
+    // v0.8.1: 누적 완료 판 수(홀수 판 뒤 광고 · 짝수 인덱스 판 시작 시 부활권 자동 적용) · SEP 26 출석 체크
+    matchCount: 0,
+    tickets: 0,
+    ticketDay: "",
+    ticketResolvedKey: "",
+    checkinDay: "",
+    checkinStreak: 0,
+    ticketEligible: false,
+    ticketApplied: false,
+    ticketCost: 1,
+    playerRespawnSec: 10,
+    aiRespawnSec: 10,
+    predators: [],
+    predatorCfg: null,
+    predatorSchedule: [],
+    predatorSpawnIdx: 0,
+    predatorSeq: 0,
+    predatorEatenTotal: 0,
+    predatorLog: freshPredatorLog(),
+    respawning: [],
+    nowOverride: null,
+    dailyTimer: 0,
+    aiWorkerSeq: 0,
     speedStepIdx: 0,      // v0.8: 1분 단위 속도 단계 (0 = 100%)
     lastSpeedToast: "",
     milestoneIdx: 0,
@@ -767,8 +981,13 @@
     return {
       deliveries: 0, bites: 0, drops: 0, knockdowns: 0, autoSpawns: 0,
       spawned: { tomato: 0, strawberry: 0, pear: 0, apple: 0, melon: 0, watermelon: 0 },
-      byType: { tomato: 0, strawberry: 0, pear: 0, apple: 0, melon: 0, watermelon: 0 }
+      byType: { tomato: 0, strawberry: 0, pear: 0, apple: 0, melon: 0, watermelon: 0 },
+      predatorEaten: 0
     };
+  }
+
+  function freshPredatorLog() {
+    return { spawns: [], eats: [], respawns: [], phases: [] };
   }
 
   let ants = [];
@@ -830,6 +1049,421 @@
       if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
     }
     g.closePath(); g.fill();
+  }
+
+  /* ───────────────────────── v0.8.1: Daily check-in & tickets (SEP 26) ─────────────────────────
+     매일 현지 시각 09:00 리셋: dayKey = (now - 9h)의 날짜.
+     08:59는 전날 주기에 속하고 09:00부터 새 주기(미사용 부활권은 0장으로 소멸·이월 없음). */
+  function nowMs() { return state.nowOverride != null ? state.nowOverride : Date.now(); }
+  function shiftedDate(ms) { return new Date(ms - CHECKIN.RESET_HOUR * 3600 * 1000); }
+  function dayKeyFromDate(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function dayKeyOf(ms) { return dayKeyFromDate(shiftedDate(ms)); }
+  function yesterdayKeyOf(ms) {
+    const d = shiftedDate(ms);
+    return dayKeyFromDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+  }
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, val) { try { localStorage.setItem(key, String(val)); } catch (e) {} }
+  function loadProgress() {
+    state.matchCount = Math.max(0, parseInt(lsGet(LS_KEYS.matchCount) || "0", 10) || 0);
+    state.ticketDay = lsGet(LS_KEYS.ticketDay) || "";
+    state.tickets = Math.max(0, parseInt(lsGet(LS_KEYS.ticketCount) || "0", 10) || 0);
+    state.ticketResolvedKey = lsGet(LS_KEYS.ticketResolved) || "";
+    state.checkinDay = lsGet(LS_KEYS.checkinDay) || "";
+    state.checkinStreak = Math.max(0, parseInt(lsGet(LS_KEYS.checkinStreak) || "0", 10) || 0);
+  }
+  function saveMatchCount() { lsSet(LS_KEYS.matchCount, state.matchCount); }
+  function saveTickets() { lsSet(LS_KEYS.ticketDay, state.ticketDay); lsSet(LS_KEYS.ticketCount, state.tickets); }
+  function saveCheckin() { lsSet(LS_KEYS.checkinDay, state.checkinDay); lsSet(LS_KEYS.checkinStreak, state.checkinStreak); }
+  function claimedToday() { return state.checkinDay === dayKeyOf(nowMs()); }
+  function effectiveStreak() {
+    const now = nowMs(), today = dayKeyOf(now);
+    if (state.checkinDay === today || state.checkinDay === yesterdayKeyOf(now)) return state.checkinStreak;
+    return 0;
+  }
+  // 09:00 경계를 넘으면 이전 주기의 미사용 부활권은 0장으로 소멸
+  function refreshDaily() {
+    const today = dayKeyOf(nowMs());
+    let changed = false;
+    if (state.ticketDay !== today) {
+      state.ticketDay = today;
+      state.tickets = 0;
+      saveTickets();
+      changed = true;
+    }
+    syncCheckinUI();
+    return changed;
+  }
+  function syncCheckinUI() {
+    if (!checkinCard) return;
+    const today = dayKeyOf(nowMs());
+    const claimed = state.checkinDay === today;
+    checkinCard.classList.toggle("done", claimed);
+    const status = claimed ? ("잔여 " + state.tickets + "장") : ("미출석 · 탭해서 " + CHECKIN.DAILY_TICKETS + "장 받기");
+    if (checkinStatusEl.textContent !== status) checkinStatusEl.textContent = status;
+    const meta = "오전 9시 리셋<br>연속 " + effectiveStreak() + "일";
+    if (checkinMetaEl.innerHTML !== meta) checkinMetaEl.innerHTML = meta;
+    checkinCard.setAttribute("aria-label", "SEP 26 출석 체크 · " + status + " · 오전 9시 리셋 · 연속 " + effectiveStreak() + "일");
+  }
+  function doClaimCheckin() {
+    refreshDaily();
+    const now = nowMs(), today = dayKeyOf(now);
+    if (state.checkinDay === today) {
+      toast("📅 오늘은 이미 출석했어요 · 오전 9시에 다시 열려요");
+      return false;
+    }
+    if (state.checkinDay === yesterdayKeyOf(now)) state.checkinStreak = state.checkinStreak + 1;
+    else state.checkinStreak = 1;
+    state.checkinDay = today;
+    state.tickets = CHECKIN.DAILY_TICKETS;
+    saveTickets(); saveCheckin();
+    syncCheckinUI();
+    toast("📅 출석 체크 완료! 🐸🐝 5초 부활권 " + CHECKIN.DAILY_TICKETS + "장 지급!");
+    return true;
+  }
+  // 2판에 1번(1·3·5·7판…) 자동 적용 — 3분 1장 · 5분 2장.
+  // 같은 판을 중단 후 다시 시작하면 중복 소모하지 않고, 더 긴 시간(3분→5분)으로 바꿨을 때만 차액을 차감한다.
+  function resolveMatchTickets() {
+    refreshDaily();
+    const matchNo = state.matchCount + 1; // 1-based 예정 판 번호
+    const dur = state.selectedDuration;
+    const ticketCost = CHECKIN.TICKET_USE[dur] || 1;
+    const eligible = (matchNo % 2) === 1;
+    state.ticketEligible = eligible;
+    state.ticketCost = ticketCost;
+    state.aiRespawnSec = 10;
+    const parts = state.ticketResolvedKey ? String(state.ticketResolvedKey).split(":") : [];
+    const prevMatch = parseInt(parts[0] || "-1", 10);
+    const prevDay = parts[1] || "";
+    const prevCost = parseInt(parts[2] || "0", 10) || 0;
+    if (eligible && prevMatch === matchNo && prevDay === state.ticketDay) {
+      // 이미 이 판에 부활권이 적용됨 — 기존 소모분 유지, 더 비싼 시간으로 바꿀 때만 차액 차감
+      const diff = ticketCost - prevCost;
+      if (diff > 0) {
+        if (state.tickets >= diff) {
+          state.tickets -= diff;
+          state.ticketResolvedKey = matchNo + ":" + state.ticketDay + ":" + ticketCost;
+          lsSet(LS_KEYS.ticketResolved, state.ticketResolvedKey);
+          saveTickets();
+        }
+      } else if (diff < 0) {
+        state.ticketResolvedKey = matchNo + ":" + state.ticketDay + ":" + ticketCost;
+        lsSet(LS_KEYS.ticketResolved, state.ticketResolvedKey);
+      }
+      state.ticketApplied = true;
+      state.playerRespawnSec = 5;
+      syncCheckinUI();
+      return true;
+    }
+    if (eligible && state.tickets >= ticketCost) {
+      state.tickets -= ticketCost;
+      state.ticketApplied = true;
+      state.playerRespawnSec = 5;
+      state.ticketResolvedKey = matchNo + ":" + state.ticketDay + ":" + ticketCost;
+      lsSet(LS_KEYS.ticketResolved, state.ticketResolvedKey);
+      saveTickets();
+    } else {
+      state.ticketApplied = false;
+      state.playerRespawnSec = 10;
+    }
+    syncCheckinUI();
+    return state.ticketApplied;
+  }
+  function ticketNoticeText() {
+    const emoji = predCfgNow().emoji;
+    return state.ticketApplied ? (emoji + " 부활권 자동 적용 판 (5초)") : (emoji + " 부활권 미적용 판 (10초)");
+  }
+  function syncTicketHud() {
+    if (!ticketPillEl) return;
+    const show = state.phase === "playing" || state.phase === "paused";
+    ticketPillEl.classList.toggle("hidden", !show);
+    if (show) {
+      const txt = ticketNoticeText();
+      if (ticketPillEl.textContent !== txt) ticketPillEl.textContent = txt;
+      ticketPillEl.classList.toggle("on", !!state.ticketApplied);
+    }
+  }
+  function openHelp() {
+    if (!helpOverlay) return;
+    helpOverlay.classList.remove("hidden");
+  }
+  function closeHelp() {
+    if (!helpOverlay) return;
+    helpOverlay.classList.add("hidden");
+  }
+
+  /* ───────────────────────── v0.8.1: Mid-game garden predators (frog / wasp) ───────────────────────── */
+  function predatorCfgForDuration(sec) { return PREDATORS[Number(sec)] || PREDATORS[180]; }
+  function predCfgNow() {
+    if (state.predatorCfg) return state.predatorCfg;
+    return predatorCfgForDuration(state.selectedDuration);
+  }
+  function buildPredatorSchedule(cfg) {
+    const list = [];
+    for (let i = 0; i < cfg.times.length; i++) {
+      let t = cfg.times[i] + Math.random() * cfg.jitter;
+      t = Math.min(t, cfg.windowEnd - 6);
+      list.push(+t.toFixed(2));
+    }
+    return list;
+  }
+  function resetPredatorState() {
+    const cfg = predatorCfgForDuration(state.selectedDuration);
+    state.predatorCfg = cfg;
+    state.predatorSchedule = buildPredatorSchedule(cfg);
+    state.predatorSpawnIdx = 0;
+    state.predatorSeq = 0;
+    state.predatorEatenTotal = 0;
+    state.predatorLog = freshPredatorLog();
+    state.predators.length = 0;
+    state.respawning.length = 0;
+  }
+  function predLogPhase(f, phase) {
+    f.phase = phase; f.t = 0;
+    state.predatorLog.phases.push({ t: +state.elapsed.toFixed(3), id: f.id, kind: f.kind, phase: phase });
+    if (phase === "telegraph") { f.targetId = null; f.hit = false; }
+  }
+  function getAntById(id) {
+    for (let i = 0; i < ants.length; i++) if (ants[i].id === id) return ants[i];
+    return null;
+  }
+  // 내·AI 가리지 않고 가장 가까운 활동 중 개미 1마리 (부활 대기 중인 개미는 활동 중이 아니므로 제외)
+  function pickPredatorTarget(f) {
+    if (!ants.length) return null;
+    const ox = f.kind === "frog" ? f.x + f.dir * 12 : f.x;
+    const oy = f.kind === "frog" ? f.y - 4 : f.y;
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < ants.length; i++) {
+      const a = ants[i];
+      const d = dist2(ox, oy, a.x, a.y);
+      if (d < bestD) { bestD = d; best = a; }
+    }
+    return best;
+  }
+  function waspHoverPos(f, ant) {
+    const bh = bandHeight();
+    const hx = clamp(ant.x - f.dir * 34, 34, state.vw - 34);
+    const hy = clamp(ant.y - 46, bh + 28, state.vh - bh - 30);
+    return { x: hx, y: hy };
+  }
+  function spawnPredator() {
+    const cfg = predCfgNow();
+    const w = state.vw, h = state.vh, bh = bandHeight();
+    const idx = state.predatorSpawnIdx;
+    const gMinY = bh + 30, gMaxY = h - bh - 30; // 위·아래 지하 개미집과 겹치지 않는 정원 그라운드
+    let entrance, x, y, dir, homeX, homeY, restX, restY;
+    if (cfg.kind === "frog") {
+      const side = idx % 2 === 0 ? "left" : "right";
+      entrance = side;
+      dir = side === "left" ? 1 : -1;
+      restX = side === "left" ? 20 : w - 20;
+      restY = clamp(h * (0.42 + Math.random() * 0.16), gMinY + 40, gMaxY - 40);
+      homeX = side === "left" ? -24 : w + 24;
+      homeY = restY;
+      x = homeX; y = restY;
+    } else {
+      entrance = idx % 3 === 0 ? "left" : (idx % 3 === 1 ? "right" : "top");
+      if (entrance === "left") { x = 18; y = clamp(h * (0.35 + Math.random() * 0.25), gMinY + 30, gMaxY - 30); dir = 1; }
+      else if (entrance === "right") { x = w - 18; y = clamp(h * (0.35 + Math.random() * 0.25), gMinY + 30, gMaxY - 30); dir = -1; }
+      else { x = w * (0.42 + Math.random() * 0.16); y = gMinY + 4; dir = 1; }
+      homeX = x; homeY = y; restX = x; restY = y;
+    }
+    const f = {
+      id: state.predatorSeq++, kind: cfg.kind, entrance: entrance, dir: dir,
+      x: x, y: y, homeX: homeX, homeY: homeY, restX: restX, restY: restY,
+      hoverX: x, hoverY: y, fromX: x, fromY: y,
+      phase: cfg.kind === "wasp" ? "flyin" : "enter", t: 0,
+      eaten: 0, targetId: null, aimX: x, aimY: y, hit: false, paused: false,
+      bob: Math.random() * 6.28, look: dir
+    };
+    state.predators.push(f);
+    state.predatorLog.spawns.push({ t: +state.elapsed.toFixed(2), kind: cfg.kind, id: f.id, entrance: entrance, x: Math.round(x), y: Math.round(y) });
+    state.predatorLog.phases.push({ t: +state.elapsed.toFixed(3), id: f.id, kind: cfg.kind, phase: f.phase });
+    if (!state.simSilent) addRing(x, y, cfg.kind === "wasp" ? "#FFD76E" : "#BFE37A");
+    return f;
+  }
+  function eliminateAntByPredator(pred, ant) {
+    const idx = ants.indexOf(ant);
+    if (idx < 0) return;
+    ants.splice(idx, 1);
+    const cfg = predCfgNow();
+    const fast = ant.side === "player" && state.ticketApplied;
+    const sec = fast ? cfg.respawnFast : cfg.respawnDefault; // AI는 항상 10초
+    state.respawning.push({
+      side: ant.side, role: ant.role, tLeft: sec, total: sec, originId: ant.id,
+      aiSlot: ant.aiSlot, aiContester: !!ant.aiContester
+    });
+    pred.eaten++;
+    state.predatorEatenTotal++;
+    state.stats.predatorEaten++;
+    state.predatorLog.eats.push({
+      t: +state.elapsed.toFixed(2), kind: pred.kind, predatorId: pred.id,
+      side: ant.side, role: ant.role, antId: ant.id, respawnSec: sec
+    });
+    if (!state.simSilent) {
+      toast(cfg.toast);
+      if (pred.kind === "frog") addFloater("챡!", pred.x + pred.dir * 30, pred.y - 22, "#B23A52", 0.8, 14);
+      else addFloater("콕!", ant.x, ant.y - 16, "#8A5A06", 0.8, 14);
+      addBurst(ant.x, ant.y, 6, pred.kind === "frog" ? "#FFD3DD" : "#FFE28A");
+    }
+    syncBadges();
+  }
+  function updatePredators(dt) {
+    if (state.phase !== "playing") return;
+    const cfg = predCfgNow();
+    const ph = cfg.phases;
+    const canAct = state.foraging && ants.length > 0;
+    // 1) 예정된 사냥꾼 등장 — 중반 창 안에서, 활동 중인 개미가 있을 때만 (0깃발 대기 중에는 보류)
+    while (state.predatorSpawnIdx < state.predatorSchedule.length
+           && state.elapsed >= state.predatorSchedule[state.predatorSpawnIdx]) {
+      if (state.elapsed > cfg.windowEnd) { state.predatorSpawnIdx++; continue; }
+      if (state.predatorEatenTotal >= cfg.maxEaten) { state.predatorSpawnIdx++; continue; }
+      if (!canAct) break;
+      spawnPredator();
+      const justIdx = state.predatorSpawnIdx;
+      state.predatorSpawnIdx++;
+      // 0깃발 대기로 놓쳤다가 뒤늦게 등장한 경우: 남은 예정 등장을 최소 간격 뒤로 밀어 한꺼번에 나오지 않게
+      if (state.elapsed > state.predatorSchedule[justIdx] + 0.5) {
+        for (let j = state.predatorSpawnIdx; j < state.predatorSchedule.length; j++) {
+          state.predatorSchedule[j] = Math.max(state.predatorSchedule[j], state.elapsed + cfg.spacing * (j - justIdx));
+        }
+        break;
+      }
+    }
+    // 2) 활동 중인 사냥꾼 갱신
+    for (let i = state.predators.length - 1; i >= 0; i--) {
+      const f = state.predators[i];
+      const hunting = (f.phase === "telegraph" || f.phase === "snap" || f.phase === "dart" || f.phase === "gulp" || f.phase === "hover");
+      if (hunting && !canAct) { f.paused = true; continue; } // 0깃발 대기: 예고·타이머 정지
+      f.paused = false;
+      f.t += dt;
+      if (f.kind === "frog") {
+        if (f.phase === "enter") {
+          const p = clamp(f.t / ph.enter, 0, 1), e = 1 - Math.pow(1 - p, 2);
+          f.x = f.homeX + (f.restX - f.homeX) * e;
+          f.y = f.restY - Math.sin(p * Math.PI) * 10;
+          if (f.t >= ph.enter) { f.x = f.restX; f.y = f.restY; predLogPhase(f, "telegraph"); }
+        } else if (f.phase === "telegraph") {
+          const tgt = pickPredatorTarget(f);
+          f.targetId = tgt ? tgt.id : null;
+          if (state.predatorEatenTotal >= cfg.maxEaten || f.eaten >= cfg.maxPerFrog) predLogPhase(f, "leave");
+          else if (tgt && f.t >= ph.telegraph) {
+            f.aimX = tgt.x; f.aimY = tgt.y; f.hit = false;
+            predLogPhase(f, "snap");
+          }
+        } else if (f.phase === "snap") {
+          const tgt = getAntById(f.targetId);
+          if (tgt) { f.aimX = tgt.x; f.aimY = tgt.y; }
+          if (!f.hit && f.t >= 0.10) {
+            f.hit = true;
+            const t2 = getAntById(f.targetId);
+            if (t2 && f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
+          }
+          if (f.t >= ph.snap) predLogPhase(f, "gulp");
+        } else if (f.phase === "gulp") {
+          if (f.t >= ph.gulp) {
+            const canAgain = f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten && canAct && pickPredatorTarget(f);
+            if (canAgain) { predLogPhase(f, "telegraph"); }
+            else predLogPhase(f, "leave");
+          }
+        } else if (f.phase === "leave") {
+          const p = clamp(f.t / ph.leave, 0, 1), e = p * p;
+          f.x = f.restX + (f.homeX - f.restX) * e;
+          f.y = f.restY - Math.sin(p * Math.PI) * 8;
+          if (f.t >= ph.leave) { state.predators.splice(i, 1); predLogPhase(f, "gone"); }
+        }
+      } else {
+        if (f.phase === "flyin") {
+          const tgt = pickPredatorTarget(f);
+          if (tgt) { const hh = waspHoverPos(f, tgt); f.hoverX = hh.x; f.hoverY = hh.y; }
+          const p = clamp(f.t / ph.flyin, 0, 1), e = 1 - Math.pow(1 - p, 2);
+          f.x = f.homeX + (f.hoverX - f.homeX) * e;
+          f.y = f.homeY + (f.hoverY - f.homeY) * e - Math.sin(p * Math.PI) * 8;
+          if (f.t >= ph.flyin) { f.x = f.hoverX; f.y = f.hoverY; predLogPhase(f, "telegraph"); }
+        } else if (f.phase === "telegraph") {
+          const tgt = pickPredatorTarget(f);
+          f.targetId = tgt ? tgt.id : null;
+          if (tgt) {
+            const hh = waspHoverPos(f, tgt);
+            const k = Math.min(1, dt * 6.5);
+            f.hoverX = hh.x; f.hoverY = hh.y;
+            f.x += (f.hoverX - f.x) * k;
+            f.y += (f.hoverY - f.y) * k;
+          }
+          if (state.predatorEatenTotal >= cfg.maxEaten || f.eaten >= cfg.maxPerFrog) predLogPhase(f, "flyout");
+          else if (tgt && f.t >= ph.telegraph) {
+            f.fromX = f.x; f.fromY = f.y; f.aimX = tgt.x; f.aimY = tgt.y; f.hit = false;
+            predLogPhase(f, "dart");
+          }
+        } else if (f.phase === "dart") {
+          const tgt = getAntById(f.targetId);
+          if (tgt && !f.hit) { f.aimX = tgt.x; f.aimY = tgt.y; }
+          const p = clamp(f.t / 0.14, 0, 1), e = p * p;
+          f.x = f.fromX + (f.aimX - f.fromX) * e;
+          f.y = f.fromY + (f.aimY - f.fromY) * e;
+          if (!f.hit && f.t >= 0.13) {
+            f.hit = true;
+            const t2 = getAntById(f.targetId);
+            if (t2 && f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
+          }
+          if (f.t >= ph.dart) predLogPhase(f, "hover");
+        } else if (f.phase === "hover") {
+          const bh = bandHeight();
+          const bx = f.aimX, by = clamp(f.aimY - 26, bh + 26, state.vh - bh - 26);
+          const k = Math.min(1, dt * 5);
+          f.x += (bx - f.x) * k; f.y += (by - f.y) * k;
+          if (f.t >= ph.hover) {
+            const canAgain = f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten && canAct && pickPredatorTarget(f);
+            if (canAgain) predLogPhase(f, "telegraph");
+            else predLogPhase(f, "flyout");
+          }
+        } else if (f.phase === "flyout") {
+          const p = clamp(f.t / ph.flyout, 0, 1);
+          const k = Math.min(1, dt * 4 + p * 3);
+          f.x += (f.homeX - f.x) * k;
+          f.y += (f.homeY - f.y) * k;
+          if (f.t >= ph.flyout) { state.predators.splice(i, 1); predLogPhase(f, "gone"); }
+        }
+      }
+      // 바라보는 방향 (가장 가까운 대상 쪽)
+      const tgtNow = getAntById(f.targetId);
+      if (tgtNow) f.look = (f.kind === "frog") ? f.dir : (tgtNow.x < f.x ? -1 : 1);
+      else if (f.kind === "wasp") f.look = f.dir;
+    }
+  }
+  function updateRespawns(dt) {
+    for (let i = state.respawning.length - 1; i >= 0; i--) {
+      const r = state.respawning[i];
+      r.tLeft -= dt;
+      if (r.tLeft > 0) continue;
+      state.respawning.splice(i, 1);
+      const keep = (r.side === "ai" && r.role === "worker") ? { aiSlot: r.aiSlot, aiContester: r.aiContester } : null;
+      const a = spawnAnt(r.side, r.role, true, keep);
+      state.predatorLog.respawns.push({
+        t: +state.elapsed.toFixed(2), side: r.side, role: r.role,
+        prevAntId: r.originId, newAntId: a.id, waitedSec: +(r.total - r.tLeft).toFixed(2)
+      });
+      const home = r.side === "player" ? state.hillsP[0] : state.hillsA[0];
+      if (!state.simSilent && home) {
+        addFloater("✨ 부활!", home.x, home.y + (r.side === "player" ? -30 : 30), r.side === "player" ? "#4A3B24" : "#15151A", 1.1, 13);
+        addRing(home.x, home.y, r.side === "player" ? "#FFFFFF" : "#2E2E33");
+        for (let k = 0; k < 4; k++) addSparkle(home.x + rand(-14, 14), home.y + rand(-10, 10));
+      }
+      syncBadges();
+    }
+  }
+  function respawnInfo(side) {
+    let n = 0, minT = Infinity;
+    for (let i = 0; i < state.respawning.length; i++) {
+      const r = state.respawning[i];
+      if (r.side !== side) continue;
+      n++;
+      if (r.tLeft < minT) minT = r.tLeft;
+    }
+    if (!n) return null;
+    return { count: n, sec: Math.max(1, Math.ceil(minT - 1e-6)) };
   }
 
   /* ───────────────────────── Fruit helpers ───────────────────────── */
@@ -1246,17 +1880,27 @@
     }
   }
 
-  function spawnAnt(side, role, animate) {
+  function spawnAnt(side, role, animate, keepSlot) {
     const hills = side === "player" ? state.hillsP : state.hillsA;
     const idx = (state.spawnCount[side]++) % hills.length;
     const home = hills[idx];
     const dir = side === "player" ? -1 : 1;
+    // v0.8.1: 사냥으로 잠시 빠졌다 부활한 AI 일개미는 원래 교대 슬롯을 그대로 이어받아 50/50 유지
+    let aiSlot = -1, aiContester = false;
+    if (side === "ai" && role === "worker") {
+      if (keepSlot && keepSlot.aiSlot != null) {
+        aiSlot = keepSlot.aiSlot; aiContester = !!keepSlot.aiContester;
+      } else {
+        aiSlot = state.aiWorkerSeq++;
+        aiContester = (aiSlot % 2) === 0;
+      }
+    }
     const a = {
       id: state.nextId++,
       side: side, role: role,
       homeHill: idx,
-      aiSlot: (side === "ai" && role === "worker") ? countAnts("ai", "worker") : -1,
-      aiContester: false,
+      aiSlot: aiSlot,
+      aiContester: aiContester,
       x: home.x + (Math.random() - 0.5) * 18,
       y: home.y + dir * (12 + Math.random() * 6),
       vx: 0, vy: 0,
@@ -1271,7 +1915,7 @@
       idleT: 0,
       targetHill: null
     };
-    if (a.aiSlot >= 0) a.aiContester = (a.aiSlot % 2) === 0; // v0.6: ~50% of AI workers contest player flags, ~50% disperse
+    if (a.aiSlot >= 0) a.aiContester = keepSlot && keepSlot.aiSlot != null ? !!keepSlot.aiContester : ((a.aiSlot % 2) === 0); // v0.6: ~50% of AI workers contest player flags, ~50% disperse
     ants.push(a);
     if (animate && !state.simSilent) {
       addRing(home.x, home.y + dir * 8, side === "player" ? "#FFFFFF" : "#2E2E33");
@@ -1291,6 +1935,9 @@
     state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
+    state.aiWorkerSeq = 0;
+    state.playerRespawnSec = 10; state.aiRespawnSec = 10;
+    resetPredatorState();
     resetNest(state.hillsP[0], 3);
     resetNest(state.hillsA[0], 2);
     const hc = hillCfg();
@@ -1308,11 +1955,12 @@
       if (i === 0) { a.carried = 5; a.carriedType = "tomato"; }
     }
     adOverlay.classList.add("hidden");
+    refreshDaily();
     syncHud();
     syncBadges();
   }
 
-  function startGame(isRestart) {
+  function startGame(isRestart, preserveTicket) {
     layoutHills();
     state.phase = "playing";
     state.elapsed = 0;
@@ -1339,6 +1987,10 @@
     state.best = { key: null, value: 0, prev: 0, isNew: false };
     ants.length = 0; foods.length = 0; particles.length = 0; floaters.length = 0;
 
+    // v0.8.1: 중반 사냥꾼 스케쥴(청개구리/말벌) 초기화 · AI 교대 슬롯 초기화
+    state.aiWorkerSeq = 0;
+    resetPredatorState();
+
     spawnInitialFoods(hc);
     // v0.6: 1:1 start — identical worker count for both teams (3분 4/4 · 5분 5/5), no AI head-start
     const startW = startWorkerCount();
@@ -1346,6 +1998,9 @@
       spawnAnt("player", "worker", false);
       spawnAnt("ai", "worker", false);
     }
+    // v0.8.1: 2판에 1번 부활권 자동 적용 (중단 후 재시작이면 이미 소모한 판은 다시 차감하지 않음)
+    if (!preserveTicket) resolveMatchTickets();
+    else { refreshDaily(); syncCheckinUI(); }
 
     startModal.classList.add("hidden");
     resultModal.classList.add("hidden");
@@ -1356,8 +2011,8 @@
     syncDurationUI();
     syncHud();
     syncBadges();
-    const dur = durationInfo(state.selectedDuration);
-    toast(isRestart ? "🔄 처음부터 다시 시작!" : "🐜 " + dur.label + " 대결 시작!");
+    const notice = ticketNoticeText();
+    toast(state.ticketApplied ? (notice + " · 잔여 " + state.tickets + "장") : notice);
   }
 
   function endGame() {
@@ -1369,11 +2024,17 @@
     state.adDone = false;
     state.adPending = null;
     state.foraging = false;
+    // v0.8.1: 완료 판 수 누적 — 홀수 판 뒤 광고 1회 · 짝수 번째 판들은 광고 생략
+    state.matchCount += 1;
+    saveMatchCount();
+    state.predators.length = 0;
+    state.respawning.length = 0;
     toastEl.classList.remove("show");
     adOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
     waitPrompt.classList.add("hidden");
     showResultModal();
+    refreshDaily();
     syncHud();
     syncBadges();
   }
@@ -1392,6 +2053,7 @@
     pauseBtn.textContent = "⏸";
     pauseBtn.setAttribute("aria-label", "일시정지");
     setupIdleScene();
+    refreshDaily();
     syncHud();
     syncBadges();
   }
@@ -1787,6 +2449,8 @@
       for (let i = 0; i < ants.length; i++) updateAntIdle(ants[i], dt);
     }
 
+    updatePredators(dt); // v0.8.1: 중반 사냥꾼(3분 청개구리·5분 말벌) — 0깃발 대기/일시정지에는 정지
+    updateRespawns(dt);  // 사냥 당한 개미 부활 타이머 (수동 일시정지는 updateGame 자체가 멈춤)
     checkMilestones();
     updateNests(dt);
     updateParticles(dt);
@@ -2036,11 +2700,21 @@
     handleCanvasTap(e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
+  function runResultAction(action) {
+    if (action === "restart") startGame(true);
+    else if (action === "home") backToTimeSelect();
+  }
+
   /* v0.8: 매판 종료 모의 광고 (추후 Pi Ad Network 연동 자리)
-     결과 창에서 다시 하기·처음으로를 누르면 광고가 자동으로 3초 재생된 뒤 선택한 화면으로 자동 이동한다. */
+     v0.8.1: 첫 판 뒤는 무조건, 이후 2판마다 1회만 — 누적 완료 판 수가 홀수(1·3·5…)일 때만 광고 재생,
+             짝수 번째 판(2·4·6…)은 대기 없이 즉시 이동한다. */
   function openEndAd(action) {
     if (state.phase !== "result" || !action) return;
     if (state.adLeft > 0 || state.adPending) return; // 광고 재생 중 중복 입력 무시
+    if (state.matchCount % 2 === 0) {
+      runResultAction(action); // 짝수 번째 판: 광고 생략 · 즉시 이동
+      return;
+    }
     state.adLeft = CFG.END_AD_TIME;
     state.adDone = false;
     state.adPending = action;
@@ -2073,8 +2747,7 @@
     const action = state.adPending;
     if (!action) return;
     closeEndAd();
-    if (action === "restart") startGame(true);
-    else if (action === "home") backToTimeSelect();
+    runResultAction(action);
   }
 
   function closeEndAd() {
@@ -2209,6 +2882,24 @@
     const aTxt = "일" + aW + " · 병" + aS;
     if (playerAntsEl.textContent !== pTxt) playerAntsEl.textContent = pTxt;
     if (aiAntsEl.textContent !== aTxt) aiAntsEl.textContent = aTxt;
+    // v0.8.1: 사냥 당해 부활 대기 중인 개미가 있으면 해당 팀 일·병 배지 옆에 🐸/🐝 1 · 5초 배지 표시
+    const pr = respawnInfo("player"), ar = respawnInfo("ai");
+    const emoji = predCfgNow().emoji;
+    if (pr) {
+      const txt = emoji + " " + pr.count + " · " + pr.sec + "초";
+      if (playerRespawnEl.textContent !== txt) playerRespawnEl.textContent = txt;
+      playerRespawnEl.classList.remove("hidden");
+    } else {
+      playerRespawnEl.classList.add("hidden");
+    }
+    if (ar) {
+      const txt = emoji + " " + ar.count + " · " + ar.sec + "초";
+      if (aiRespawnEl.textContent !== txt) aiRespawnEl.textContent = txt;
+      aiRespawnEl.classList.remove("hidden");
+    } else {
+      aiRespawnEl.classList.add("hidden");
+    }
+    hudStatusEl.classList.toggle("has-respawn", !!(pr || ar));
     const chasing = state.phase === "playing" && state.supportActive;
     risePillEl.classList.toggle("hidden", !chasing);
     // v0.8: 1분 단위 속도 배지 — 재생 중 속도가 100%보다 높을 때만 HUD 중앙에 표시
@@ -2219,6 +2910,7 @@
       const sTxt = "💨 " + speedPctText(ramp);
       if (speedPillEl.textContent !== sTxt) speedPillEl.textContent = sTxt;
     }
+    syncTicketHud();
     syncWaitPrompt();
   }
 
@@ -3151,6 +3843,224 @@
     }
   }
 
+  /* ───────────────────────── v0.8.1: Predator rendering (canvas-drawn, zero external assets) ───────────────────────── */
+  function drawTargetRing(g, x, y, t, seed, color, glow) {
+    g.save();
+    if (glow) {
+      const rg = g.createRadialGradient(x, y, 2, x, y, 24);
+      rg.addColorStop(0, glow);
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(x, y, 24, 0, Math.PI * 2); g.fill();
+    }
+    const rr = 16 + Math.sin(t * 7 + seed) * 1.6;
+    g.strokeStyle = color; g.lineWidth = 2;
+    g.setLineDash([4, 4]); g.lineDashOffset = t * 24;
+    g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    g.strokeStyle = "rgba(255,250,235,0.7)"; g.lineWidth = 1;
+    g.beginPath(); g.arc(x, y, rr + 2.5, 0, Math.PI * 2); g.stroke();
+    g.restore();
+  }
+
+  function drawFrogPredator(g, f, t) {
+    // 예고: 부드러운 분홍 점선 혀선 + 대상 링
+    if (f.phase === "telegraph") {
+      const tgt = getAntById(f.targetId);
+      if (tgt) {
+        const mx = f.x + f.dir * 12, my = f.y - 3;
+        g.save();
+        g.strokeStyle = "rgba(242,109,133,0.55)"; g.lineWidth = 2;
+        g.setLineDash([5, 5]); g.lineDashOffset = -t * 26;
+        g.beginPath(); g.moveTo(mx, my);
+        g.quadraticCurveTo((mx + tgt.x) / 2, Math.min(my, tgt.y) - 16, tgt.x, tgt.y);
+        g.stroke();
+        g.restore();
+        drawTargetRing(g, tgt.x, tgt.y, t, f.id, "rgba(230,90,120,0.8)", "rgba(255,150,170,0.25)");
+      }
+    }
+    // 혀 날리기: 핑크 혀가 대상까지 챡!
+    if (f.phase === "snap") {
+      const p = clamp(f.t / 0.10, 0, 1);
+      const mx = f.x + f.dir * 12, my = f.y - 2;
+      const tx = mx + (f.aimX - mx) * p, ty = my + (f.aimY - my) * p;
+      g.save();
+      g.lineCap = "round";
+      g.strokeStyle = "rgba(190,60,90,0.35)"; g.lineWidth = 8;
+      g.beginPath(); g.moveTo(mx, my); g.lineTo(tx, ty); g.stroke();
+      g.strokeStyle = "#F26D85"; g.lineWidth = 5.5;
+      g.beginPath(); g.moveTo(mx, my); g.lineTo(tx, ty); g.stroke();
+      g.strokeStyle = "#FFB1C0"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(mx, my - 1); g.lineTo(tx, ty - 1); g.stroke();
+      g.fillStyle = "#F26D85";
+      g.beginPath(); g.arc(tx, ty, 4.4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#FFC2CE";
+      g.beginPath(); g.arc(tx - 1, ty - 1, 1.5, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    const gulpP = f.phase === "gulp" ? clamp(f.t / 0.70, 0, 1) : 0;
+    const bulge = f.phase === "gulp" ? Math.sin(gulpP * Math.PI) : 0;
+    const blinkCyc = (t * 1.35 + f.id * 0.37) % 1;
+    let lid = 0;
+    if (f.phase === "gulp") lid = Math.max(0, Math.sin(Math.min(1, gulpP * 1.4) * Math.PI)) * 0.92;
+    else if (f.phase === "telegraph") lid = blinkCyc > 0.82 ? 0.9 * Math.min(1, (blinkCyc - 0.82) / 0.05) : 0;
+    g.save();
+    g.translate(f.x, f.y);
+    g.fillStyle = "rgba(42,54,24,0.22)";
+    g.beginPath(); g.ellipse(0, 15, 16, 4.6, 0, 0, Math.PI * 2); g.fill();
+    g.scale(f.dir, 1);
+    const bodyGrad = g.createLinearGradient(-14, -18, 12, 18);
+    bodyGrad.addColorStop(0, "#B6DE7A");
+    bodyGrad.addColorStop(0.45, "#7FB24E");
+    bodyGrad.addColorStop(1, "#4E8531");
+    g.fillStyle = bodyGrad;
+    g.strokeStyle = "#3A6726"; g.lineWidth = 1.4;
+    g.beginPath(); g.ellipse(0, 3, 16, 14 + bulge * 1.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // belly
+    g.fillStyle = "rgba(247,250,214,0.95)";
+    g.beginPath(); g.ellipse(4, 9 + bulge * 2, 9.5, 6.5 + bulge * 2.2, 0.1, 0, Math.PI * 2); g.fill();
+    if (bulge > 0.05) {
+      g.fillStyle = "rgba(255,255,255,0.55)";
+      g.beginPath(); g.ellipse(5, 8, 4.5, 3.2, 0, 0, Math.PI * 2); g.fill();
+    }
+    // back spots
+    g.fillStyle = "rgba(60,110,40,0.45)";
+    g.beginPath(); g.ellipse(-7, -4, 3.2, 2.2, 0.4, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(-2, 2, 2.2, 1.6, -0.3, 0, Math.PI * 2); g.fill();
+    // two cute eyes on top (blink playfully during telegraph, squint when gulping)
+    const eyes = [[-4, -11], [8, -11]];
+    for (let i = 0; i < eyes.length; i++) {
+      const ex = eyes[i][0], ey = eyes[i][1];
+      g.fillStyle = "#7FB24E"; g.strokeStyle = "#3A6726"; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(ex, ey, 6.4, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = "#FFFDF2";
+      g.beginPath(); g.arc(ex, ey - 0.4, 4.7, 0, Math.PI * 2); g.fill();
+      if (lid < 0.15) {
+        g.fillStyle = "#26361A";
+        g.beginPath(); g.arc(ex + 1.1, ey - 0.2, 2.3, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#FFFFFF";
+        g.beginPath(); g.arc(ex + 0.4, ey - 1.1, 0.85, 0, Math.PI * 2); g.fill();
+      } else {
+        g.save();
+        g.beginPath(); g.arc(ex, ey - 0.4, 4.7, 0, Math.PI * 2); g.clip();
+        g.fillStyle = "#6FA440";
+        g.fillRect(ex - 5, ey - 5.4, 10, 9.8 * lid);
+        g.strokeStyle = "#3A6726"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(ex - 4.7, ey - 0.4 - 4.7 + 9.4 * lid); g.lineTo(ex + 4.7, ey - 0.4 - 4.7 + 9.4 * lid); g.stroke();
+        g.restore();
+      }
+    }
+    // cheeks
+    g.fillStyle = "rgba(244,150,140,0.65)";
+    g.beginPath(); g.ellipse(-7, 4, 3.2, 2.1, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(11, 4, 3.2, 2.1, 0, 0, Math.PI * 2); g.fill();
+    // smile / mouth
+    g.strokeStyle = "#3A6726"; g.lineWidth = 1.5; g.lineCap = "round";
+    g.beginPath();
+    if (f.phase === "gulp") g.arc(3, 3, 4.2, 0.15 * Math.PI, 0.85 * Math.PI);
+    else g.arc(2, 2, 4.5, 0.12 * Math.PI, 0.72 * Math.PI);
+    g.stroke();
+    // little front feet
+    g.fillStyle = "#6FA440"; g.strokeStyle = "#3A6726"; g.lineWidth = 1;
+    g.beginPath(); g.ellipse(-8, 15, 4.2, 2.4, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(8, 15, 4.2, 2.4, -0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.restore();
+  }
+
+  function drawWaspPredator(g, f, t) {
+    // 예고: 부드러운 호박색 점선 링 + 활공선
+    if (f.phase === "telegraph") {
+      const tgt = getAntById(f.targetId);
+      if (tgt) {
+        g.save();
+        g.strokeStyle = "rgba(230,160,20,0.55)"; g.lineWidth = 1.8;
+        g.setLineDash([5, 5]); g.lineDashOffset = -t * 24;
+        g.beginPath(); g.moveTo(f.x, f.y + 6); g.lineTo(tgt.x, tgt.y); g.stroke();
+        g.restore();
+        drawTargetRing(g, tgt.x, tgt.y, t, f.id, "rgba(225,150,15,0.9)", "rgba(255,210,90,0.28)");
+      }
+    }
+    const isDart = f.phase === "dart";
+    if (isDart) {
+      g.save();
+      g.strokeStyle = "rgba(255,214,110,0.55)"; g.lineWidth = 3; g.lineCap = "round";
+      g.beginPath(); g.moveTo(f.fromX, f.fromY); g.lineTo(f.x, f.y); g.stroke();
+      g.strokeStyle = "rgba(255,245,200,0.8)"; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(f.fromX, f.fromY); g.lineTo(f.x, f.y); g.stroke();
+      g.restore();
+    }
+    const bob = (f.phase === "telegraph" || f.phase === "hover") ? Math.sin(t * 9 + f.bob) * 1.5 : 0;
+    g.save();
+    g.translate(f.x, f.y + bob);
+    g.fillStyle = "rgba(42,54,24,0.16)";
+    g.beginPath(); g.ellipse(0, 30, 11, 3.4, 0, 0, Math.PI * 2); g.fill();
+    const face = f.look || f.dir || 1;
+    if (isDart) {
+      const ang = Math.atan2(f.aimY - f.fromY, f.aimX - f.fromX);
+      g.rotate(clamp(Math.sin(ang) * 0.5, -0.6, 0.6));
+    }
+    g.scale(face, 1);
+    // fluttering wings
+    const flap = Math.sin(t * 46 + f.bob) * 0.55;
+    for (let s = 0; s < 2; s++) {
+      g.save();
+      g.translate(-4 + s * 7, -8);
+      g.rotate(-0.55 + flap * (s === 0 ? 1 : 0.8));
+      g.fillStyle = "rgba(255,255,244,0.72)";
+      g.strokeStyle = "rgba(140,120,70,0.55)"; g.lineWidth = 1;
+      g.beginPath(); g.ellipse(-9, -6, 11, 5.2, -0.3, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.restore();
+    }
+    // plump striped body
+    const bodyGrad = g.createRadialGradient(-4, -6, 1, 0, 0, 15);
+    bodyGrad.addColorStop(0, "#FFE58E");
+    bodyGrad.addColorStop(0.55, "#F7C343");
+    bodyGrad.addColorStop(1, "#D89A1E");
+    g.fillStyle = bodyGrad;
+    g.strokeStyle = "#5A3E12"; g.lineWidth = 1.3;
+    g.beginPath(); g.ellipse(0, 2, 11.5, 9.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.save();
+    g.beginPath(); g.ellipse(0, 2, 11.5, 9.5, 0, 0, Math.PI * 2); g.clip();
+    g.fillStyle = "#4A3315";
+    g.fillRect(-5.5, -8, 3.4, 21);
+    g.fillRect(1.4, -8, 3.4, 21);
+    g.restore();
+    // cute head
+    g.fillStyle = "#5A3E12";
+    g.beginPath(); g.arc(8, -3, 6.2, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#6E4D1A";
+    g.beginPath(); g.arc(8.6, -4.2, 5, 0, Math.PI * 2); g.fill();
+    // big cute eyes
+    g.fillStyle = "#FFFDF4";
+    g.beginPath(); g.arc(10.4, -4.4, 3.1, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#1E1A10";
+    g.beginPath(); g.arc(11.2, -4.2, 1.65, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#FFFFFF";
+    g.beginPath(); g.arc(10.6, -5, 0.6, 0, Math.PI * 2); g.fill();
+    // rosy cheek
+    g.fillStyle = "rgba(244,150,140,0.6)";
+    g.beginPath(); g.ellipse(9.4, 0.6, 2.2, 1.5, 0, 0, Math.PI * 2); g.fill();
+    // antennae
+    g.strokeStyle = "#3A2A10"; g.lineWidth = 1.2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(10, -8.5); g.quadraticCurveTo(13, -12, 15.5, -11.5); g.stroke();
+    g.beginPath(); g.moveTo(8.2, -9.4); g.quadraticCurveTo(9.4, -13.4, 12, -13.8); g.stroke();
+    // tiny stinger & arms
+    g.fillStyle = "#3A2A10";
+    g.beginPath(); g.moveTo(-11, 4.5); g.lineTo(-16.5, 6.2); g.lineTo(-11, 8.2); g.closePath(); g.fill();
+    g.strokeStyle = "#3A2A10"; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(6, 5.5); g.lineTo(9, 8.2); g.stroke();
+    g.beginPath(); g.moveTo(2, 6.5); g.lineTo(4, 9.4); g.stroke();
+    // wing shimmer
+    g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = 1;
+    g.beginPath(); g.arc(-6, -9, 5, 3.5, 5.4); g.stroke();
+    g.restore();
+  }
+
+  function drawPredator(g, f, t) {
+    if (f.kind === "frog") drawFrogPredator(g, f, t);
+    else drawWaspPredator(g, f, t);
+  }
+
   function drawParticles(g) {
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -3217,6 +4127,7 @@
     drawFlag(ctx, t);
     for (let i = 0; i < ants.length; i++) if (ants[i].role === "worker") drawAnt(ctx, ants[i], t);
     for (let i = 0; i < ants.length; i++) if (ants[i].role === "soldier") drawAnt(ctx, ants[i], t);
+    for (let i = 0; i < state.predators.length; i++) drawPredator(ctx, state.predators[i], t);
     drawParticles(ctx);
     drawFloaters(ctx);
     ctx.restore();
@@ -3230,6 +4141,9 @@
     if (dt < 0) dt = 0.016;
     lastT = now;
     if (state.phase !== "paused") state.animT += dt;
+    // v0.8.1: 09:00 일일 리셋 감시 (1초마다 가볍게 확인 — 열려 있는 동안에도 자정 9시 경계 반영)
+    state.dailyTimer -= dt;
+    if (state.dailyTimer <= 0) { state.dailyTimer = 1; refreshDaily(); }
     if (state.phase === "playing") {
       updateGame(dt);
     } else if (state.phase === "idle") {
@@ -3248,11 +4162,20 @@
     const dur = durationInfo(state.selectedDuration);
     const pW = countAnts("player", "worker"), pS = countAnts("player", "soldier");
     const aW = countAnts("ai", "worker"), aS = countAnts("ai", "soldier");
+    const todayKey = dayKeyOf(nowMs());
+    const respP = state.respawning.filter(function (r) { return r.side === "player"; });
+    const respA = state.respawning.filter(function (r) { return r.side === "ai"; });
+    const ownedP = countSide("player") + respP.length;
+    const ownedA = countSide("ai") + respA.length;
+    const ownedPW = pW + respP.filter(function (r) { return r.role === "worker"; }).length;
+    const ownedAW = aW + respA.filter(function (r) { return r.role === "worker"; }).length;
+    const ownedPS = pS + respP.filter(function (r) { return r.role === "soldier"; }).length;
+    const ownedAS = aS + respA.filter(function (r) { return r.role === "soldier"; }).length;
     const msList = milestoneList();
     const bh = bandHeight(), bh06 = bandHeightV06();
     const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.8",
+      version: "v0.8.1",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -3283,7 +4206,11 @@
         aiWorkerCount: aW,
         aiSoldierCount: aS,
         parity: pW === aW && pS === aS && countSide("player") === countSide("ai"),
-        roleMatch: pW === aW && pS === aS
+        roleMatch: pW === aW && pS === aS,
+        ownedPlayer: ownedP, ownedAi: ownedA,
+        ownedWorkersP: ownedPW, ownedWorkersA: ownedAW,
+        ownedSoldiersP: ownedPS, ownedSoldiersA: ownedAS,
+        ownedParity: ownedP === ownedA && ownedPW === ownedAW && ownedPS === ownedAS
       },
       hills: {
         player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; }),
@@ -3353,6 +4280,67 @@
         badge: adBadge.textContent,
         hasButton: !!document.querySelector("#adOverlay button")
       },
+      // v0.8.1: 광고 빈도(홀수 완료 판만) · SEP 26 출석/부활권 · 중반 사냥꾼 · 부활 대기 · 도움말
+      matchCount: state.matchCount,
+      adCadence: {
+        matchCount: state.matchCount,
+        nextResultAd: (state.matchCount % 2) === 1,
+        nextMatchIndex: state.matchCount + 1,
+        nextMatchTicketEligible: ((state.matchCount + 1) % 2) === 1,
+        adEvery: 2, firstAdAfterMatch: 1
+      },
+      tickets: {
+        dayKey: todayKey,
+        ticketDay: state.ticketDay,
+        count: state.tickets,
+        checkinDay: state.checkinDay,
+        claimedToday: state.checkinDay === todayKey,
+        streak: effectiveStreak(),
+        streakStored: state.checkinStreak,
+        eligible: state.ticketEligible,
+        applied: state.ticketApplied,
+        ticketUse: state.ticketCost,
+        playerRespawnSec: state.playerRespawnSec,
+        aiRespawnSec: state.aiRespawnSec,
+        noticeText: ticketNoticeText(),
+        resolvedKey: state.ticketResolvedKey,
+        reportLabel: CHECKIN.REWARD_LABEL,
+        ui: {
+          pillHidden: ticketPillEl.classList.contains("hidden"),
+          pillText: ticketPillEl.textContent,
+          pillOn: ticketPillEl.classList.contains("on"),
+          checkinDone: checkinCard.classList.contains("done"),
+          checkinStatus: checkinStatusEl.textContent,
+          checkinMeta: checkinMetaEl.innerHTML.replace(/<br\s*\/?>/g, " · ").replace(/\s+/g, " ").trim(),
+          calTop: document.querySelector(".cal-top").textContent,
+          calDay: document.querySelector(".cal-day").textContent,
+          calText: document.querySelector(".cal-badge").textContent.replace(/\s+/g, "").trim(),
+          checkinLabel: checkinCard.getAttribute("aria-label") || ""
+        }
+      },
+      predator: {
+        kind: predCfgNow().kind, label: predCfgNow().label, emoji: predCfgNow().emoji,
+        windowStart: predCfgNow().windowStart, windowEnd: predCfgNow().windowEnd,
+        count: predCfgNow().count, maxEaten: predCfgNow().maxEaten, maxPerFrog: predCfgNow().maxPerFrog,
+        toast: predCfgNow().toast,
+        schedule: state.predatorSchedule.slice(),
+        spawnIdx: state.predatorSpawnIdx,
+        spawnedCount: state.predatorLog.spawns.length,
+        eatenTotal: state.predatorEatenTotal,
+        active: state.predators.map(function (f) {
+          return { id: f.id, kind: f.kind, entrance: f.entrance, dir: f.dir, look: f.look,
+            x: Math.round(f.x), y: Math.round(f.y), phase: f.phase, t: +f.t.toFixed(2), eaten: f.eaten,
+            targetId: f.targetId, paused: !!f.paused, aimX: Math.round(f.aimX), aimY: Math.round(f.aimY) };
+        }),
+        spawns: state.predatorLog.spawns.slice(),
+        eats: state.predatorLog.eats.slice(),
+        respawns: state.predatorLog.respawns.slice(),
+        phases: state.predatorLog.phases.slice()
+      },
+      respawning: state.respawning.map(function (r) {
+        return { side: r.side, role: r.role, tLeft: +r.tLeft.toFixed(2), total: r.total, originId: r.originId };
+      }),
+      help: { open: !helpOverlay.classList.contains("hidden"), btnText: helpBtn.textContent.trim() },
       speedsNow: {
         playerWorker: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
         aiWorker: +antSpeed({ side: "ai", role: "worker" }).toFixed(2),
@@ -3378,7 +4366,15 @@
         leadDiffText: leadDiffEl.textContent,
         leadDiffClass: leadDiffEl.className,
         barPlayerWidth: barPlayerEl.style.width,
-        barAiWidth: barAiEl.style.width
+        barAiWidth: barAiEl.style.width,
+        playerRespawnHidden: playerRespawnEl.classList.contains("hidden"),
+        playerRespawnText: playerRespawnEl.textContent,
+        aiRespawnHidden: aiRespawnEl.classList.contains("hidden"),
+        aiRespawnText: aiRespawnEl.textContent,
+        hudHasRespawn: hudStatusEl.classList.contains("has-respawn"),
+        ticketPillHidden: ticketPillEl.classList.contains("hidden"),
+        ticketPillText: ticketPillEl.textContent,
+        ticketPillOn: ticketPillEl.classList.contains("on")
       },
       flags: state.flags.slice(),
       flagFoodId: state.flags.length ? state.flags[0] : null,
@@ -3401,6 +4397,7 @@
         drops: state.stats.drops,
         knockdowns: state.stats.knockdowns,
         autoSpawns: state.stats.autoSpawns,
+        predatorEaten: state.stats.predatorEaten || 0,
         spawned: Object.assign({}, state.stats.spawned),
         byType: Object.assign({}, state.stats.byType)
       }
@@ -3425,8 +4422,20 @@
   }
 
   window.__antWars = {
-    version: "v0.8",
+    version: "v0.8.1",
     state: snapshot,
+    // v0.8.1 테스트 훅: 09:00 일일 리셋 검증용 가짜 현재 시각 · 출석/부활권 · 완료 판 수
+    setNow: function (ms) { state.nowOverride = (ms == null ? null : Number(ms)); refreshDaily(); return snapshot(); },
+    refreshDaily: function () { const ch = refreshDaily(); return snapshot(); },
+    claimCheckin: function () { const ok = doClaimCheckin(); return { ok: ok, st: snapshot() }; },
+    setTickets: function (n, dayKey) {
+      refreshDaily();
+      state.tickets = Math.max(0, Math.floor(Number(n) || 0));
+      if (dayKey) { state.ticketDay = String(dayKey); state.checkinDay = String(dayKey); }
+      saveTickets(); saveCheckin(); syncCheckinUI();
+      return snapshot();
+    },
+    setMatchCount: function (n) { state.matchCount = Math.max(0, Math.floor(Number(n) || 0)); saveMatchCount(); return snapshot(); },
     // 기존 테스트 훅 호환용: 항상 normal 고정
     selectSpeed: function () { return "normal"; },
     selectDuration: setDuration,
@@ -3476,6 +4485,11 @@
       const pa = playerAntsEl.getBoundingClientRect();
       const aa = aiAntsEl.getBoundingClientRect();
       const rp = risePillEl.getBoundingClientRect();
+      const pr = playerRespawnEl.getBoundingClientRect();
+      const ar = aiRespawnEl.getBoundingClientRect();
+      const tp = ticketPillEl.getBoundingClientRect();
+      const nt = document.querySelector(".hud-notice").getBoundingClientRect();
+      const hs = hudStatusEl.getBoundingClientRect();
       return {
         innerWidth: window.innerWidth, innerHeight: window.innerHeight,
         scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
@@ -3485,6 +4499,11 @@
         canvas: { x: c.x, y: c.y, w: c.width, h: c.height, bottom: c.bottom },
         playerAntBadge: { x: pa.x, y: pa.y, w: pa.width, h: pa.height, right: pa.right, bottom: pa.bottom },
         aiAntBadge: { x: aa.x, y: aa.y, w: aa.width, h: aa.height, right: aa.right, bottom: aa.bottom },
+        playerRespawn: { x: pr.x, y: pr.y, w: pr.width, h: pr.height, right: pr.right, bottom: pr.bottom, hidden: playerRespawnEl.classList.contains("hidden") },
+        aiRespawn: { x: ar.x, y: ar.y, w: ar.width, h: ar.height, right: ar.right, bottom: ar.bottom, hidden: aiRespawnEl.classList.contains("hidden") },
+        ticketPill: { x: tp.x, y: tp.y, w: tp.width, h: tp.height, right: tp.right, bottom: tp.bottom, hidden: ticketPillEl.classList.contains("hidden") },
+        hudNotice: { y: nt.y, h: nt.height, bottom: nt.bottom },
+        hudStatus: { x: hs.x, y: hs.y, w: hs.width, h: hs.height, right: hs.right, bottom: hs.bottom },
         risePill: { x: rp.x, y: rp.y, w: rp.width, h: rp.height, right: rp.right, bottom: rp.bottom, hidden: risePillEl.classList.contains("hidden") }
       };
     }
@@ -3503,14 +4522,18 @@
   });
   pauseBtn.addEventListener("click", function () { togglePause(); });
   restartBtn.addEventListener("click", function () {
-    if (state.phase === "playing" || state.phase === "paused" || state.phase === "result") {
-      startGame(true);
-    }
+    if (state.phase === "playing" || state.phase === "paused") startGame(true, true); // 같은 판 재시작: 부활권 중복 소모 없음
+    else if (state.phase === "result") startGame(true); // 다음 판: 부활권/광고 규칙 새로 적용
   });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
   pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
   retryBtn.addEventListener("click", function () { openEndAd("restart"); });
   resultTimeBtn.addEventListener("click", function () { openEndAd("home"); });
+  // v0.8.1: SEP 26 출석 체크 카드 · 도움말 모달
+  if (checkinCard) checkinCard.addEventListener("click", function () { doClaimCheckin(); });
+  if (helpBtn) helpBtn.addEventListener("click", function () { openHelp(); });
+  if (helpCloseBtn) helpCloseBtn.addEventListener("click", function () { closeHelp(); });
+  if (helpOverlay) helpOverlay.addEventListener("click", function (e) { if (e.target === helpOverlay) closeHelp(); });
   // v0.8: 광고 재생 중 조기 탭은 무시 — 광고가 끝나면 열린 동작을 자동으로 실행한다.
   adOverlay.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false, capture: true });
   adOverlay.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); }, { capture: true });
@@ -3529,6 +4552,7 @@
         for (let i = 0; i < DURATIONS.length; i++) if (DURATIONS[i].sec === savedDur) state.selectedDuration = savedDur;
       }
     } catch (e) {}
+    loadProgress();
     syncDurationUI();
     resizeCanvas(true);
     if (window.ResizeObserver) {
