@@ -214,6 +214,27 @@
     box-shadow: inset 0 0 32px 6px rgba(255,196,55,0.42);
   }
 
+  /* ───── v0.8.2: 막판 20초 시간 임박 경고 테두리 (Maze for Pi v0.6.2 방식 재사용) ─────
+     안쪽 테두리만 표시하고 중앙 시야·터치는 가리지 않는다 (pointer-events:none).
+     색·굵기·발광·점멸 속도는 JS가 --tw-* 변수로 바꾼다. */
+  #timeWarnBorder {
+    --tw-col:#ff1e3c; --tw-rgb:255,30,60; --tw-bw:7px; --tw-min:0.32; --tw-max:0.88;
+    --tw-is:24px; --tw-ig:0.80; --tw-os:18px; --tw-og:0.62; --tw-dur:1.1s; --tw-dur2:0.42s;
+    position:absolute; inset:0; z-index:7; pointer-events:none; display:none; border-radius:8px;
+  }
+  #timeWarnBorder.show { display:block; }
+  #timeWarnBorder.lvl1 {
+    border: var(--tw-bw) solid var(--tw-col);
+    box-shadow: inset 0 0 var(--tw-is) rgba(var(--tw-rgb), var(--tw-ig)), 0 0 var(--tw-os) rgba(var(--tw-rgb), var(--tw-og));
+    animation: antWarnPulse var(--tw-dur) ease-in-out infinite;
+  }
+  #timeWarnBorder.lvl2 {
+    border: calc(var(--tw-bw) + 2px) solid var(--tw-col);
+    box-shadow: inset 0 0 calc(var(--tw-is) + 4px) rgba(var(--tw-rgb), calc(var(--tw-ig) + 0.08)), 0 0 calc(var(--tw-os) + 4px) rgba(var(--tw-rgb), calc(var(--tw-og) + 0.12));
+    animation: antWarnPulse var(--tw-dur2) ease-in-out infinite;
+  }
+  @keyframes antWarnPulse { 0%, 100% { opacity: var(--tw-min); } 50% { opacity: var(--tw-max); } }
+
   /* ───── End-of-match Ad (모의 · 추후 Pi Ad Network 연동) ───── */
   #adOverlay { z-index: 70; background: rgba(40, 32, 16, 0.72); }
   .ad-card {
@@ -450,8 +471,10 @@
   }
   .ticket-pill.hidden { display: none; }
 
-  .start-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; text-align: left; }
-  .start-top .kicker { margin-bottom: 0; }
+  .start-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 6px; text-align: left; flex-wrap: wrap; }
+  .start-top .kicker { margin-bottom: 0; min-width: 0; }
+  .start-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; margin-left: auto; }
+  .help-btn.warn-open-btn { padding: 0 8px; font-size: 11.5px; min-width: 44px; }
   .help-btn {
     flex-shrink: 0; min-height: 44px; padding: 0 11px;
     border-radius: 14px; border: 1.5px solid #DCC08D;
@@ -514,10 +537,47 @@
   .help-ico { flex: 0 0 20px; text-align: center; font-size: 14px; line-height: 1.35; }
   .help-card .primary-btn { min-height: 50px; font-size: 18px; }
 
+  /* ───── v0.8.2: ⚙️ 설정 · 시간 임박 경고 테두리 (ON/OFF · 색상 · 밝기 1~5단계) ───── */
+  #warnCfgOverlay { z-index: 69; }
+  .warn-card { max-width: 372px; text-align: left; padding: 15px 14px 13px; }
+  .warn-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .warn-head h2 { font-family: var(--font-title); font-weight: 400; font-size: 20px; margin: 0; color: #4A3420; }
+  .warn-sub { font-size: 11px; font-weight: 700; color: #8A6B3F; }
+  .warn-desc { font-size: 11.5px; line-height: 1.5; color: #6B5539; margin: 0 0 10px; word-break: keep-all; }
+  .warn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 14px; background: rgba(255,252,240,0.88); border: 1.5px solid #E0C99B; margin-bottom: 9px; }
+  .warn-row > span { font-size: 12.5px; font-weight: 800; color: #4A3420; }
+  .warn-toggle { min-width: 86px; min-height: 44px; border-radius: 12px; cursor: pointer; font-family: var(--font-title); font-size: 15px; font-weight: 800; border: 1.5px solid #CDB68C; background: #F3E6C8; color: #6B5539; }
+  .warn-toggle.on { border-color: #7DAE4D; background: linear-gradient(180deg, #F1FADC, #DCEFBC); color: #2F5A1B; box-shadow: inset 0 1px 0 #fff; }
+  .warn-toggle:active { transform: scale(0.96); }
+  .warn-sec { font-size: 11.5px; font-weight: 800; color: #8A5A2B; margin: 7px 0 5px; }
+  .warn-colors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .warn-color-btn { display: flex; align-items: center; gap: 5px; min-height: 44px; padding: 5px 6px; border-radius: 11px; cursor: pointer; min-width: 0; border: 1.5px solid #DCC08D; background: #FFF9EC; color: #5B4630; font-size: 10.5px; font-weight: 800; }
+  .warn-color-btn .wc-swatch { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(90,70,40,0.35); }
+  .warn-color-btn .wc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .warn-color-btn.sel { border-color: #D2533F; background: linear-gradient(180deg, #FFF4E8, #FFE3D3); color: #8A3223; box-shadow: 0 2px 0 rgba(180,70,50,0.22); }
+  .warn-color-btn:active { transform: scale(0.96); }
+  .warn-intensities { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .warn-int-btn { min-height: 44px; border-radius: 11px; cursor: pointer; font-family: var(--font-num); font-size: 17px; font-weight: 700; border: 1.5px solid #DCC08D; background: #FFF9EC; color: #5B4630; }
+  .warn-int-btn.sel { border-color: #D2533F; background: linear-gradient(180deg, #FFF4E8, #FFE3D3); color: #8A3223; }
+  .warn-int-btn:active { transform: scale(0.96); }
+  .warn-preview {
+    margin: 9px 0 10px; min-height: 58px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 9px 12px; font-size: 11px; font-weight: 800; color: #5B4630; background: #FBF3DC;
+    --tw-col:#ff1e3c; --tw-rgb:255,30,60; --tw-bw:7px; --tw-min:0.32; --tw-max:0.88;
+    --tw-is:24px; --tw-ig:0.80; --tw-os:18px; --tw-og:0.62; --tw-dur:1.1s; --tw-dur2:0.42s;
+    border: var(--tw-bw) solid var(--tw-col);
+    box-shadow: inset 0 0 var(--tw-is) rgba(var(--tw-rgb), var(--tw-ig)), 0 0 var(--tw-os) rgba(var(--tw-rgb), var(--tw-og));
+    animation: antWarnPulse var(--tw-dur) ease-in-out infinite;
+  }
+  .warn-preview.off { animation: none; opacity: 0.4; filter: grayscale(0.8); }
+  .warn-card .primary-btn { min-height: 48px; font-size: 18px; }
+
   @media (max-width: 380px) {
     .chk-reward { font-size: 8px; padding: 2px 4px; }
     .chk-meta { font-size: 8.5px; }
     .help-btn { font-size: 11.5px; padding: 0 9px; }
+    .help-btn.warn-open-btn { padding: 0 7px; font-size: 11px; }
+    .start-top .kicker { font-size: 10px; padding: 3px 7px; }
   }
 
   @media (max-width: 380px) {
@@ -611,6 +671,7 @@
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
     <div id="waitPrompt" class="hidden" aria-live="polite">🍓 과일을 눌러 시작하세요!</div>
+    <div id="timeWarnBorder" aria-hidden="true" data-level="0" data-warn-on="1"></div>
   </main>
 </div>
 
@@ -620,8 +681,11 @@
 <div id="startModal" class="overlay">
   <div class="card start-card" role="dialog" aria-modal="true" aria-labelledby="startTitle">
     <div class="start-top">
-      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.1</div>
-      <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
+      <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.2</div>
+      <div class="start-actions">
+        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 시간 임박 경고 테두리">⚙️ 설정</button>
+        <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
+      </div>
     </div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
     <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
@@ -630,8 +694,8 @@
       <span class="team-chip a"><i class="dot a"></i>AI 개미 · 검정</span>
     </div>
     <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
-    <button type="button" id="checkinCard" class="checkin-card" aria-label="SEP 26 출석 체크">
-      <span class="cal-badge" aria-hidden="true"><span class="cal-top">SEP</span><span class="cal-day">26</span></span>
+    <button type="button" id="checkinCard" class="checkin-card" aria-label="-SEP 26 출석 체크">
+      <span class="cal-badge" aria-hidden="true"><span class="cal-top">-SEP</span><span class="cal-day">26</span></span>
       <span class="chk-main">
         <span class="chk-title">출석 체크 <span class="chk-reward">🐸🐝 5초 부활권</span></span>
         <span class="chk-status" id="checkinStatus">미출석 · 탭해서 10장 받기</span>
@@ -643,7 +707,7 @@
       <div class="tip"><span class="tip-ico">✨</span><span><b>300점마다 자동 투입!</b> 높은 점수가 닿으면 양쪽 동시 합류<br><span id="tipMilestones">3분: 300점 일+1·병+1 → 600점 일+1</span></span></div>
       <div class="tip"><span class="tip-ico">⚡</span><span><b><span id="tipSupportGap">100점</span> 이상 뒤지면 ⚡ Rise Up! 자동 발동</b><br>버튼·광고 없이 ×1.75 가속 · 30점 이내면 자동 종료</span></div>
       <div class="tip"><span class="tip-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져요 · 마지막 +30%</span></div>
-      <div class="tip"><span class="tip-ico">🐸</span><span><b>중반 사냥꾼 등장!</b> 3분 청개구리 · 5분 말벌이 개미를 노려요<br>먹힌 개미는 10초 뒤 여왕집에서 부활 (부활권 판은 내 개미 5초)</span></div>
+      <div class="tip"><span class="tip-ico">🐸</span><span><b>중반 사냥꾼 등장!</b> 3분 청개구리 · 5분 말벌 3:30~4:30 편대 선회<br>예고 중 <b>톡!</b> 쫓아내기 · 5분은 👑 양팀 여왕개미 출격 · 먹힌 개미는 10초 뒤 부활</span></div>
       <div class="tip"><span class="tip-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b><br>홀수 판(1·3·5…) 끝나면 3초 광고 후 자동으로 이어져요 · 짝수 판은 바로!</span></div>
     </div>
     <div class="pick-head">⏱️ 시간 선택 · 팀당 개미집 1개</div>
@@ -652,7 +716,7 @@
         <span class="d-name">3분</span><span class="d-sub">일개미 6 · 병정 1</span><span class="d-pred">🐸 청개구리</span>
       </button>
       <button type="button" class="dur-btn" data-duration="300" aria-pressed="false">
-        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span><span class="d-pred">🐝 말벌</span>
+        <span class="d-name">5분</span><span class="d-sub">일개미 8 · 병정 3</span><span class="d-pred">🐝 말벌 3:30~4:30</span>
       </button>
     </div>
     <button type="button" id="startBtn" class="primary-btn">▶ 3분 시작</button>
@@ -673,26 +737,49 @@
   </div>
 </div>
 
-<!-- 도움말 모달 (v0.8.1) -->
+<!-- 도움말 모달 (v0.8.2) -->
 <div id="helpOverlay" class="overlay hidden">
   <div class="card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-head">
       <h2 id="helpTitle">? 도움말</h2>
-      <span class="help-sub">Ant Rush Pi · v0.8.1</span>
+      <span class="help-sub">Ant Rush Pi · v0.8.2</span>
     </div>
     <ul class="help-list">
       <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI 개미(검정). 3분·5분 중 골라 즐겨요.</span></li>
       <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발(FIFO) · 개미가 나눠 운반해요. 깃발이 없으면 잠시 대기하고 타이머는 계속 가요.</span></li>
       <li><span class="help-ico">✨</span><span><b>300점마다 양쪽 자동 투입!</b> 3분: 300점 일+1·병+1 → 600점 일+1 / 5분: 300 → 600 → 900점 일+1·병+1.</span></li>
-      <li><span class="help-ico">🐸</span><span><b>중반 사냥꾼!</b> <b>3분 청개구리</b>(1:00~2:00 · 2마리 · 최대 4마리)와 <b>5분 말벌</b>(1:30~3:30 · 3마리 · 최대 6마리)이 내·AI 개미를 가리지 않고 노려요. 1.5초 예고 뒤 <b>챡! / 콕!</b> 사냥!</span></li>
+      <li><span class="help-ico">🐸</span><span><b>중반 사냥꾼 — 톡! 쫓아내기!</b> <b>3분 청개구리</b>(1:00~2:00 · 2마리 · 최대 4마리)와 <b>5분 말벌</b>(3:30~4:30 · 3마리 편대 선회 · 각 ●● 2회 · 최대 6마리)이 1.5초 예고 뒤 <b>챡! / 콕!</b> 사냥! 예고 중 개구리·말벌을 직접 <b>톡!</b> 누르면 놀라 도망가며 공격 취소 (아래 과일 깃발은 그대로!).</span></li>
+      <li><span class="help-ico">👑</span><span><b>5분 말벌 편대 · 양팀 여왕개미 출격(무적)!</b> 말벌이 맴도는 3:30~4:30 동안 <b>👑 여왕개미</b>와 <b>👑 AI 여왕개미</b>가 지하 여왕집에서 나와 개미를 보호해요. AI 여왕개미는 자동 견제, 내 여왕개미는 말벌을 <b>톡!</b> 누르면 번개처럼 달려가 쫓아내요. 전투 중에는 과일 깃발을 자동으로 유지!</span></li>
       <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 잠시 사라졌다가 10초 뒤 자기 여왕집에서 ✨부활! 부활권이 적용된 판은 내 개미만 5초 (AI는 항상 10초).</span></li>
-      <li><span class="help-ico">📅</span><span><b>SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장 지급. 3분 1장 / 5분 2장 · 2판에 1번 자동 적용, 안 쓴 권은 다음 9시에 소멸.</span></li>
+      <li><span class="help-ico">🚨</span><span><b>막판 20초 경고 테두리!</b> 3분·5분 모두 남은 시간 20초 이하가 되면 화면 안쪽 테두리가 부드럽게 깜빡여요. <b>⚙️ 설정</b>에서 ON/OFF · 색상(빨강/노랑·주황/파랑/초록/보라/흰색) · 밝기 1~5단계를 바꿀 수 있어요.</span></li>
+      <li><span class="help-ico">📅</span><span><b>-SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장 지급. 3분 1장 / 5분 2장 · 2판에 1번 자동 적용, 안 쓴 권은 다음 9시에 소멸.</span></li>
       <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 양쪽 개미가 함께 빨라져 마지막엔 +30%.</span></li>
       <li><span class="help-ico">⚡</span><span><b>Rise Up! 자동 발동</b> — 100점(5분 200점) 이상 뒤지면 내 개미 ×1.75 가속, 30점 이내면 자동 종료.</span></li>
       <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회 자동 재생!</b> 홀수 판(1·3·5…)만, 짝수 판은 대기 없이 바로 이어져요.</span></li>
-      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·청개구리·말벌 모두 멈춰요.</span></li>
+      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·청개구리·말벌·여왕개미 모두 멈춰요.</span></li>
     </ul>
     <button type="button" id="helpCloseBtn" class="primary-btn">닫기</button>
+  </div>
+</div>
+
+<!-- ⚙️ v0.8.2: 시간 임박 경고 테두리 설정 (ON/OFF · 색상 · 밝기 1~5단계) -->
+<div id="warnCfgOverlay" class="overlay hidden">
+  <div class="card warn-card" role="dialog" aria-modal="true" aria-labelledby="warnCfgTitle">
+    <div class="warn-head">
+      <h2 id="warnCfgTitle">⚙️ 설정</h2>
+      <span class="warn-sub">시간 임박 경고 테두리</span>
+    </div>
+    <p class="warn-desc">3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 안쪽 테두리가 부드럽게 깜빡이며 종료 임박을 알려요. 색약·색맹이나 눈부심에 맞게 색과 밝기를 바꿀 수 있어요.</p>
+    <div class="warn-row">
+      <span>경고 테두리 표시</span>
+      <button type="button" class="warn-toggle on" id="warnCfgToggle" role="switch" aria-checked="true">ON</button>
+    </div>
+    <div class="warn-sec">경고 색상 (색맹 친화 · 고대비)</div>
+    <div class="warn-colors" id="warnColorGrid"></div>
+    <div class="warn-sec">밝기(강도) <b id="warnIntensityLabel" style="color:#B5760A;">3단계 (기본)</b></div>
+    <div class="warn-intensities" id="warnIntensityRow"></div>
+    <div class="warn-preview" id="warnPreview"><span id="warnPreviewText">미리보기 — 이 색과 밝기로 20초 이하 때 테두리가 깜빡여요</span></div>
+    <button type="button" id="warnCfgCloseBtn" class="primary-btn">확인</button>
   </div>
 </div>
 
@@ -778,22 +865,26 @@
   //   초반 워밍업·종반 스퍼트 보호를 위해 중반 창(windowStart~windowEnd)에만 등장하며,
   //   내·AI 개미를 가리지 않고 노린다. 먹힌 개미는 잠시 사라졌다가 자기 여왕집에서 부활
   //   (기본 10초 · 5초 부활권이 적용된 판의 내 개미만 5초 · AI는 항상 10초).
+  // v0.8.2: 5분 말벌을 후반부 3:30~4:30(210~270s)으로 이동 — 3마리가 편대 선회(각 ●● 2회 · 총 6회 상한),
+  //         예고 중 '톡!' 누르면 쫓아내기 · 말벌 출현 중 양팀 여왕개미 출격(무적) · 전투 중 과일 깃발 자동 유지
   const PREDATORS = {
     180: {
       kind: "frog", label: "청개구리", emoji: "🐸",
       windowStart: 60, windowEnd: 120, times: [70, 98], jitter: 4, count: 2, maxEaten: 4, maxPerFrog: 2, spacing: 12,
       toast: "🐸 챡! 개구리가 개미를 꿀꺽!",
-      phases: { enter: 0.30, telegraph: 1.5, snap: 0.24, gulp: 0.70, leave: 0.45 },
+      phases: { enter: 0.30, telegraph: 1.5, snap: 0.24, gulp: 0.70, leave: 0.45, flee: 0.55 },
       respawnDefault: 10, respawnFast: 5
     },
     300: {
       kind: "wasp", label: "말벌", emoji: "🐝",
-      windowStart: 90, windowEnd: 210, times: [102, 148, 194], jitter: 4, count: 3, maxEaten: 6, maxPerFrog: 2, spacing: 18,
+      windowStart: 210, windowEnd: 270, times: [212, 216, 220], jitter: 2, count: 3, maxEaten: 6, maxPerWasp: 2, maxPerFrog: 2, spacing: 4,
       toast: "🐝 콕! 말벌이 개미를 쏘았어요!",
-      phases: { flyin: 0.75, telegraph: 1.5, dart: 0.26, hover: 0.55, flyout: 0.65 },
+      phases: { flyin: 0.75, telegraph: 1.5, dart: 0.26, hover: 0.55, flyout: 0.65, circle: 0, scared: 0.35, flee: 0.55 },
       respawnDefault: 10, respawnFast: 5
     }
   };
+  // v0.8.2: 청개구리/말벌 1-tap 쫓아내기 판정 반경 (모바일 엄지도 놓치지 않는 넉넉한 반경 · ≥36px)
+  const PREDATOR_TAP_RADIUS = 42;
   // v0.8.1: SEP 26 일일 출석 체크(매일 09:00 현지 시각 리셋 · 5초 부활권 10장 · 2판에 1번 자동 적용)
   const CHECKIN = {
     RESET_HOUR: 9,
@@ -807,8 +898,28 @@
     ticketCount: "antWars.ticketCount",
     ticketResolved: "antWars.ticketResolved",
     checkinDay: "antWars.checkinDay",
-    checkinStreak: "antWars.checkinStreak"
+    checkinStreak: "antWars.checkinStreak",
+    warnSettings: "antWars.warnSettings"
   };
+
+  // v0.8.2: 막판 20초 시간 임박 경고 테두리 설정 (Maze for Pi v0.6.2 방식 · localStorage antWars.warnSettings)
+  const WARN_LAST_SEC = 20;
+  const WARN_COLORS = {
+    red:    { hex: "#ff1e3c", rgb: "255,30,60",   name: "빨강 (기본)" },
+    orange: { hex: "#ffb020", rgb: "255,176,32",  name: "노랑·주황" },
+    blue:   { hex: "#3b9dff", rgb: "59,157,255",  name: "파랑" },
+    green:  { hex: "#2ee66b", rgb: "46,230,107",  name: "초록(풀색)" },
+    purple: { hex: "#b46cff", rgb: "180,108,255", name: "보라" },
+    white:  { hex: "#ffffff", rgb: "255,255,255", name: "흰색" }
+  };
+  const WARN_INTENSITY = {
+    1: { bw: 4,  min: 0.16, max: 0.50, is: 12, ig: 0.45, os: 8,  og: 0.30, dur: 1.50, dur2: 0.60, label: "1단계 (은은함)" },
+    2: { bw: 5,  min: 0.24, max: 0.68, is: 18, ig: 0.62, os: 13, og: 0.45, dur: 1.30, dur2: 0.52, label: "2단계" },
+    3: { bw: 7,  min: 0.32, max: 0.88, is: 24, ig: 0.80, os: 18, og: 0.62, dur: 1.10, dur2: 0.42, label: "3단계 (기본)" },
+    4: { bw: 9,  min: 0.46, max: 1.00, is: 30, ig: 0.92, os: 24, og: 0.80, dur: 0.85, dur2: 0.32, label: "4단계" },
+    5: { bw: 12, min: 0.68, max: 1.00, is: 38, ig: 1.00, os: 32, og: 0.95, dur: 0.60, dur2: 0.22, label: "5단계 (최대)" }
+  };
+  let warnSettings = { on: true, color: "red", intensity: 3 };
 
   // 템포는 normal 하나로 고정 (playerMul 1.00 · aiBase 0.98) · v0.5에서 기본 이동 속도를 15~20% 낮춤
   const SPEED = { playerMul: 1.00, aiBase: 0.98 };
@@ -911,6 +1022,12 @@
   const helpBtn = $("helpBtn");
   const helpOverlay = $("helpOverlay");
   const helpCloseBtn = $("helpCloseBtn");
+  // v0.8.2 refs
+  const timeWarnBorderEl = $("timeWarnBorder");
+  const warnCfgBtn = $("warnCfgBtn");
+  const warnCfgOverlay = $("warnCfgOverlay");
+  const warnCfgToggle = $("warnCfgToggle");
+  const warnCfgCloseBtn = $("warnCfgCloseBtn");
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
@@ -949,6 +1066,9 @@
     predatorSeq: 0,
     predatorEatenTotal: 0,
     predatorLog: freshPredatorLog(),
+    // v0.8.2: 양팀 여왕개미 출격 상태 · 전투 중 자동 과일 깃발
+    queens: null,
+    queenBattle: { active: false, autoFlag: false, autoFlagT: 0, startT: null, endT: null },
     respawning: [],
     nowOverride: null,
     dailyTimer: 0,
@@ -987,7 +1107,7 @@
   }
 
   function freshPredatorLog() {
-    return { spawns: [], eats: [], respawns: [], phases: [] };
+    return { spawns: [], eats: [], respawns: [], phases: [], scares: [], deflects: [], autoFlags: [], queenEvents: [] };
   }
 
   let ants = [];
@@ -1105,7 +1225,7 @@
     if (checkinStatusEl.textContent !== status) checkinStatusEl.textContent = status;
     const meta = "오전 9시 리셋<br>연속 " + effectiveStreak() + "일";
     if (checkinMetaEl.innerHTML !== meta) checkinMetaEl.innerHTML = meta;
-    checkinCard.setAttribute("aria-label", "SEP 26 출석 체크 · " + status + " · 오전 9시 리셋 · 연속 " + effectiveStreak() + "일");
+    checkinCard.setAttribute("aria-label", "-SEP 26 출석 체크 · " + status + " · 오전 9시 리셋 · 연속 " + effectiveStreak() + "일");
   }
   function doClaimCheckin() {
     refreshDaily();
@@ -1194,6 +1314,125 @@
     helpOverlay.classList.add("hidden");
   }
 
+  /* ───────────────────────── v0.8.2: 막판 20초 시간 임박 경고 테두리 설정 (localStorage antWars.warnSettings) ───────────────────────── */
+  function loadWarnSettings() {
+    try {
+      const raw = lsGet(LS_KEYS.warnSettings);
+      if (raw) {
+        const o = JSON.parse(raw);
+        warnSettings = {
+          on: o.on !== false,
+          color: (o.color && (o.color in WARN_COLORS)) ? o.color : "red",
+          intensity: clamp(parseInt(o.intensity, 10) || 3, 1, 5)
+        };
+      }
+    } catch (e) {
+      warnSettings = { on: true, color: "red", intensity: 3 };
+    }
+  }
+  function saveWarnSettings() { lsSet(LS_KEYS.warnSettings, JSON.stringify(warnSettings)); }
+  function warnLevelNow() {
+    if (state.phase !== "playing") return 0;
+    if (state.timeLeft <= 10 + 1e-9) return 2;
+    if (state.timeLeft <= WARN_LAST_SEC + 1e-9) return 1;
+    return 0;
+  }
+  function updateWarnBorder() {
+    const el = timeWarnBorderEl;
+    if (!el) return;
+    const lvl = warnLevelNow();
+    const show = warnSettings.on && lvl > 0;
+    el.classList.toggle("show", show);
+    el.classList.toggle("lvl1", show && lvl === 1);
+    el.classList.toggle("lvl2", show && lvl === 2);
+    el.dataset.level = String(lvl);
+  }
+  function applyWarnSettings() {
+    const col = WARN_COLORS[warnSettings.color] || WARN_COLORS.red;
+    const it = WARN_INTENSITY[warnSettings.intensity] || WARN_INTENSITY[3];
+    const ids = ["timeWarnBorder", "warnPreview"];
+    for (let k = 0; k < ids.length; k++) {
+      const el = document.getElementById(ids[k]);
+      if (!el) continue;
+      el.style.setProperty("--tw-col", col.hex);
+      el.style.setProperty("--tw-rgb", col.rgb);
+      el.style.setProperty("--tw-bw", it.bw + "px");
+      el.style.setProperty("--tw-min", String(it.min));
+      el.style.setProperty("--tw-max", String(it.max));
+      el.style.setProperty("--tw-is", it.is + "px");
+      el.style.setProperty("--tw-ig", String(it.ig));
+      el.style.setProperty("--tw-os", it.os + "px");
+      el.style.setProperty("--tw-og", String(it.og));
+      el.style.setProperty("--tw-dur", it.dur + "s");
+      el.style.setProperty("--tw-dur2", it.dur2 + "s");
+    }
+    if (timeWarnBorderEl) {
+      timeWarnBorderEl.dataset.warnOn = warnSettings.on ? "1" : "0";
+      timeWarnBorderEl.dataset.warnColor = warnSettings.color;
+      timeWarnBorderEl.dataset.warnIntensity = String(warnSettings.intensity);
+    }
+    const prev = document.getElementById("warnPreview");
+    if (prev) prev.classList.toggle("off", !warnSettings.on);
+    renderWarnSettingsUI();
+    updateWarnBorder();
+  }
+  function renderWarnSettingsUI() {
+    if (warnCfgToggle) {
+      warnCfgToggle.textContent = warnSettings.on ? "ON" : "OFF";
+      warnCfgToggle.classList.toggle("on", warnSettings.on);
+      warnCfgToggle.setAttribute("aria-checked", warnSettings.on ? "true" : "false");
+    }
+    const grid = document.getElementById("warnColorGrid");
+    if (grid) {
+      const ids = Object.keys(WARN_COLORS);
+      let html2 = "";
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i], c = WARN_COLORS[id], sel = id === warnSettings.color;
+        html2 += '<button type="button" class="warn-color-btn' + (sel ? " sel" : "") + '" data-warn-color="' + id + '" aria-pressed="' + (sel ? "true" : "false") + '" title="' + c.name + '">'
+          + '<span class="wc-swatch" style="background:' + c.hex + ';box-shadow:0 0 7px rgba(' + c.rgb + ',0.7);"></span><span class="wc-name">' + c.name + '</span></button>';
+      }
+      grid.innerHTML = html2;
+      const btns = grid.querySelectorAll("[data-warn-color]");
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          const cid = this.getAttribute("data-warn-color");
+          if (!(cid in WARN_COLORS)) return;
+          warnSettings.color = cid; saveWarnSettings(); applyWarnSettings();
+        });
+      }
+    }
+    const irow = document.getElementById("warnIntensityRow");
+    if (irow) {
+      let html3 = "";
+      for (let n = 1; n <= 5; n++) {
+        const sel = n === warnSettings.intensity;
+        html3 += '<button type="button" class="warn-int-btn' + (sel ? " sel" : "") + '" data-warn-int="' + n + '" aria-pressed="' + (sel ? "true" : "false") + '" title="' + WARN_INTENSITY[n].label + '">' + n + '</button>';
+      }
+      irow.innerHTML = html3;
+      const ib = irow.querySelectorAll("[data-warn-int]");
+      for (let i = 0; i < ib.length; i++) {
+        ib[i].addEventListener("click", function () {
+          warnSettings.intensity = clamp(parseInt(this.getAttribute("data-warn-int"), 10) || 3, 1, 5);
+          saveWarnSettings(); applyWarnSettings();
+        });
+      }
+    }
+    const il = document.getElementById("warnIntensityLabel");
+    if (il) il.textContent = (WARN_INTENSITY[warnSettings.intensity] || WARN_INTENSITY[3]).label;
+    const pv = document.getElementById("warnPreviewText");
+    if (pv) pv.textContent = warnSettings.on ? "미리보기 — 이 색과 밝기로 20초 이하 때 테두리가 깜빡여요" : "테두리 경고 OFF — 시간 임박 테두리가 표시되지 않아요";
+  }
+  function openWarnSettings() {
+    const ov = document.getElementById("warnCfgOverlay");
+    if (!ov) return;
+    renderWarnSettingsUI();
+    ov.classList.remove("hidden");
+  }
+  function closeWarnSettings() {
+    const ov = document.getElementById("warnCfgOverlay");
+    if (ov) ov.classList.add("hidden");
+  }
+
   /* ───────────────────────── v0.8.1: Mid-game garden predators (frog / wasp) ───────────────────────── */
   function predatorCfgForDuration(sec) { return PREDATORS[Number(sec)] || PREDATORS[180]; }
   function predCfgNow() {
@@ -1219,6 +1458,7 @@
     state.predatorLog = freshPredatorLog();
     state.predators.length = 0;
     state.respawning.length = 0;
+    resetQueens(); // v0.8.2: 여왕개미는 지하 여왕집에서 대기
   }
   function predLogPhase(f, phase) {
     f.phase = phase; f.t = 0;
@@ -1264,24 +1504,33 @@
       homeY = restY;
       x = homeX; y = restY;
     } else {
+      // v0.8.2: 말벌은 화면 밖(왼쪽/오른쪽/위)에서 날아와 정원 위를 빙글빙글 선회한다
       entrance = idx % 3 === 0 ? "left" : (idx % 3 === 1 ? "right" : "top");
-      if (entrance === "left") { x = 18; y = clamp(h * (0.35 + Math.random() * 0.25), gMinY + 30, gMaxY - 30); dir = 1; }
-      else if (entrance === "right") { x = w - 18; y = clamp(h * (0.35 + Math.random() * 0.25), gMinY + 30, gMaxY - 30); dir = -1; }
-      else { x = w * (0.42 + Math.random() * 0.16); y = gMinY + 4; dir = 1; }
-      homeX = x; homeY = y; restX = x; restY = y;
+      if (entrance === "left") { x = -28; y = clamp(h * (0.36 + Math.random() * 0.22), gMinY + 40, gMaxY - 40); dir = 1; }
+      else if (entrance === "right") { x = w + 28; y = clamp(h * (0.36 + Math.random() * 0.22), gMinY + 40, gMaxY - 40); dir = -1; }
+      else { x = w * (0.44 + Math.random() * 0.12); y = -28; dir = 1; }
+      homeX = x; homeY = y; restX = clamp(x, 16, w - 16); restY = y;
     }
+    const maxStrikes = predMaxStrikes(cfg);
     const f = {
       id: state.predatorSeq++, kind: cfg.kind, entrance: entrance, dir: dir,
       x: x, y: y, homeX: homeX, homeY: homeY, restX: restX, restY: restY,
       hoverX: x, hoverY: y, fromX: x, fromY: y,
       phase: cfg.kind === "wasp" ? "flyin" : "enter", t: 0,
-      eaten: 0, targetId: null, aimX: x, aimY: y, hit: false, paused: false,
-      bob: Math.random() * 6.28, look: dir
+      eaten: 0, strikesMax: maxStrikes, strikesLeft: maxStrikes, scared: false, flash: 0, deflects: 0,
+      targetId: null, aimX: x, aimY: y, hit: false, paused: false,
+      bob: Math.random() * 6.28, look: dir,
+      // v0.8.2: 말벌 편대 선회 궤도 — 3마리가 서로 다른 높이·방향으로 정원을 함께 맴돈다
+      orbitA0: (Math.PI * 2 / 3) * idx + Math.random() * 0.4,
+      orbitSpd: 1.05 + idx * 0.16,
+      orbitDir: idx % 2 === 0 ? 1 : -1,
+      orbitLane: idx === 0 ? -1 : (idx === 1 ? 0.1 : 1),
+      nextTele: 2.2 + idx * 1.6 + Math.random() * 0.6
     };
     state.predators.push(f);
     state.predatorLog.spawns.push({ t: +state.elapsed.toFixed(2), kind: cfg.kind, id: f.id, entrance: entrance, x: Math.round(x), y: Math.round(y) });
     state.predatorLog.phases.push({ t: +state.elapsed.toFixed(3), id: f.id, kind: cfg.kind, phase: f.phase });
-    if (!state.simSilent) addRing(x, y, cfg.kind === "wasp" ? "#FFD76E" : "#BFE37A");
+    if (!state.simSilent) addRing(clamp(x, 20, w - 20), clamp(y, 20, h - 20), cfg.kind === "wasp" ? "#FFD76E" : "#BFE37A");
     return f;
   }
   function eliminateAntByPredator(pred, ant) {
@@ -1296,6 +1545,7 @@
       aiSlot: ant.aiSlot, aiContester: !!ant.aiContester
     });
     pred.eaten++;
+    if (pred.kind === "wasp") pred.strikesLeft = Math.max(0, (pred.strikesMax || 2) - pred.eaten);
     state.predatorEatenTotal++;
     state.stats.predatorEaten++;
     state.predatorLog.eats.push({
@@ -1310,12 +1560,60 @@
     }
     syncBadges();
   }
+  /* ───────────────────────── v0.8.2: 1-tap 쫓아내기 · 말벌 편대 선회 헬퍼 ───────────────────────── */
+  function predMaxStrikes(cfg) { return cfg.maxPerWasp || cfg.maxPerFrog || 2; }
+  function getPredatorById(id) {
+    for (let i = 0; i < state.predators.length; i++) if (state.predators[i].id === id) return state.predators[i];
+    return null;
+  }
+  function waspOrbitPos(f) {
+    const w = state.vw, h = state.vh, bh = bandHeight();
+    const gMid = (bh + (h - bh)) / 2;
+    const rx = Math.min(w * 0.30, 118), ry = Math.min((h - bh * 2) * 0.22, 90);
+    const a = f.orbitA0 + state.elapsed * f.orbitSpd;
+    return {
+      x: clamp(w / 2 + Math.cos(a) * rx * f.orbitDir, 30, w - 30),
+      y: clamp(gMid + (f.orbitLane || 0) * (h - bh * 2) * 0.15 + Math.sin(a) * ry, bh + 30, h - bh - 30)
+    };
+  }
+  // 예고(1.5초) 중인 개구리/말벌 중 터치 지점에서 PREDATOR_TAP_RADIUS(42px ≥ 36px) 안에 있는 가장 가까운 한 마리
+  function findTelegraphPredator(cx, cy) {
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < state.predators.length; i++) {
+      const f = state.predators[i];
+      if (f.phase !== "telegraph") continue;
+      const d = Math.hypot(f.x - cx, f.y - cy);
+      if (d <= PREDATOR_TAP_RADIUS && d < bestD) { bestD = d; best = f; }
+    }
+    return best;
+  }
+  function scarePredator(f) {
+    if (!f || f.phase !== "telegraph") return false;
+    const before = f.phase;
+    f.scared = true; f.flash = 0.55; f.targetId = null; f.hit = false;
+    f.strikesLeft = 0;
+    state.predatorLog.scares.push({ t: +state.elapsed.toFixed(2), id: f.id, kind: f.kind, phaseBefore: before, eaten: f.eaten });
+    predLogPhase(f, f.kind === "frog" ? "flee" : "scared");
+    if (!state.simSilent) {
+      toast(f.kind === "frog" ? "🐸 앗, 도망쳤다!" : "🐝 윙~ 쫓아냈어요!");
+      addRing(f.x, f.y, f.kind === "frog" ? "#BFE37A" : "#FFD76E");
+      addSparkle(f.x, f.y);
+      addFloater("앗!", f.x, f.y - 22, f.kind === "frog" ? "#3D6E28" : "#8A5A06", 0.7, 14);
+    }
+    return true;
+  }
+  function tapScarePredator(f) {
+    if (!scarePredator(f)) return false;
+    if (f.kind === "wasp") queenDashTo(f.id); // v0.8.2: 내 여왕개미가 말벌 쪽으로 번개처럼 달려가 쫓아낸다
+    return true;
+  }
+
   function updatePredators(dt) {
     if (state.phase !== "playing") return;
     const cfg = predCfgNow();
     const ph = cfg.phases;
     const canAct = state.foraging && ants.length > 0;
-    // 1) 예정된 사냥꾼 등장 — 중반 창 안에서, 활동 중인 개미가 있을 때만 (0깃발 대기 중에는 보류)
+    // 1) 예정된 사냥꾼 등장 — 창 안에서, 활동 중인 개미가 있을 때만 (0깃발 대기 중에는 보류)
     while (state.predatorSpawnIdx < state.predatorSchedule.length
            && state.elapsed >= state.predatorSchedule[state.predatorSpawnIdx]) {
       if (state.elapsed > cfg.windowEnd) { state.predatorSpawnIdx++; continue; }
@@ -1335,9 +1633,11 @@
     // 2) 활동 중인 사냥꾼 갱신
     for (let i = state.predators.length - 1; i >= 0; i--) {
       const f = state.predators[i];
-      const hunting = (f.phase === "telegraph" || f.phase === "snap" || f.phase === "dart" || f.phase === "gulp" || f.phase === "hover");
-      if (hunting && !canAct) { f.paused = true; continue; } // 0깃발 대기: 예고·타이머 정지
+      const hunting = (f.phase === "telegraph" || f.phase === "snap" || f.phase === "dart" || f.phase === "gulp" || f.phase === "hover" || f.phase === "circle" || f.phase === "scared" || f.phase === "flee");
+      const windowOver = (f.kind === "wasp" && state.elapsed >= cfg.windowEnd);
+      if (hunting && !canAct && !windowOver) { f.paused = true; continue; } // 0깃발 대기: 예고·타이머 정지 (단, 창이 끝난 말벌은 그대로 퇴장)
       f.paused = false;
+      if (f.flash > 0) f.flash = Math.max(0, f.flash - dt);
       f.t += dt;
       if (f.kind === "frog") {
         if (f.phase === "enter") {
@@ -1373,15 +1673,32 @@
           f.x = f.restX + (f.homeX - f.restX) * e;
           f.y = f.restY - Math.sin(p * Math.PI) * 8;
           if (f.t >= ph.leave) { state.predators.splice(i, 1); predLogPhase(f, "gone"); }
+        } else if (f.phase === "flee") {
+          // v0.8.2: 톡! 놀란 청개구리가 깡충깡충 도망 (남은 공격은 취소·차단)
+          const fl = ph.flee || 0.55;
+          const p = clamp(f.t / fl, 0, 1), e = p * p;
+          f.x = f.restX + (f.homeX - f.restX) * e;
+          f.y = f.restY - Math.abs(Math.sin(p * Math.PI * 3)) * 14 * (1 - p * 0.45);
+          if (f.t >= fl) { state.predators.splice(i, 1); predLogPhase(f, "gone"); }
         }
       } else {
         if (f.phase === "flyin") {
-          const tgt = pickPredatorTarget(f);
-          if (tgt) { const hh = waspHoverPos(f, tgt); f.hoverX = hh.x; f.hoverY = hh.y; }
+          const op = waspOrbitPos(f);
+          f.hoverX = op.x; f.hoverY = op.y;
           const p = clamp(f.t / ph.flyin, 0, 1), e = 1 - Math.pow(1 - p, 2);
           f.x = f.homeX + (f.hoverX - f.homeX) * e;
           f.y = f.homeY + (f.hoverY - f.homeY) * e - Math.sin(p * Math.PI) * 8;
-          if (f.t >= ph.flyin) { f.x = f.hoverX; f.y = f.hoverY; predLogPhase(f, "telegraph"); }
+          if (f.t >= ph.flyin) { f.x = f.hoverX; f.y = f.hoverY; predLogPhase(f, "circle"); }
+        } else if (f.phase === "circle") {
+          // v0.8.2: 정원 위를 앵앵 빙글빙글 선회 — 습격 횟수가 남아 있고 창이 열려 있을 때만 예고로 전환하고, 아니면 창 끝까지 맴돈다
+          const op = waspOrbitPos(f);
+          const k = Math.min(1, dt * 4.2);
+          f.x += (op.x - f.x) * k; f.y += (op.y - f.y) * k;
+          f.hoverX = op.x; f.hoverY = op.y;
+          const oa = f.orbitA0 + state.elapsed * f.orbitSpd;
+          f.look = (-Math.sin(oa) * f.orbitDir) >= 0 ? 1 : -1;
+          if (state.elapsed >= cfg.windowEnd) predLogPhase(f, "flyout");
+          else if (f.strikesLeft > 0 && state.predatorEatenTotal < cfg.maxEaten && f.t >= f.nextTele && pickPredatorTarget(f)) predLogPhase(f, "telegraph");
         } else if (f.phase === "telegraph") {
           const tgt = pickPredatorTarget(f);
           f.targetId = tgt ? tgt.id : null;
@@ -1392,7 +1709,7 @@
             f.x += (f.hoverX - f.x) * k;
             f.y += (f.hoverY - f.y) * k;
           }
-          if (state.predatorEatenTotal >= cfg.maxEaten || f.eaten >= cfg.maxPerFrog) predLogPhase(f, "flyout");
+          if (state.elapsed >= cfg.windowEnd) predLogPhase(f, "flyout");
           else if (tgt && f.t >= ph.telegraph) {
             f.fromX = f.x; f.fromY = f.y; f.aimX = tgt.x; f.aimY = tgt.y; f.hit = false;
             predLogPhase(f, "dart");
@@ -1406,7 +1723,7 @@
           if (!f.hit && f.t >= 0.13) {
             f.hit = true;
             const t2 = getAntById(f.targetId);
-            if (t2 && f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
+            if (t2 && f.eaten < (cfg.maxPerWasp || 2) && state.predatorEatenTotal < cfg.maxEaten) eliminateAntByPredator(f, t2);
           }
           if (f.t >= ph.dart) predLogPhase(f, "hover");
         } else if (f.phase === "hover") {
@@ -1415,10 +1732,18 @@
           const k = Math.min(1, dt * 5);
           f.x += (bx - f.x) * k; f.y += (by - f.y) * k;
           if (f.t >= ph.hover) {
-            const canAgain = f.eaten < cfg.maxPerFrog && state.predatorEatenTotal < cfg.maxEaten && canAct && pickPredatorTarget(f);
-            if (canAgain) predLogPhase(f, "telegraph");
+            if (state.elapsed >= cfg.windowEnd) predLogPhase(f, "flyout");
+            else if (canAct) {
+              predLogPhase(f, "circle");
+              f.nextTele = f.strikesLeft > 0 ? (7.5 + Math.random() * 3.0) : 999;
+            }
             else predLogPhase(f, "flyout");
           }
+        } else if (f.phase === "scared") {
+          // v0.8.2: 톡! 맞은 말벌이 제자리에서 깜짝 부들부들 → 화들짝 화면 밖으로 도망
+          f.x += Math.sin(f.t * 55 + f.id) * 28 * dt;
+          f.y += Math.cos(f.t * 47 + f.id) * 10 * dt;
+          if (f.t >= (ph.scared || 0.35)) predLogPhase(f, "flyout");
         } else if (f.phase === "flyout") {
           const p = clamp(f.t / ph.flyout, 0, 1);
           const k = Math.min(1, dt * 4 + p * 3);
@@ -1430,7 +1755,259 @@
       // 바라보는 방향 (가장 가까운 대상 쪽)
       const tgtNow = getAntById(f.targetId);
       if (tgtNow) f.look = (f.kind === "frog") ? f.dir : (tgtNow.x < f.x ? -1 : 1);
-      else if (f.kind === "wasp") f.look = f.dir;
+      else if (f.kind === "wasp" && f.phase !== "circle") f.look = f.dir;
+    }
+  }
+
+  /* ───────────────────────── v0.8.2: 말벌 편대 → 양팀 여왕개미 출격(무적) · 견제 · 과일 깃발 자동 유지 ───────────────────────── */
+  const QUEEN = {
+    aiPatrol: 74, aiIntercept: 118, playerPatrol: 60, playerDash: 470,
+    bumpRange: 30, heroRange: 34, emergeSpeed: 120, returnSpeed: 150
+  };
+  function makeQueenState(side) {
+    return { side: side, out: false, mode: "underground", x: 0, y: 0, tx: 0, ty: 0,
+      angle: side === "player" ? -Math.PI / 2 : Math.PI / 2, patrolT: Math.random() * 6.28,
+      targetWaspId: null, dashX: 0, dashY: 0, dashT: 0, bumpCd: 0, heroFlash: 0, bumpFlash: 0,
+      deflects: 0, dashes: 0, alive: true, invincible: true };
+  }
+  function resetQueens() {
+    state.queens = { player: makeQueenState("player"), ai: makeQueenState("ai") };
+    state.queenBattle = { active: false, autoFlag: false, autoFlagT: 0, startT: null, endT: null };
+    const homeP = state.hillsP[0], homeA = state.hillsA[0];
+    if (homeP) { state.queens.player.x = homeP.x; state.queens.player.y = homeP.y; }
+    if (homeA) { state.queens.ai.x = homeA.x; state.queens.ai.y = homeA.y; }
+  }
+  function queenHome(side) { return side === "player" ? state.hillsP[0] : state.hillsA[0]; }
+  function waspFieldList() {
+    const list = [];
+    for (let i = 0; i < state.predators.length; i++) {
+      const f = state.predators[i];
+      if (f.kind === "wasp" && f.phase !== "flyout" && f.phase !== "gone") list.push(f);
+    }
+    return list;
+  }
+  function queenMoveToward(q, tx, ty, spd, dt) {
+    const dx = tx - q.x, dy = ty - q.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 0.5) return 0;
+    const step = Math.min(d, spd * dt);
+    q.x += dx / d * step; q.y += dy / d * step;
+    q.angle = Math.atan2(dy, dx);
+    return d;
+  }
+  function queenGardenY(side) {
+    const bh = bandHeight(), h = state.vh;
+    return side === "ai" ? bh + 44 : h - bh - 44;
+  }
+  function queenDashTo(waspId) {
+    if (!state.queens) resetQueens();
+    const q = state.queens.player;
+    if (!q) return;
+    if (!q.out) { q.out = true; const hp = queenHome("player"); if (hp) { q.x = hp.x; q.y = hp.y; } }
+    q.mode = "dash"; q.targetWaspId = waspId; q.dashT = 0;
+    const f = getPredatorById(waspId);
+    if (f) { q.dashX = f.x; q.dashY = f.y; } else { q.dashX = q.x; q.dashY = q.y; }
+    q.dashes = (q.dashes || 0) + 1;
+    state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: "player", event: "dash", waspId: waspId });
+  }
+  // 여왕개미의 톡! 견제: 예고 중인 말벌의 이번 습격을 취소시키고 다시 선회로 돌려보낸다 (말벌은 살아있음 · 여왕은 무적)
+  function deflectWasp(f, who) {
+    if (!f || f.phase !== "telegraph") return false;
+    f.deflects = (f.deflects || 0) + 1;
+    f.flash = 0.4; f.targetId = null; f.hit = false;
+    f.nextTele = 4.2 + Math.random() * 1.8;
+    predLogPhase(f, "circle");
+    const q = state.queens ? state.queens[who] : null;
+    if (q) { q.deflects = (q.deflects || 0) + 1; q.bumpCd = Math.max(q.bumpCd || 0, who === "ai" ? 0.9 : 1.3); }
+    state.predatorLog.deflects.push({ t: +state.elapsed.toFixed(2), queen: who, waspId: f.id, kind: "bump" });
+    if (!state.simSilent) {
+      addRing(f.x, f.y, who === "ai" ? "#2E2E33" : "#FFFFFF");
+      addSparkle(f.x, f.y); addSparkle(f.x, f.y);
+      addFloater("톡!", f.x, f.y - 18, who === "ai" ? "#17171B" : "#4A3B24", 0.7, 13);
+    }
+    return true;
+  }
+  function updateQueens(dt) {
+    if (!state.queens) resetQueens();
+    if (state.phase !== "playing") return;
+    const cfg = predCfgNow();
+    const field = cfg.kind === "wasp" ? waspFieldList() : [];
+    const battle = field.length > 0;
+    const qb = state.queenBattle;
+    const sides = ["player", "ai"];
+    if (battle && !qb.active) {
+      qb.active = true; qb.startT = +state.elapsed.toFixed(2);
+      for (let si = 0; si < sides.length; si++) {
+        const side = sides[si], q = state.queens[side], home = queenHome(side);
+        if (!q.out) {
+          q.out = true; q.mode = "emerge";
+          if (home) { q.x = home.x; q.y = home.y; }
+          q.angle = side === "ai" ? Math.PI / 2 : -Math.PI / 2;
+        } else if (q.mode === "return") {
+          q.mode = "emerge"; // 돌아가던 여왕개미도 새 말벌이 보이면 다시 정원으로
+        }
+        state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: side, event: "emerge" });
+      }
+      if (!state.simSilent) toast("🐝 말벌 편대 등장! 👑 양팀 여왕개미 출격 · 말벌을 톡! 쫓아내요");
+    } else if (battle && qb.active) {
+      // 말벌이 남아 있는데 여왕이 복귀 중이거나 지하에 있으면 다시 출격 (영웅 대시 중인 여왕은 대시를 마치게 둔다)
+      for (let si = 0; si < sides.length; si++) {
+        const side = sides[si], q = state.queens[side], home = queenHome(side);
+        if (q.mode === "dash") continue;
+        if (!q.out) {
+          q.out = true; q.mode = "emerge";
+          if (home) { q.x = home.x; q.y = home.y; }
+          state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: side, event: "re-emerge" });
+        } else if (q.mode === "return") {
+          q.mode = "emerge";
+          state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: side, event: "re-emerge" });
+        }
+      }
+    } else if (!battle && qb.active) {
+      qb.active = false; qb.endT = +state.elapsed.toFixed(2);
+      for (let si = 0; si < sides.length; si++) {
+        const side = sides[si], q = state.queens[side];
+        if (q.out && q.mode !== "return" && q.mode !== "dash") {
+          q.mode = "return"; q.targetWaspId = null;
+          state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: side, event: "return" });
+        }
+      }
+    }
+    const allPaused = battle && field.every(function (f) { return f.paused; });
+    for (let si = 0; si < sides.length; si++) {
+      const side = sides[si];
+      const q = state.queens[side];
+      if (q.bumpCd > 0) q.bumpCd = Math.max(0, q.bumpCd - dt);
+      if (q.heroFlash > 0) q.heroFlash = Math.max(0, q.heroFlash - dt);
+      if (q.bumpFlash > 0) q.bumpFlash = Math.max(0, q.bumpFlash - dt);
+      if (!q.out) continue;
+      if (allPaused && q.mode !== "dash") continue; // 0깃발 대기 중에는 여왕도 정지
+      const home = queenHome(side);
+      if (!home) continue;
+      const bh = bandHeight(), h = state.vh;
+      q.patrolT += dt;
+      let tx = q.x, ty = q.y;
+      if (q.mode === "emerge") {
+        tx = clamp(home.x + (side === "player" ? -30 : 30), 34, state.vw - 34);
+        ty = queenGardenY(side);
+        if (queenMoveToward(q, tx, ty, QUEEN.emergeSpeed, dt) < 7) { q.mode = "patrol"; q.patrolT = 0; }
+      } else if (q.mode === "return") {
+        if (queenMoveToward(q, home.x, home.y, QUEEN.returnSpeed, dt) < 10) {
+          q.out = false; q.mode = "underground"; q.x = home.x; q.y = home.y;
+          state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: side, event: "in" });
+        }
+      } else if (q.mode === "dash") {
+        q.dashT += dt;
+        const f = getPredatorById(q.targetWaspId);
+        if (f) { q.dashX = f.x; q.dashY = f.y; }
+        const d = Math.hypot(q.dashX - q.x, q.dashY - q.y);
+        if (d <= QUEEN.heroRange || q.dashT >= 0.95) {
+          q.heroFlash = 0.55; q.targetWaspId = null; q.bumpCd = Math.max(q.bumpCd, 0.6);
+          const stillBattle = waspFieldList().length > 0;
+          q.mode = stillBattle ? "patrol" : "return";
+          if (!stillBattle) state.predatorLog.queenEvents.push({ t: +state.elapsed.toFixed(2), queen: "player", event: "return" });
+          state.predatorLog.deflects.push({ t: +state.elapsed.toFixed(2), queen: "player", waspId: f ? f.id : null, kind: "hero_dash" });
+          if (!state.simSilent) {
+            addRing(q.x, q.y, "#FFE689"); addRing(q.dashX, q.dashY, "#FFFFFF");
+            for (let k = 0; k < 5; k++) addSparkle(q.dashX + rand(-12, 12), q.dashY + rand(-10, 10));
+            addFloater("톡!", q.dashX, q.dashY - 20, "#8A5A06", 0.8, 15);
+          }
+        } else {
+          queenMoveToward(q, q.dashX, q.dashY, QUEEN.playerDash, dt);
+        }
+      } else {
+        // patrol
+        if (side === "ai") {
+          // AI 여왕개미: AI 개미를 노리는 말벌을 최우선으로 추적·견제, 없으면 AI 개미 무리 곁을 순찰
+          let target = null, bestD = Infinity, bestScore = Infinity;
+          for (let i = 0; i < field.length; i++) {
+            const f = field[i];
+            if (f.phase === "scared") continue;
+            const tgtAnt = getAntById(f.targetId);
+            const threatAI = (f.phase === "telegraph" && tgtAnt && tgtAnt.side === "ai");
+            const d = Math.hypot(f.x - q.x, f.y - q.y);
+            const sc = d - (threatAI ? 260 : 0) + (f.phase === "telegraph" ? 40 : 0);
+            if (sc < bestScore) { bestScore = sc; bestD = d; target = f; }
+          }
+          if (target) {
+            if (target.phase === "telegraph" && bestD <= QUEEN.bumpRange && q.bumpCd <= 0) {
+              q.bumpFlash = 0.4;
+              deflectWasp(target, "ai");
+            }
+            const dNow = Math.hypot(target.x - q.x, target.y - q.y);
+            if (target.phase !== "telegraph" || dNow > QUEEN.bumpRange * 0.7) {
+              queenMoveToward(q, target.x, target.y, target.phase === "telegraph" ? QUEEN.aiIntercept : QUEEN.aiPatrol, dt);
+            } else {
+              q.angle = Math.atan2(target.y - q.y, target.x - q.x);
+            }
+          } else {
+            let cx = 0, cy = 0, n = 0;
+            for (let i = 0; i < ants.length; i++) if (ants[i].side === "ai") { cx += ants[i].x; cy += ants[i].y; n++; }
+            if (!n) { cx = home.x; cy = home.y; } else { cx /= n; cy /= n; }
+            tx = clamp(cx + Math.cos(q.patrolT * 0.8 + 1.2) * 46, 30, state.vw - 30);
+            ty = clamp(cy + Math.sin(q.patrolT * 0.8 + 1.2) * 26, bh + 34, h - bh - 34);
+            queenMoveToward(q, tx, ty, QUEEN.aiPatrol * 0.8, dt);
+          }
+        } else {
+          // 내 여왕개미: 내 개미 곁을 부드럽게 순찰 + 가까운 예고 말벌은 가볍게 자동 견제 (톡! 대시는 queenDashTo)
+          let nearW = null, nearD = Infinity;
+          for (let i = 0; i < field.length; i++) {
+            const f = field[i];
+            if (f.phase !== "telegraph") continue;
+            const d = Math.hypot(f.x - q.x, f.y - q.y);
+            if (d < nearD) { nearD = d; nearW = f; }
+          }
+          if (nearW && nearD <= 28 && q.bumpCd <= 0) {
+            q.bumpFlash = 0.4;
+            deflectWasp(nearW, "player");
+          }
+          let cx = 0, cy = 0, n = 0;
+          for (let i = 0; i < ants.length; i++) if (ants[i].side === "player") { cx += ants[i].x; cy += ants[i].y; n++; }
+          if (!n) { cx = home.x; cy = home.y; } else { cx /= n; cy /= n; }
+          tx = clamp(cx + Math.cos(q.patrolT * 0.85) * 40, 30, state.vw - 30);
+          ty = clamp(cy + Math.sin(q.patrolT * 0.85) * 24, bh + 34, h - bh - 34);
+          queenMoveToward(q, tx, ty, QUEEN.playerPatrol, dt);
+        }
+      }
+    }
+  }
+  // v0.8.2: 여왕개미·말벌 전투 중에는 과일 깃발을 자동으로 유지·선택 (최대 3깃발 · 가깝고 고득점 과일 우선)
+  function updateAutoFlags(dt) {
+    const qb = state.queenBattle;
+    if (!qb) return;
+    const on = waspFieldList().length > 0;
+    qb.autoFlag = on;
+    if (!on) return;
+    if (!state.foraging && foods.length === 0) { state.foraging = true; state.hasForaged = true; }
+    qb.autoFlagT = (qb.autoFlagT || 0) - dt;
+    if (qb.autoFlagT > 0) return;
+    qb.autoFlagT = 0.25;
+    for (let i = state.flags.length - 1; i >= 0; i--) if (!getFood(state.flags[i])) state.flags.splice(i, 1);
+    if (state.flags.length >= MAX_FLAGS) return;
+    let cx = 0, cy = 0, n = 0;
+    for (let i = 0; i < ants.length; i++) {
+      const a = ants[i];
+      if (a.side === "player" && a.role === "worker") { cx += a.x; cy += a.y; n++; }
+    }
+    if (!n) { const hp = state.hillsP[0]; if (hp) { cx = hp.x; cy = hp.y; } }
+    else { cx /= n; cy /= n; }
+    const cands = [];
+    for (let i = 0; i < foods.length; i++) {
+      const f = foods[i];
+      if (f.remaining <= 0) continue;
+      if (state.flags.indexOf(f.id) >= 0) continue;
+      const d = Math.hypot(f.x - cx, f.y - cy);
+      let sc = foodValueOf(f) * 1.15 - d * 0.32;
+      if (f.isDropped) sc -= 45;
+      cands.push({ f: f, sc: sc });
+    }
+    if (!cands.length) return;
+    cands.sort(function (a, b) { return b.sc - a.sc; });
+    for (let i = 0; i < cands.length && state.flags.length < MAX_FLAGS; i++) {
+      const f = cands[i].f;
+      if (!getFood(f.id) || state.flags.indexOf(f.id) >= 0) continue;
+      toggleFlag(f);
+      state.predatorLog.autoFlags.push({ t: +state.elapsed.toFixed(2), foodId: f.id, type: f.type, value: foodValueOf(f), flags: state.flags.length });
     }
   }
   function updateRespawns(dt) {
@@ -2029,6 +2606,14 @@
     saveMatchCount();
     state.predators.length = 0;
     state.respawning.length = 0;
+    if (state.queens) {
+      for (const side of ["player", "ai"]) {
+        const q = state.queens[side]; q.out = false; q.mode = "underground"; q.targetWaspId = null;
+        const home = side === "player" ? state.hillsP[0] : state.hillsA[0];
+        if (home) { q.x = home.x; q.y = home.y; }
+      }
+    }
+    if (state.queenBattle) { state.queenBattle.active = false; state.queenBattle.autoFlag = false; }
     toastEl.classList.remove("show");
     adOverlay.classList.add("hidden");
     pauseOverlay.classList.add("hidden");
@@ -2428,6 +3013,7 @@
     // v0.7: 자동 Rise Up! 판정 — 뒤질 때 즉시 가속, 30점 이내로 따라잡으면 자동 종료 (버튼·광고 없음)
     updateRiseUp();
     updateSpeedStep(); // v0.8: 1분 경계를 넘을 때 속도 단계 상승 + 토스트
+    updateAutoFlags(dt); // v0.8.2: 말벌·여왕개미 전투 중에는 과일 깃발을 자동으로 유지 (사냥이 멈추지 않게)
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = Math.max(0, state.hillsP[i].pulse - dt * 2.2);
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
@@ -2450,6 +3036,7 @@
     }
 
     updatePredators(dt); // v0.8.1: 중반 사냥꾼(3분 청개구리·5분 말벌) — 0깃발 대기/일시정지에는 정지
+    updateQueens(dt);    // v0.8.2: 말벌 편대 중 양팀 여왕개미 출격·견제·복귀 (무적 · 일시정지에 함께 정지)
     updateRespawns(dt);  // 사냥 당한 개미 부활 타이머 (수동 일시정지는 updateGame 자체가 멈춤)
     checkMilestones();
     updateNests(dt);
@@ -2665,7 +3252,7 @@
         state.foraging = true;
         const first = !state.hasForaged;
         state.hasForaged = true;
-        if (first) toast("🐜 출발! 개미들이 달려가요");
+        if (first && !state.simSilent) toast("🐜 출발! 개미들이 달려가요");
       }
     }
     if (state.flags.length === 0) state.foraging = false;
@@ -2679,6 +3266,12 @@
 
   function handleCanvasTap(cx, cy) {
     if (state.phase !== "playing") return;
+    // v0.8.2: 예고(1.5초) 중인 개구리·말벌을 직접 톡! 누르면 쫓아내기 — 아래 과일 깃발 탭보다 우선!
+    const pred = findTelegraphPredator(cx, cy);
+    if (pred) {
+      tapScarePredator(pred);
+      return;
+    }
     let best = null, bestD = Infinity;
     for (let i = 0; i < foods.length; i++) {
       const f = foods[i];
@@ -2872,6 +3465,7 @@
     const barLabel = diff === 0 ? "점수 차 0, 동점" : (diff > 0 ? ("내가 " + diff + "점 앞섬") : ("AI가 " + (-diff) + "점 앞섬"));
     if (duelBarEl.getAttribute("aria-label") !== barLabel) duelBarEl.setAttribute("aria-label", barLabel);
     syncBadges();
+    updateWarnBorder(); // v0.8.2: 남은 20초 이하 경고 테두리 (3분·5분 공통 · ON/OFF·색·밝기 설정 반영)
   }
 
   // v0.7: 개미 마릿수 배지(일4 · 병0)와 자동 Rise Up! HUD 표시를 동기화 — 과일을 가리는 버튼/팝업 없음
@@ -3221,6 +3815,73 @@
     g.restore();
   }
 
+  // v0.8.2: 정원으로 출격한 여왕개미 렌더 (무적 · 지하 여왕방의 drawQueen보다 한층 큰 왕관 개미)
+  function drawFieldQueen(g, q, t) {
+    if (!q || !q.out) return;
+    const side = q.side;
+    const pal = ANT_PALETTE[side === "player" ? "player" : "ai"];
+    const s = 1.12;
+    g.save();
+    g.translate(q.x, q.y);
+    g.fillStyle = "rgba(42,54,24,0.26)";
+    g.beginPath(); g.ellipse(0, 7 * s, 13 * s, 4.8 * s, 0, 0, Math.PI * 2); g.fill();
+    if (q.heroFlash > 0 || q.bumpFlash > 0) {
+      const a = Math.max(q.heroFlash / 0.55, q.bumpFlash / 0.4);
+      g.globalAlpha = 0.6 * a;
+      g.fillStyle = side === "player" ? "#FFF3B0" : "#DDE3F0";
+      g.beginPath(); g.arc(0, 0, 22 + (1 - a) * 12, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 1;
+    }
+    g.rotate(q.angle);
+    g.scale(s, s);
+    // legs
+    g.strokeStyle = pal.leg; g.lineWidth = 1.6; g.lineCap = "round";
+    const gait = Math.sin(t * 11 + q.patrolT * 3) * 1.7;
+    for (let i = 0; i < 3; i++) {
+      const lx = -2 + i * 2.7;
+      const swing = gait * (i === 1 ? -1 : 1);
+      g.beginPath(); g.moveTo(lx, 2.4); g.lineTo(lx + swing, 7); g.stroke();
+      g.beginPath(); g.moveTo(lx, -2.4); g.lineTo(lx - swing, -7); g.stroke();
+    }
+    // antennae
+    g.lineWidth = 1.2;
+    const wig = Math.sin(t * 8 + q.patrolT) * 1.4;
+    g.beginPath(); g.moveTo(7.6, -1.8); g.quadraticCurveTo(12.5, -5 + wig, 14.5, -8.5 + wig); g.stroke();
+    g.beginPath(); g.moveTo(7.6, 1.8); g.quadraticCurveTo(12.5, 5 - wig, 14.5, 8.5 - wig); g.stroke();
+    // abdomen
+    g.fillStyle = pal.body;
+    g.beginPath(); g.ellipse(-7.5, 0, 8.2, 5.8, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = pal.edge; g.lineWidth = 1; g.stroke();
+    g.fillStyle = side === "player" ? "rgba(112,102,82,0.22)" : pal.hi; g.globalAlpha = side === "player" ? 1 : 0.5;
+    g.beginPath(); g.ellipse(-8, 2.2, 5.8, 2.2, 0.05, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1;
+    g.fillStyle = "#F2C14E";
+    g.beginPath(); g.ellipse(-8.4, -0.4, 1.35, 4.8, 0, 0, Math.PI * 2); g.fill();
+    // thorax & head
+    g.fillStyle = pal.body;
+    g.beginPath(); g.ellipse(0.8, 0, 4.4, 3.7, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(7.4, 0, 4.4, 3.9, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // eyes
+    g.fillStyle = pal.eye;
+    g.beginPath(); g.arc(8.6, -1.8, 1.0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(8.6, 1.8, 1.0, 0, Math.PI * 2); g.fill();
+    // golden crown
+    g.fillStyle = "#F2C14E"; g.strokeStyle = "#9E6E14"; g.lineWidth = 0.9;
+    g.beginPath();
+    g.moveTo(4.2, -4.2); g.lineTo(4.6, -8.4); g.lineTo(6.6, -6.3); g.lineTo(8.2, -9.2); g.lineTo(9.8, -6.3); g.lineTo(11.8, -8.4); g.lineTo(12.2, -4.2);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#E4574A";
+    g.beginPath(); g.arc(8.2, -5.2, 0.95, 0, Math.PI * 2); g.fill();
+    g.restore();
+    // label pill above the queen
+    drawPill(g, side === "player" ? "👑 여왕개미" : "👑 AI 여왕개미", q.x, q.y - 27, {
+      bg: side === "player" ? "rgba(255,253,246,0.96)" : "rgba(30,30,34,0.94)",
+      border: side === "player" ? "rgba(110,95,70,0.6)" : "rgba(255,253,245,0.6)",
+      color: side === "player" ? "#4A3B24" : "#F6F2E6",
+      font: '700 10.5px Jua, Pretendard, "Noto Sans CJK KR", sans-serif', h: 17, padX: 5
+    });
+  }
+
   // Dynamic layer: mini fruit storage (right), egg nursery (left), queen (center), feeding FX + hearts.
   function drawNestContents(g, side, t) {
     const nest = state.nest ? state.nest[side] : null;
@@ -3279,8 +3940,29 @@
       }
     }
 
-    // center chamber: queen
-    drawQueen(g, nest, t, home);
+    // center chamber: queen (v0.8.2: 말벌 전투로 출격 중이면 빈 여왕방 + 은은한 반짝임만)
+    const qState = state.queens ? state.queens[side] : null;
+    if (qState && qState.out) {
+      const cc = nest.chambers.center;
+      const sh = 0.5 + 0.5 * Math.sin(t * 2.4 + (side === "player" ? 0.7 : 1.9));
+      g.save();
+      const rg = g.createRadialGradient(cc.cx, cc.floorY - cc.h * 0.32, 1, cc.cx, cc.floorY - cc.h * 0.32, cc.w * 0.34);
+      rg.addColorStop(0, "rgba(255,246,200," + (0.34 + 0.22 * sh).toFixed(3) + ")");
+      rg.addColorStop(1, "rgba(255,246,200,0)");
+      g.fillStyle = rg;
+      g.beginPath(); g.ellipse(cc.cx, cc.floorY - cc.h * 0.30, cc.w * 0.34, cc.h * 0.30, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(110,80,40,0.36)"; g.lineWidth = 1.2; g.setLineDash([3, 3]);
+      g.beginPath(); g.ellipse(cc.cx, cc.floorY - 4, cc.w * 0.20, 3.4, 0, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+      for (let k = 0; k < 2; k++) {
+        const aa = t * 1.8 + k * Math.PI + (side === "player" ? 0 : 1.4);
+        g.fillStyle = "rgba(255,250,220," + (0.45 + 0.35 * sh).toFixed(3) + ")";
+        drawStar4(g, cc.cx + Math.cos(aa) * cc.w * 0.18, cc.floorY - cc.h * 0.32 + Math.sin(aa) * cc.h * 0.16, 2.6);
+      }
+      g.restore();
+    } else {
+      drawQueen(g, nest, t, home);
+    }
 
     // queen feeding visual FX (crumb travels storage -> queen; heart pops near the queen)
     for (let i = 0; i < nestFx.length; i++) {
@@ -3392,10 +4074,13 @@
       if (fx.t >= fx.dur) {
         const nest = state.nest ? state.nest[fx.side] : null;
         if (nest) {
-          const cc = nest.chambers.center;
-          nestHearts.push({ side: fx.side, x: cc.cx + (Math.random() - 0.5) * cc.w * 0.16, y: cc.topY + clamp(cc.h * 0.14, 4, 6.5), life: 1.1, maxLife: 1.1, s: clamp(cc.h * 0.16, 4.2, 6.5) });
           const home = fx.side === "player" ? state.hillsP[0] : state.hillsA[0];
           if (home) home.munch = 0.8;
+          const qSide = state.queens ? state.queens[fx.side] : null;
+          if (qSide && qSide.out) { /* 여왕개미가 정원으로 출격 중 — 빈 여왕방에는 하트 생략 */ } else {
+            const cc2 = nest.chambers.center;
+            nestHearts.push({ side: fx.side, x: cc2.cx + (Math.random() - 0.5) * cc2.w * 0.16, y: cc2.topY + clamp(cc2.h * 0.14, 4, 6.5), life: 1.1, maxLife: 1.1, s: clamp(cc2.h * 0.16, 4.2, 6.5) });
+          }
         }
         nestFx.splice(i, 1);
       }
@@ -3989,7 +4674,7 @@
       g.beginPath(); g.moveTo(f.fromX, f.fromY); g.lineTo(f.x, f.y); g.stroke();
       g.restore();
     }
-    const bob = (f.phase === "telegraph" || f.phase === "hover") ? Math.sin(t * 9 + f.bob) * 1.5 : 0;
+    const bob = (f.phase === "telegraph" || f.phase === "hover" || f.phase === "circle") ? Math.sin(t * 9 + f.bob) * 1.5 : 0;
     g.save();
     g.translate(f.x, f.y + bob);
     g.fillStyle = "rgba(42,54,24,0.16)";
@@ -4054,11 +4739,38 @@
     g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = 1;
     g.beginPath(); g.arc(-6, -9, 5, 3.5, 5.4); g.stroke();
     g.restore();
+    // v0.8.2: 남은 습격 횟수 핍 배지 (●● → ●○) — 작은 말풍선 필로 표시
+    if (f.phase !== "flyout" && f.phase !== "gone") {
+      const total = f.strikesMax || 2;
+      const left = f.strikesLeft != null ? f.strikesLeft : Math.max(0, total - f.eaten);
+      const gap = 5.8, pw = total * gap + 8, phh = 12;
+      const px = f.x - pw / 2, py = f.y - 34;
+      g.save();
+      g.globalAlpha = f.phase === "scared" ? Math.max(0, 1 - f.t / 0.35) : 1;
+      g.fillStyle = "rgba(255,250,235,0.95)"; g.strokeStyle = "rgba(150,110,40,0.6)"; g.lineWidth = 1;
+      rrect(g, px, py, pw, phh, 6); g.fill(); g.stroke();
+      for (let i = 0; i < total; i++) {
+        const cx2 = px + 4 + i * gap + 2.5, cy2 = py + phh / 2;
+        g.beginPath(); g.arc(cx2, cy2, 2.3, 0, Math.PI * 2);
+        if (i < left) { g.fillStyle = "#B5760A"; g.fill(); }
+        else { g.fillStyle = "rgba(255,250,235,0.95)"; g.fill(); g.strokeStyle = "rgba(120,85,25,0.7)"; g.stroke(); }
+      }
+      g.restore();
+    }
   }
 
   function drawPredator(g, f, t) {
     if (f.kind === "frog") drawFrogPredator(g, f, t);
     else drawWaspPredator(g, f, t);
+    // v0.8.2: 1-tap·견제로 놀랐거나 톡! 맞은 순간의 반짝 링
+    if (f.flash > 0) {
+      const a = Math.max(0, f.flash / 0.55);
+      g.save();
+      g.globalAlpha = 0.75 * a;
+      g.strokeStyle = f.kind === "frog" ? "#DFFF9E" : "#FFE9A0"; g.lineWidth = 3;
+      g.beginPath(); g.arc(f.x, f.y, 18 + (1 - a) * 20, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
   }
 
   function drawParticles(g) {
@@ -4127,10 +4839,21 @@
     drawFlag(ctx, t);
     for (let i = 0; i < ants.length; i++) if (ants[i].role === "worker") drawAnt(ctx, ants[i], t);
     for (let i = 0; i < ants.length; i++) if (ants[i].role === "soldier") drawAnt(ctx, ants[i], t);
+    // v0.8.2: 말벌 편대와 맞서는 양팀 여왕개미 (정원 위 · 무적)
+    if (state.queens) { drawFieldQueen(ctx, state.queens.ai, t); drawFieldQueen(ctx, state.queens.player, t); }
     for (let i = 0; i < state.predators.length; i++) drawPredator(ctx, state.predators[i], t);
     drawParticles(ctx);
     drawFloaters(ctx);
     ctx.restore();
+  }
+
+  // v0.8.2: 만료 없는 분 단위 갱신이지만, 20초 경계를 정확히 잡기 위해 매 프레임 테두리 상태만 빠르게 동기화
+  function syncWarnBorderFrame() {
+    const el = timeWarnBorderEl;
+    if (!el) return;
+    const want = (warnSettings.on && warnLevelNow() > 0);
+    if (want !== el.classList.contains("show")) updateWarnBorder();
+    else if (el.dataset.level !== String(warnLevelNow())) updateWarnBorder();
   }
 
   /* ───────────────────────── Main loop ───────────────────────── */
@@ -4153,6 +4876,7 @@
       updateParticles(dt);
       updateEndAd(dt); // v0.7: 매판 종료 모의 광고 3초 카운트다운
     }
+    syncWarnBorderFrame();
     render();
     requestAnimationFrame(frame);
   }
@@ -4175,7 +4899,7 @@
     const bh = bandHeight(), bh06 = bandHeightV06();
     const gapNow = state.aiScore - state.playerScore;
     return {
-      version: "v0.8.1",
+      version: "v0.8.2",
       phase: state.phase,
       foraging: state.foraging,
       waiting: state.phase === "playing" && !state.foraging,
@@ -4322,6 +5046,8 @@
         kind: predCfgNow().kind, label: predCfgNow().label, emoji: predCfgNow().emoji,
         windowStart: predCfgNow().windowStart, windowEnd: predCfgNow().windowEnd,
         count: predCfgNow().count, maxEaten: predCfgNow().maxEaten, maxPerFrog: predCfgNow().maxPerFrog,
+        maxPerWasp: predCfgNow().maxPerWasp || predCfgNow().maxPerFrog,
+        tapRadius: PREDATOR_TAP_RADIUS,
         toast: predCfgNow().toast,
         schedule: state.predatorSchedule.slice(),
         spawnIdx: state.predatorSpawnIdx,
@@ -4330,12 +5056,54 @@
         active: state.predators.map(function (f) {
           return { id: f.id, kind: f.kind, entrance: f.entrance, dir: f.dir, look: f.look,
             x: Math.round(f.x), y: Math.round(f.y), phase: f.phase, t: +f.t.toFixed(2), eaten: f.eaten,
+            strikesMax: f.strikesMax, strikesLeft: f.strikesLeft, scared: !!f.scared, deflects: f.deflects || 0,
             targetId: f.targetId, paused: !!f.paused, aimX: Math.round(f.aimX), aimY: Math.round(f.aimY) };
         }),
         spawns: state.predatorLog.spawns.slice(),
         eats: state.predatorLog.eats.slice(),
         respawns: state.predatorLog.respawns.slice(),
-        phases: state.predatorLog.phases.slice()
+        phases: state.predatorLog.phases.slice(),
+        scares: state.predatorLog.scares.slice(),
+        deflects: state.predatorLog.deflects.slice(),
+        autoFlags: state.predatorLog.autoFlags.slice(),
+        queenEvents: state.predatorLog.queenEvents.slice()
+      },
+      queens: state.queens ? {
+        battle: {
+          active: !!state.queenBattle.active, autoFlag: !!state.queenBattle.autoFlag,
+          startT: state.queenBattle.startT, endT: state.queenBattle.endT,
+          waspsOnField: waspFieldList().length
+        },
+        player: {
+          out: !!state.queens.player.out, mode: state.queens.player.mode,
+          x: Math.round(state.queens.player.x), y: Math.round(state.queens.player.y),
+          targetWaspId: state.queens.player.targetWaspId, deflects: state.queens.player.deflects,
+          dashes: state.queens.player.dashes, heroFlash: +state.queens.player.heroFlash.toFixed(2),
+          alive: true, invincible: true
+        },
+        ai: {
+          out: !!state.queens.ai.out, mode: state.queens.ai.mode,
+          x: Math.round(state.queens.ai.x), y: Math.round(state.queens.ai.y),
+          targetWaspId: state.queens.ai.targetWaspId, deflects: state.queens.ai.deflects,
+          dashes: state.queens.ai.dashes, heroFlash: +state.queens.ai.heroFlash.toFixed(2),
+          alive: true, invincible: true
+        }
+      } : null,
+      warn: {
+        on: warnSettings.on, color: warnSettings.color, intensity: warnSettings.intensity,
+        level: warnLevelNow(), show: timeWarnBorderEl ? timeWarnBorderEl.classList.contains("show") : false,
+        cls: timeWarnBorderEl ? timeWarnBorderEl.className : "",
+        dataLevel: timeWarnBorderEl ? timeWarnBorderEl.dataset.level : "0",
+        thresholdSec: WARN_LAST_SEC,
+        cssCol: timeWarnBorderEl ? timeWarnBorderEl.style.getPropertyValue("--tw-col") : "",
+        cssBw: timeWarnBorderEl ? timeWarnBorderEl.style.getPropertyValue("--tw-bw") : "",
+        cssDur: timeWarnBorderEl ? timeWarnBorderEl.style.getPropertyValue("--tw-dur") : "",
+        cssMin: timeWarnBorderEl ? timeWarnBorderEl.style.getPropertyValue("--tw-min") : "",
+        cssMax: timeWarnBorderEl ? timeWarnBorderEl.style.getPropertyValue("--tw-max") : "",
+        modalOpen: warnCfgOverlay ? !warnCfgOverlay.classList.contains("hidden") : false,
+        storage: lsGet(LS_KEYS.warnSettings) || "",
+        btnLabel: warnCfgBtn ? (warnCfgBtn.getAttribute("aria-label") || warnCfgBtn.textContent.trim()) : "",
+        btnText: warnCfgBtn ? warnCfgBtn.textContent.trim() : ""
       },
       respawning: state.respawning.map(function (r) {
         return { side: r.side, role: r.role, tLeft: +r.tLeft.toFixed(2), total: r.total, originId: r.originId };
@@ -4422,7 +5190,7 @@
   }
 
   window.__antWars = {
-    version: "v0.8.1",
+    version: "v0.8.2",
     state: snapshot,
     // v0.8.1 테스트 훅: 09:00 일일 리셋 검증용 가짜 현재 시각 · 출석/부활권 · 완료 판 수
     setNow: function (ms) { state.nowOverride = (ms == null ? null : Number(ms)); refreshDaily(); return snapshot(); },
@@ -4470,6 +5238,15 @@
     },
     flagFood: function (id) { const f = getFood(id); if (f) { toggleFlag(f); return true; } return false; },
     tapAt: function (x, y) { handleCanvasTap(x, y); return state.flags.slice(); },
+    // v0.8.2 테스트 훅: 여왕개미 위치 강제 이동 · 경고 테두리 설정 모달 열기/닫기
+    setQueenPos: function (side, x, y) {
+      const q = state.queens && state.queens[side];
+      if (!q) return null;
+      q.x = x; q.y = y; q.tx = x; q.ty = y;
+      return snapshot();
+    },
+    openWarnSettings: function () { openWarnSettings(); return snapshot(); },
+    closeWarnSettings: function () { closeWarnSettings(); return snapshot(); },
     spawnFruit: function (type, x, y) {
       if (!FOOD_SPEC[type]) return 0;
       const opts = (x != null && y != null) ? { x: x, y: y } : undefined;
@@ -4534,6 +5311,13 @@
   if (helpBtn) helpBtn.addEventListener("click", function () { openHelp(); });
   if (helpCloseBtn) helpCloseBtn.addEventListener("click", function () { closeHelp(); });
   if (helpOverlay) helpOverlay.addEventListener("click", function (e) { if (e.target === helpOverlay) closeHelp(); });
+  // v0.8.2: ⚙️ 설정 — 막간 20초 경고 테두리 ON/OFF · 색상 · 밝기 1~5단계
+  if (warnCfgBtn) warnCfgBtn.addEventListener("click", function () { openWarnSettings(); });
+  if (warnCfgToggle) warnCfgToggle.addEventListener("click", function () {
+    warnSettings.on = !warnSettings.on; saveWarnSettings(); applyWarnSettings();
+  });
+  if (warnCfgCloseBtn) warnCfgCloseBtn.addEventListener("click", function () { closeWarnSettings(); });
+  if (warnCfgOverlay) warnCfgOverlay.addEventListener("click", function (e) { if (e.target === warnCfgOverlay) closeWarnSettings(); });
   // v0.8: 광고 재생 중 조기 탭은 무시 — 광고가 끝나면 열린 동작을 자동으로 실행한다.
   adOverlay.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false, capture: true });
   adOverlay.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); }, { capture: true });
@@ -4553,6 +5337,8 @@
       }
     } catch (e) {}
     loadProgress();
+    loadWarnSettings();
+    applyWarnSettings();
     syncDurationUI();
     resizeCanvas(true);
     if (window.ResizeObserver) {
