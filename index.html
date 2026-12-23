@@ -97,7 +97,7 @@
     font-size: 10.5px; font-weight: 800; color: #6A5338; white-space: nowrap;
   }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  /* v0.7: 개미 마릿수 배지(일4 · 병0) + 자동 Rise Up! HUD 표시 (과일 위에 뜨지 않음) */
+  /* v0.7: 개미 마릿수 배지(일4 · 병0) */
   .hud-status {
     position: relative; display: flex; align-items: center; justify-content: space-between;
     height: 20px; margin-top: 2px;
@@ -107,30 +107,18 @@
     padding: 4px 7px; border-radius: 999px; white-space: nowrap;
   }
   .ant-pill.p { background: #FFFDF5; color: #4A3E2A; border: 1px solid rgba(120,100,60,0.45); }
-  .ant-pill.a { background: #232327; color: #F4F1E8; border: 1px solid #101013; }
-  /* v0.8: HUD 중앙 = Rise Up 표시 + 1분 단위 속도 배지(💨 115%) — 과일 위에 뜨지 않음 */
+  .ant-pill.a { background: linear-gradient(180deg, #46599B, #2F3C73); color: #F7F9FF; border: 1px solid #24305E; }
+  /* v0.8: HUD 중앙 = 1분 단위 속도 배지(💨 115%) — 과일 위에 뜨지 않음 */
   .hud-center {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     display: flex; align-items: center; justify-content: center; gap: 4px;
     pointer-events: none; white-space: nowrap;
-  }
-  .rise-pill {
-    font-family: var(--font-title); font-size: 10.5px; line-height: 1;
-    padding: 4px 9px; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    color: #7A4B05; background: linear-gradient(180deg, #FFF3B0, #FFD75E);
-    border: 1px solid #E2A72B;
-    box-shadow: 0 0 10px rgba(255,196,55,0.8), inset 0 1px 0 #fff;
-    animation: riseGlow 0.8s ease-in-out infinite alternate;
   }
   .speed-pill {
     font-family: var(--font-num); font-weight: 700; font-size: 12px; line-height: 1;
     padding: 3px 8px 2px; border-radius: 999px; white-space: nowrap; pointer-events: none;
     color: #1F4E78; background: linear-gradient(180deg, #EEF8FF, #C9E6FF);
     border: 1px solid #7FB4DE; box-shadow: 0 1px 0 rgba(46,96,140,0.25), inset 0 1px 0 #fff;
-  }
-  @keyframes riseGlow {
-    from { box-shadow: 0 0 6px rgba(255,196,55,0.55), inset 0 1px 0 #fff; }
-    to { box-shadow: 0 0 14px 2px rgba(255,196,55,0.95), inset 0 1px 0 #fff; }
   }
   .dot.p { background: #FFFFFF; border: 1.5px solid #5E5545; }
   .dot.a { background: #1D1D21; border: 1.5px solid #FFFDF5; }
@@ -256,15 +244,16 @@
   .ad-note { font-size: 11.5px; font-weight: 700; color: #7D684B; margin-bottom: 10px; }
   .ad-card .primary-btn { min-height: 50px; font-size: 19px; }
 
-  /* ───── Toast ───── */
+  /* ───── Toast (v087: 햇살 크림빛 · 밝고 산뜻하게) ───── */
   #toast {
     position: fixed; left: 50%; bottom: calc(114px + env(safe-area-inset-bottom));
     transform: translate(-50%, 8px);
     z-index: 80; pointer-events: none;
-    background: rgba(58,44,26,0.93); color: #FFF7E2;
+    background: linear-gradient(180deg, #FFFDF4, #FFF2C8); color: #5A3C12;
+    border: 1.5px solid #E7BF6A;
     font-family: var(--font-title); font-size: 13.5px; line-height: 1.2;
     padding: 9px 14px; border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(40,30,10,0.3);
+    box-shadow: 0 6px 18px rgba(120,86,20,0.28), inset 0 1px 0 #fff;
     opacity: 0; transition: opacity .2s ease, transform .2s ease;
     max-width: calc(100% - 28px); text-align: center; white-space: nowrap;
     overflow: hidden; text-overflow: ellipsis;
@@ -276,19 +265,19 @@
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
     padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
-    background: radial-gradient(ellipse at 50% 18%, rgba(255,236,170,0.30), rgba(76,68,36,0.46));
+    background: radial-gradient(ellipse at 50% 14%, rgba(255,248,214,0.46), rgba(124,98,40,0.38));
   }
   .overlay.hidden { display: none !important; }
-  #pauseOverlay { z-index: 55; background: rgba(64,55,30,0.44); }
+  #pauseOverlay { z-index: 55; background: rgba(120,98,46,0.30); }
 
   .card {
     position: relative;
     width: 100%; max-width: 396px; max-height: 100%;
     overflow-y: auto; overflow-x: hidden;
     background:
-      radial-gradient(circle at 100% 0%, rgba(247,203,104,0.34) 0%, rgba(247,203,104,0) 42%),
-      radial-gradient(circle at 0% 100%, rgba(141,174,98,0.30) 0%, rgba(141,174,98,0) 46%),
-      linear-gradient(165deg, #FFF9EA 0%, #FBF1D6 55%, #F4E4BE 100%);
+      radial-gradient(circle at 100% 0%, rgba(250,212,116,0.42) 0%, rgba(250,212,116,0) 44%),
+      radial-gradient(circle at 0% 100%, rgba(158,196,116,0.34) 0%, rgba(158,196,116,0) 46%),
+      linear-gradient(165deg, #FFFCF2 0%, #FFF6DE 55%, #F8EBC8 100%);
     border: 1.5px solid rgba(255,255,255,0.85);
     border-radius: 28px;
     box-shadow: 0 18px 44px rgba(64,44,12,0.35), inset 0 1px 0 #fff;
@@ -305,62 +294,36 @@
     border: 1px solid rgba(196,155,75,0.45);
     padding: 3px 9px; border-radius: 999px; margin-bottom: 7px;
   }
-  /* ───── v0.8.4: 시작 화면 — 위·아래 반투명 카드 + 가운데가 열린 실시간 정원 데모 창 ─────
-     긴 규칙 설명 박스(7줄)는 완전히 제거하고 규칙은 ? 도움말 안에만 둔다. */
+  /* ───── v087: 시작 화면 — 상·하단 외곽 베이지 카드 박스 제거 · 정원과 여왕집을 전면 개방 ─────
+     위: 제목(밝은 햇살 후광) + 🏆 ? ⚙️ 플로팅 · 아래: 출석 · 시간 선택 · 시작 버튼만 플로팅. */
   #startOverlay {
     display: flex; flex-direction: column; justify-content: space-between; align-items: center;
     padding: calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(72,62,30,0.16) 0%, rgba(72,62,30,0) 24%, rgba(72,62,30,0) 68%, rgba(72,62,30,0.20) 100%);
+    background: linear-gradient(180deg, rgba(255,246,206,0.56) 0%, rgba(255,246,206,0) 22%, rgba(255,246,206,0) 64%, rgba(104,82,30,0.16) 100%);
     overflow: hidden;
   }
   .start-top-card, .start-bottom-card {
     position: relative; width: 100%; max-width: 404px; flex: 0 0 auto;
-    background: linear-gradient(165deg, rgba(255,250,235,0.94) 0%, rgba(250,240,214,0.90) 100%);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border: 1.5px solid rgba(255,255,255,0.88);
-    border-radius: 22px;
-    box-shadow: 0 12px 30px rgba(64,44,12,0.30), inset 0 1px 0 #fff;
+    background: none; border: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
     color: var(--ink); text-align: center;
-    padding: 8px 12px 9px;
+    padding: 0;
   }
   #startOverlay .start-window { flex: 1 1 auto; width: 100%; min-height: 0; pointer-events: none; }
   /* 시작 화면에서는 뒤의 HUD를 보이지 않게(레이아웃 높이는 유지해 캔버스 크기 고정) */
   #app.idle #hud { visibility: hidden; }
+  #app.idle #stageBottomHud { display: none; }
   .game-title {
     font-family: var(--font-title); font-weight: 400;
-    font-size: clamp(21px, 6vw, 26px); line-height: 1.14;
-    margin: 0 0 2px; color: #4A3420; letter-spacing: -0.3px;
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 5px;
-  }
-  .game-title .title-dot { color: #C9893A; }
-  .subtitle {
-    font-family: var(--font-title); font-size: 13px; color: #A14C32; line-height: 1.2;
-    margin: 0 0 4px;
-  }
-  .team-legend { display: flex; justify-content: center; align-items: center; gap: 5px; margin: 0 0 3px; }
-  .team-chip {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 10.5px; font-weight: 800; line-height: 1.2;
-    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
-    border: 1px solid rgba(120,100,60,0.4);
-  }
-  .team-chip.p { background: #FFFDF5; color: #4A3E2A; }
-  .team-chip.a { background: #232327; color: #F4F1E8; border-color: #101013; }
-  .fruit-guide {
-    display: block; width: fit-content; max-width: 100%;
-    margin: 0 auto; padding: 2px 9px;
-    white-space: nowrap; overflow: hidden;
-    font-family: var(--font-body); font-weight: 800;
-    font-size: 10px; line-height: 1.25;
-    color: #6B4A16; background: rgba(255,246,218,0.9);
-    border: 1px solid rgba(190,150,70,0.42); border-radius: 999px;
-    letter-spacing: -0.2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    font-size: clamp(31px, 9.4vw, 40px); line-height: 1.12;
+    margin: 2px 0 0; color: #3F2A11; letter-spacing: -0.6px;
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 6px;
+    text-shadow: -1.5px -1.5px 0 #FFF9E4, 1.5px -1.5px 0 #FFF9E4, -1.5px 1.5px 0 #FFF9E4, 1.5px 1.5px 0 #FFF9E4, 0 0 18px rgba(255,247,206,0.95), 0 4px 12px rgba(66,44,12,0.42);
   }
   .dur-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
   .dur-btn {
     position: relative; min-height: 50px; min-width: 0; padding: 3px 2px;
-    border-radius: 14px; border: 2px solid #E4CC9E; background: #FFF9EC;
+    border-radius: 14px; border: 2px solid #E8D2A4; background: #FFFCF2; box-shadow: 0 3px 10px rgba(90,64,20,0.16), 0 2px 0 rgba(150,115,60,0.18);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     cursor: pointer; color: #4B3724; box-shadow: 0 2px 0 rgba(150,115,60,0.18);
     transition: transform .08s, border-color .15s, background .15s, box-shadow .15s;
@@ -383,7 +346,7 @@
 
   .primary-btn {
     width: 100%; min-height: 56px; border: none; border-radius: 18px;
-    background: linear-gradient(180deg, #E0634C 0%, #C94332 100%);
+    background: linear-gradient(180deg, #F0705A 0%, #E04B36 100%);
     color: #FFFDF6; font-family: var(--font-title); font-size: 21px; line-height: 1.1;
     cursor: pointer; letter-spacing: 0.2px;
     box-shadow: 0 5px 0 #9E3324, 0 8px 18px rgba(160,58,38,0.30);
@@ -418,18 +381,21 @@
   .res-sub { font-size: 12.5px; color: #6E583D; margin: 0 0 10px; line-height: 1.4; }
   .res-score-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 8px; }
   .res-side { flex: 1 1 0; min-width: 0; border-radius: 16px; padding: 8px 4px 7px; }
-  .res-side.p { background: #FFFDF5; border: 1.5px solid rgba(110,95,70,0.45); }
-  .res-side.a { background: #232327; border: 1.5px solid #101013; }
+  .res-side.p { background: #FFFEF8; border: 1.5px solid rgba(110,95,70,0.45); box-shadow: 0 2px 6px rgba(90,70,20,0.10); }
+  /* v087: AI 점수 칸 — 무거운 검정 대신 햇살이 도는 짙은 남보라(들판의 하늘빛)로 밝고 또렷하게 */
+  .res-side.a { background: linear-gradient(165deg, #46599B, #2F3C73); border: 1.5px solid #24305E; box-shadow: 0 2px 8px rgba(30,40,90,0.22); }
   .res-label { display: block; font-size: 11px; font-weight: 800; color: #6B5438; margin-bottom: 1px; }
-  .res-side.a .res-label { color: #DDD9CD; }
+  .res-side.a .res-label { color: #E6ECFF; }
   .res-side.p strong { font-family: var(--font-num); font-size: 31px; line-height: 1; color: #3B3223; }
   .res-side.a strong { font-family: var(--font-num); font-size: 31px; line-height: 1; color: #FFFFFF; }
   .res-vs { font-family: var(--font-title); font-size: 14px; color: #8A6B3F; flex-shrink: 0; }
   /* v0.8.6: 승부 스토리 1줄 요약 (내 점수 vs AI 바로 아래) */
-  .res-story { display: block; margin: 0 2px 9px; padding: 6px 8px; border-radius: 999px; background: rgba(255,250,235,0.94); border: 1.5px solid #E0C99B; font-size: 11.5px; font-weight: 800; line-height: 1.25; color: #5A432A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
+  .res-story { display: block; margin: 0 2px 6px; padding: 6px 8px; border-radius: 999px; background: rgba(255,251,238,0.96); border: 1.5px solid #E0C99B; font-size: 11.5px; font-weight: 800; line-height: 1.25; color: #5A432A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
+  /* v087: 결과 화면 하단 1줄 — 연속 도전 5/10판 · 3승 2패 (세션 연속 도전 현황) */
+  .res-streak-line { display: block; margin: 0 2px 9px; padding: 5px 8px; border-radius: 999px; background: linear-gradient(180deg, #FFF9DC, #FFEFAE); border: 1.5px solid #E6BF58; font-family: var(--font-title); font-size: 12px; line-height: 1.2; color: #6B4508; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
   .res-bars { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #DCCBA2; box-shadow: inset 0 0 0 1px rgba(110,86,45,0.35); margin: 0 2px 12px; }
   #resBarP { background: linear-gradient(90deg, #FFFFFF, #EFE8D6); box-shadow: inset 0 0 0 1px rgba(120,102,68,0.38); transition: width .4s ease; }
-  #resBarA { background: linear-gradient(90deg, #55555C, #1C1C20); transition: width .4s ease; }
+  #resBarA { background: linear-gradient(90deg, #5B6FB4, #2F3C73); transition: width .4s ease; }
   .best-box {
     background: linear-gradient(160deg, #FFF6D8, #FBE8B0);
     border: 1.5px solid rgba(205,155,50,0.55);
@@ -456,20 +422,59 @@
 
   /* ───── v0.8.1: 사냥꾼 부활 HUD · 부활권 안내 · SEP 26 출석 체크 · 도움말 ───── */
   .ant-side { display: flex; align-items: center; gap: 3px; min-width: 0; flex-shrink: 0; }
+
+  /* ───── v087: 사냥꾼 부활 대기 — 아래 내 여왕집 바로 위 좌·우 분리 · 무배경 · 큰 글씨 ───── */
+  #stageBottomHud { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; pointer-events: none; }
+  #respawnRow { position: absolute; left: 8px; right: 8px; bottom: var(--rb, 24px); display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
   .frog-respawn {
-    font-family: var(--font-body); font-size: 9px; font-weight: 800; line-height: 1;
-    padding: 2px 4px; border-radius: 999px; white-space: nowrap;
-    border: 1px solid rgba(110,150,70,0.65); flex-shrink: 0;
+    font-family: var(--font-title); font-size: 17px; font-weight: 400; line-height: 1.05;
+    letter-spacing: 0.2px; white-space: nowrap; pointer-events: none; flex-shrink: 0;
   }
-  .frog-respawn.p { background: #F3FADF; color: #3D5C1C; }
-  .frog-respawn.a { background: #1E2A16; color: #E8F7C9; border-color: #9AC96A; }
+  .frog-respawn.p {
+    color: #FFFFFF;
+    text-shadow: -1.6px -1.6px 0 #4A3418, 1.6px -1.6px 0 #4A3418, -1.6px 1.6px 0 #4A3418, 1.6px 1.6px 0 #4A3418, 0 0 8px rgba(255,248,214,0.85), 0 3px 6px rgba(40,26,8,0.55);
+  }
+  .frog-respawn.a {
+    color: #FFF7D8;
+    text-shadow: -1.6px -1.6px 0 #2E2214, 1.6px -1.6px 0 #2E2214, -1.6px 1.6px 0 #2E2214, 1.6px 1.6px 0 #2E2214, 0 0 8px rgba(255,248,214,0.7), 0 3px 6px rgba(40,26,8,0.55);
+  }
   .frog-respawn.hidden { display: none; }
-  /* 두 팀 모두 부활 대기 중일 때 중앙 Rise Up/속도 배지를 조금 조여 겹침 방지 (412·360 모두) */
-  .hud-status.has-respawn { margin-left: -4px; margin-right: -4px; }
-  .hud-status.has-respawn .ant-pill { font-size: 9.5px; padding: 3px 6px; }
-  .hud-status.has-respawn .rise-pill { font-size: 8px; padding: 3px 4px; }
-  .hud-status.has-respawn .speed-pill { font-size: 9px; padding: 2px 2px; }
-  .hud-status.has-respawn .hud-center { gap: 1px; }
+  #supportWave { position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--wv, 54px); pointer-events: none; }
+  .support-wave-pill {
+    display: inline-block; font-family: var(--font-title); font-size: 13.5px; line-height: 1.1;
+    padding: 4px 12px 3px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    color: #6B4508; background: linear-gradient(180deg, #FFFAD6, #FFE288);
+    border: 1.5px solid #E8B02A; box-shadow: 0 3px 10px rgba(140,95,15,0.30), inset 0 1px 0 #fff;
+    animation: supportWavePulse 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes supportWavePulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+  #workerPassCount {
+    position: absolute; left: 8px; bottom: var(--pc, 4px); pointer-events: none;
+    font-family: var(--font-title); font-size: 12.5px; line-height: 1.1; white-space: nowrap;
+    color: #7A4E08; background: rgba(255,251,236,0.94); border: 1px solid #E8C477;
+    border-radius: 999px; padding: 3px 9px 2px; box-shadow: 0 2px 6px rgba(90,64,20,0.20);
+  }
+  #workerPassCount.zero { color: #8A7556; border-color: #E0D0AC; }
+
+  /* ───── v087: 🔥 역전! 폭발 줌 임팩트 — 중앙보다 살짝 위(AI 쪽 35%) · 무배경 · 투명 배경 ───── */
+  #reversalFx {
+    position: absolute; left: 50%; top: 35%; z-index: 15; pointer-events: none;
+    display: none; opacity: 0; transform: translate(-50%, -50%) scale(0.35); will-change: transform, opacity;
+  }
+  #reversalFx.show { display: block; animation: reversalBurst 1.05s cubic-bezier(0.16, 0.86, 0.30, 1) forwards; }
+  #reversalFx .reversal-row { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+  #reversalFx .reversal-emoji { display: inline-block; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", Jua, sans-serif; font-size: 40px; line-height: 1; -webkit-text-stroke: 0; filter: drop-shadow(0 3px 6px rgba(80,30,5,0.45)); }
+  #reversalFx .reversal-text {
+    display: inline-block; font-family: var(--font-title); font-weight: 400; font-size: 40px; line-height: 1;
+    letter-spacing: -0.5px; color: #FFE45C; -webkit-text-stroke: 1.6px #FFF7DC; white-space: nowrap;
+    text-shadow: 0 4px 0 #B3301A, -2px -2px 0 #FFF7DC, 2px -2px 0 #FFF7DC, -2px 2px 0 #FFF7DC, 2px 2px 0 #FFF7DC, 0 0 22px rgba(255,214,96,0.95), 0 8px 18px rgba(86,32,6,0.55);
+  }
+  @keyframes reversalBurst {
+    0%   { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+    16%  { opacity: 1; }
+    58%  { transform: translate(-50%, -50%) scale(2.4); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(2.75); opacity: 0; }
+  }
 
   .hud-notice { display: flex; align-items: center; justify-content: center; height: 15px; margin-top: 2px; }
   .ticket-pill {
@@ -612,8 +617,10 @@
     .help-btn { font-size: 11px; padding: 0 8px; }
     .help-btn.warn-open-btn { padding: 0 6px; font-size: 10.5px; }
     .help-btn.trophy-btn { width: 44px; min-width: 44px; padding: 0; font-size: 16px; }
-    .start-top .kicker { font-size: 9.5px; padding: 3px 6px; }
-    .fruit-guide { font-size: 9.5px; padding: 2px 7px; }
+    .start-top .kicker { font-size: 8.6px; padding: 2px 5px; }
+    .help-btn { font-size: 10.5px; padding: 0 6px; }
+    .cal-head h2 { font-size: 17px; gap: 5px; }
+    .cal-sub { font-size: 10px; }
   }
 
   @media (max-width: 380px) {
@@ -628,13 +635,8 @@
     .card { padding-top: 12px; padding-bottom: 11px; }
     /* v0.8.4: 짧은 화면(360×667)에서도 시작 화면 전체가 한 화면에 100% 수납되도록 압축 */
     #startOverlay { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
-    .start-top-card { padding: 6px 10px 7px; }
-    .start-bottom-card { padding: 6px 10px 8px; }
-    .start-top { margin-bottom: 3px; }
-    .start-top-card .game-title { font-size: 20px; margin-bottom: 1px; }
-    .start-top-card .subtitle { font-size: 12px; margin-bottom: 2px; }
-    .start-top-card .team-legend { margin-bottom: 0; }
-    .start-top-card .fruit-guide { display: none; }
+    .start-top { margin-bottom: 2px; }
+    .start-top-card .game-title { font-size: 32px; margin-top: 1px; }
     .start-bottom-card .checkin-card { min-height: 42px; padding: 4px 7px; margin-bottom: 6px; }
     .start-bottom-card .cal-badge { flex-basis: 27px; width: 27px; }
     .start-bottom-card .cal-day { font-size: 14px; }
@@ -642,11 +644,11 @@
     .start-bottom-card .dur-btn { min-height: 42px; padding: 2px 2px; }
     .start-bottom-card .dur-btn .d-name { font-size: 17px; }
     .start-bottom-card .primary-btn { min-height: 46px; font-size: 19px; }
-    .help-card { padding: 10px 13px 9px; }
-    .help-head { margin-bottom: 5px; }
+    .help-card { padding: 8px 12px 6px; }
+    .help-head { margin-bottom: 4px; }
     .help-head h2 { font-size: 19px; }
-    .help-list { gap: 3px; margin-bottom: 7px; }
-    .help-list li { font-size: 13px; line-height: 1.5; gap: 6px; }
+    .help-list { gap: 2px; margin-bottom: 5px; }
+    .help-list li { font-size: 13px; line-height: 1.4; gap: 6px; }
     .help-ico { flex-basis: 18px; font-size: 13px; }
     .help-card .primary-btn { min-height: 44px; font-size: 17px; }
     .warn-card { padding-top: 11px; padding-bottom: 10px; }
@@ -659,13 +661,76 @@
   @media (max-height: 800px) {
     .hud-top { height: 40px; }
     .hud-status { height: 18px; margin-top: 1px; }
-    .game-title { font-size: 21px; }
-    .subtitle { font-size: 12.5px; margin-bottom: 3px; }
     .dur-btn { min-height: 46px; }
     .dur-grid { margin-bottom: 7px; }
     .primary-btn { min-height: 48px; font-size: 19px; }
     .start-bottom-card .primary-btn { min-height: 48px; }
+    /* v087: 360×780 같은 화면에서도 도움말이 스크롤 없이 한 화면에 수납 */
+    .help-list { gap: 3px; margin-bottom: 8px; }
+    .help-list li { font-size: 13px; line-height: 1.42; }
   }
+
+  /* ───── v087: -SEP 26 월별 출석 달력 팝업 (Maze for Pi 방식 · 밝고 산뜻한 햇살 크림) ───── */
+  #checkinOverlay { z-index: 66; }
+  .calendar-card { max-width: 372px; text-align: left; padding: 15px 14px 13px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cal-head h2 { display: flex; align-items: center; gap: 7px; font-family: var(--font-title); font-weight: 400; font-size: 20px; margin: 0; color: #4A3420; white-space: nowrap; }
+  .cal-badge.big { flex: 0 0 28px; width: 28px; }
+  .cal-badge.big .cal-day { font-size: 15px; }
+  .cal-sub { font-size: 11px; font-weight: 800; color: #8A6B3F; white-space: nowrap; }
+  .cal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 9px; }
+  .cal-stat { border-radius: 14px; padding: 7px 8px 6px; text-align: center; border: 1.5px solid; }
+  .cal-stat span { display: block; font-size: 10.5px; font-weight: 800; margin-bottom: 1px; }
+  .cal-stat strong { display: block; font-family: var(--font-title); font-weight: 400; font-size: 17px; line-height: 1.15; white-space: nowrap; }
+  .cal-stat.month { background: linear-gradient(180deg, #FFFCEB, #FFF0BC); border-color: #EAC668; color: #7A4E08; }
+  .cal-stat.month span { color: #8A6B2F; }
+  .cal-stat.streak { background: linear-gradient(180deg, #F1FBEA, #D8F1C4); border-color: #94C56C; color: #35651A; }
+  .cal-stat.streak span { color: #4E7A2C; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; font-size: 11px; font-weight: 800; text-align: center; color: #7A5E36; }
+  .cal-weekdays .sun { color: #E2584A; }
+  .cal-weekdays .sat { color: #3F7FC4; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 9px; }
+  .cal-cell { position: relative; min-height: 40px; border-radius: 10px; border: 1.5px solid #ECDDB8; background: #FFFDF5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #5B4630; }
+  .cal-cell.blank { border-color: transparent; background: transparent; }
+  .cal-cell .cal-dnum { font-family: var(--font-num); font-weight: 700; font-size: 15px; line-height: 1; }
+  .cal-cell.sun .cal-dnum { color: #D9554A; }
+  .cal-cell.sat .cal-dnum { color: #3F7FC4; }
+  .cal-cell.done { background: linear-gradient(180deg, #EAFAD8, #D4F0BA); border-color: #7FB955; color: #2F5A16; }
+  .cal-cell.done .cal-dnum { color: #2F5A16; }
+  .cal-cell .cal-stamp { font-size: 11px; line-height: 1; }
+  .cal-cell.today { border: 2.5px solid #3F9BE8; background: linear-gradient(180deg, #EAF6FF, #D3EBFF); box-shadow: 0 0 0 2px rgba(63,155,232,0.18); }
+  .cal-cell.today.done { background: linear-gradient(180deg, #E6F8E0, #CDEEC0); border-color: #3F9BE8; }
+  .cal-cell .cal-today-tag { font-size: 8.5px; font-weight: 800; line-height: 1; color: #1F6DB0; background: #FFFFFF; border: 1px solid #8FC5EE; border-radius: 999px; padding: 1px 4px; }
+  .cal-reward-line { font-size: 11.5px; line-height: 1.4; font-weight: 700; color: #6B5539; background: rgba(255,251,236,0.95); border: 1.5px dashed #E4C684; border-radius: 12px; padding: 6px 9px; margin-bottom: 9px; text-align: center; word-break: keep-all; }
+  .cal-reward-line b { color: #44631E; font-weight: 800; }
+  .calendar-card .primary-btn { min-height: 48px; font-size: 17px; margin-bottom: 7px; }
+  .calendar-card .ghost-btn { min-height: 44px; }
+
+  /* ───── v088: 연속 도전 보상(5판/10판) 수령 팝업 — 밝은 꿀빛 카드 ───── */
+  #streakOverlay { z-index: 76; }
+  .streak-card { max-width: 348px; text-align: center; padding: 18px 16px 15px; }
+  .streak-burst { font-size: 34px; line-height: 1; margin-bottom: 4px; }
+  .streak-card h2 { font-family: var(--font-title); font-weight: 400; font-size: 23px; line-height: 1.2; margin: 0 0 4px; color: #B8402E; }
+  .streak-sub { font-size: 12.5px; font-weight: 800; color: #6E583D; margin: 0 0 10px; }
+  .streak-reward-chip { display: inline-block; font-family: var(--font-title); font-size: 17px; line-height: 1.2; color: #6B4508; background: linear-gradient(180deg, #FFFAD4, #FFE68E); border: 2px solid #E8B02A; border-radius: 16px; padding: 9px 14px 8px; margin-bottom: 11px; box-shadow: 0 3px 10px rgba(160,110,20,0.22), inset 0 1px 0 #fff; }
+  .streak-reward-chip small { font-family: var(--font-body); font-size: 10.5px; font-weight: 800; color: #8A6B2F; }
+  .streak-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 9px; }
+  .streak-actions .primary-btn { min-height: 50px; font-size: 19px; }
+  .streak-actions .ghost-btn { min-height: 46px; font-size: 15px; border-color: #E2BE6C; background: linear-gradient(180deg, #FFFDF2, #FFF3CC); color: #6B4508; }
+  .streak-ad { margin: 2px 0 9px; padding: 10px 10px 8px; border-radius: 14px; background: rgba(255,251,236,0.95); border: 1.5px solid #E4C684; }
+  .streak-ad-title { font-family: var(--font-title); font-size: 15px; color: #6B4508; margin-bottom: 7px; }
+  .streak-note { font-size: 10.5px; line-height: 1.4; font-weight: 700; color: #8A6B3F; margin: 0; word-break: keep-all; }
+
+  /* ───── v088: 🏆 기록 팝업 안 친구 초대 보상 안내 (Pi 로그인 연동 후 활성화 · 정직 표기) ───── */
+  .invite-box { background: linear-gradient(165deg, #F4FBEA, #E6F4D2); border: 1.5px solid #A8CC7C; border-radius: 14px; padding: 7px 9px 6px; margin-bottom: 9px; }
+  .invite-title { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-title); font-size: 13px; color: #35651A; margin-bottom: 4px; }
+  .invite-title span { font-family: var(--font-body); font-size: 9.5px; font-weight: 800; color: #5C7F36; background: #FFFDF2; border: 1px solid #A8CC7C; border-radius: 999px; padding: 2px 6px; }
+  .invite-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
+  .invite-row { display: flex; align-items: center; gap: 4px; background: rgba(255,253,244,0.92); border: 1px solid #C9E0A8; border-radius: 9px; padding: 3px 5px; min-width: 0; }
+  .invite-row b { font-family: var(--font-title); font-weight: 400; font-size: 11px; color: #35651A; white-space: nowrap; flex-shrink: 0; }
+  .invite-row span { font-size: 9.5px; font-weight: 800; color: #4A5E2C; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .invite-note { font-size: 9.5px; line-height: 1.35; font-weight: 700; color: #5C6E3A; word-break: keep-all; }
+  .invite-note b { color: #35651A; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -709,14 +774,11 @@
     <div class="hud-status" id="hudStatus">
       <div class="ant-side p">
         <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
-        <span class="frog-respawn p hidden" id="playerRespawn" aria-live="polite">🐸 1 · 5초</span>
       </div>
       <div class="hud-center">
-        <span id="risePill" class="rise-pill hidden" aria-live="polite">⚡ Rise Up! 가속 중</span>
         <span id="speedPill" class="speed-pill hidden" aria-live="polite">💨 115%</span>
       </div>
       <div class="ant-side a">
-        <span class="frog-respawn a hidden" id="aiRespawn" aria-live="polite">🐸 1 · 10초</span>
         <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
       </div>
     </div>
@@ -728,30 +790,33 @@
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
     <div id="waitPrompt" class="hidden" aria-live="polite">🍓 과일을 눌러 시작하세요!</div>
+    <div id="reversalFx" aria-hidden="true"><span class="reversal-row"><span class="reversal-emoji">🔥</span> <span class="reversal-text">역전!</span></span></div>
+    <div id="stageBottomHud" aria-hidden="true">
+      <div id="supportWave" class="hidden"><span class="support-wave-pill" id="supportWaveText">🐜 +1 · 15초</span></div>
+      <div id="respawnRow">
+        <span class="frog-respawn p hidden" id="playerRespawn" aria-live="polite">🐸 1 · 5초</span>
+        <span class="frog-respawn a hidden" id="aiRespawn" aria-live="polite">AI 2 · 8초</span>
+      </div>
+      <span id="workerPassCount">🐜 지원권 0장</span>
+    </div>
     <div id="timeWarnBorder" aria-hidden="true" data-level="0" data-warn-on="1"></div>
   </main>
 </div>
 
 <div id="toast" aria-live="polite"></div>
 
-<!-- 시작 화면 (v0.8.4: 위·아래 반투명 카드 + 가운데 열린 실시간 정원 데모 · v0.8.6: 20초 여유 루프) -->
+<!-- 시작 화면 (v087: 외곽 베이지 카드 제거 · 정원·여왕집 전면 개방 · 큰 제목 플로팅 · 버튼 🏆 → ? 도움말 → ⚙️ 설정) -->
 <div id="startOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
   <div class="start-top-card">
     <div class="start-top">
       <div class="kicker">🎨 르누아르 햇살 정원 · v0.8.6</div>
       <div class="start-actions">
-        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 공격 효과음 · 시간 임박 경고">⚙️ 설정</button>
         <button type="button" id="recordBtn" class="help-btn trophy-btn" aria-haspopup="dialog" aria-controls="recordOverlay" aria-label="🏆 기록 · 랭킹">🏆</button>
         <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
+        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 공격 효과음 · 시간 임박 경고">⚙️ 설정</button>
       </div>
     </div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
-    <p class="subtitle">원하는 시간을 골라 즐기는 1:1 AI 대결</p>
-    <div class="team-legend" aria-label="팀 색상 안내">
-      <span class="team-chip p"><i class="dot p"></i>내 개미 · 흰색</span>
-      <span class="team-chip a"><i class="dot a"></i>AI 개미 · 검정</span>
-    </div>
-    <div id="fruitGuide" class="fruit-guide" aria-label="과일 점수표">🍅 10 · 🍓 25 · 🍐 35 · 🍎 45 · 🍈 60 · 🍉 100</div>
   </div>
   <div class="start-window" aria-hidden="true"></div>
   <div class="start-bottom-card">
@@ -796,19 +861,19 @@
       <span class="help-sub">Ant Rush Pi · v0.8.6</span>
     </div>
     <ul class="help-list">
-      <li><span class="help-ico">📅</span><span><b>-SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장!(2판에 1번 자동 적용)</span></li>
-      <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI 개미(검정). 3분·5분 중 골라 즐겨요.</span></li>
-      <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 동시 깃발(FIFO) · 깃발이 없으면 잠시 대기하고 타이머는 계속 가요.</span></li>
+      <li><span class="help-ico">✅</span><span><b>-SEP 26 출석 체크!</b> 매일 오전 9시 리셋 · 5초 부활권 10장(2판에 1번 자동 · 탭하면 달력)</span></li>
+      <li><span class="help-ico">🐜</span><span><b>1:1 정원 대결!</b> 내 개미(흰색) vs AI(검정). 첫 과일을 누르면 타이머 출발!</span></li>
+      <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 깃발(FIFO) · 깃발이 없으면 개미만 쉬어요(타이머는 계속).</span></li>
       <li><span class="help-ico">✨</span><span><b>300점마다 양쪽 자동 투입!</b> 3분 300·600점 / 5분 300·600·900점에 일·병 추가.</span></li>
       <li><span class="help-ico">🐸</span><span><b>청개구리와 말벌이 나타나 개미를 공격해요!</b> 예고 때 탭하면 쫓아낼 수 있어요.</span></li>
       <li><span class="help-ico">👑</span><span><b>여왕개미는 여왕집에서 안전하게!</b> 받은 과일을 먹으며 하트를 띄워요.</span></li>
-      <li><span class="help-ico">🔒</span><span><b>결과 화면 5초 잠금!</b> 판이 끝나면 두 버튼이 5초 동안 잠겨 실수로 눌리지 않아요.</span></li>
       <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 10초 뒤 여왕집에서 부활! (부활권 적용 판은 내 개미 5초)</span></li>
-      <li><span class="help-ico">🚨</span><span><b>막판 20초 경고!</b> 화면 전체에 주황빛이 은은하게 깜빡여요. ⚙️ 설정에서 ON/OFF · 밝기 1~5단계.</span></li>
+      <li><span class="help-ico">🐜</span><span><b>15초 일꾼 지원권!</b> 50점 뒤지면 자동 1마리 · 100점+ 뒤지면 2마리 (3분 3장/5분 5장 · 3일 기간제 먼저 · AI 대결 전용)</span></li>
+      <li><span class="help-ico">🏆</span><span><b>연속 도전 보상!</b> 5판 3승 → 2장 · 10판 6승 → 5장 · 10판 5승 5패 → 1장 (광고 시 최대 1.5배 · 3일 기간제)</span></li>
+      <li><span class="help-ico">🚨</span><span><b>막판 20초 경고!</b> 주황빛이 은은하게 깜빡여요. ⚙️ 설정에서 ON/OFF · 밝기 1~5단계.</span></li>
       <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 3분 100→125→150%, 5분 100→112.5→150%, 막판 30초는 200% 스퍼트!</span></li>
-      <li><span class="help-ico">⚡</span><span><b>Rise Up! 자동 발동</b> — 100점(5분 200점) 이상 뒤지면 내 개미 ×1.75 가속, 30점 이내면 자동 종료.</span></li>
-      <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회!</b> 홀수 판(1·3·5…)만, 짝수 판은 대기 없이 바로 이어져요.</span></li>
-      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·사냥꾼·배경음악 모두 멈춰요.</span></li>
+      <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회!</b> 홀수 판(1·3·5…)만, 짝수 판은 바로 이어져요.</span></li>
+      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·사냥꾼·음악 모두 멈춰요. (결과 버튼 5초 잠금)</span></li>
     </ul>
     <button type="button" id="helpCloseBtn" class="primary-btn">닫기</button>
   </div>
@@ -838,6 +903,16 @@
       <div class="rec-row"><span class="rec-label">전체 유저 평균</span><strong class="rec-val" id="recordGlobalAvg">-</strong></div>
       <div class="record-pending-box" id="recordPending">🏆 전체 랭킹 · 상위 랭킹 보드는 랭킹 서버 연결 준비 중이에요.<br>연결되면 전체 등수(N위) · 전체 유저 평균 · 상위 랭킹이 여기에 표시돼요.</div>
     </div>
+    <div class="invite-box" id="inviteBox">
+      <div class="invite-title">🎁 친구 초대 보상 <span>Pi 로그인 연동 후 활성화</span></div>
+      <div class="invite-grid">
+        <div class="invite-row"><b>1명</b><span>나·친구 각 5장 (영구)</span></div>
+        <div class="invite-row"><b>3명</b><span>+3장</span></div>
+        <div class="invite-row"><b>7명</b><span>+5장</span></div>
+        <div class="invite-row"><b>10명</b><span>+10장 · 무한 반복</span></div>
+      </div>
+      <div class="invite-note">1·3·7·10명 사다리 무한 반복 · 공개 표시는 Pi username 앞 3글자 + *** (예: shi***) · 초대받은 친구 첫 판 완주 시 양쪽 지급<br><b>Pi 로그인 연동 후 활성화됩니다.</b></div>
+    </div>
     <button type="button" id="recordCloseBtn" class="primary-btn">닫기</button>
   </div>
 </div>
@@ -847,7 +922,7 @@
   <div class="card warn-card" role="dialog" aria-modal="true" aria-labelledby="warnCfgTitle">
     <div class="warn-head">
       <h2 id="warnCfgTitle">⚙️ 설정</h2>
-      <span class="warn-sub">배경음악 · 공격 효과음 · 경고</span>
+      <span class="warn-sub">v0.8.6 · 배경음악 · 효과음 · 경고</span>
     </div>
     <p class="warn-desc">잔잔한 배경음악(기본 ON)과 사냥꾼 공격 효과음(기본 ON · 실제 경기 중에만)이 흐르고, 3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 전체에 옅은 <b>주황색</b> 빛이 숨 쉬듯 깜빡이며 종료 임박을 알려요. 밝기는 1~5단계에서 고를 수 있어요.</p>
     <div class="warn-row" id="bgmCfgRow">
@@ -886,6 +961,7 @@
       </div>
     </div>
     <div id="resStory" class="res-story" aria-live="polite">🐸 잡힘 나 0 · AI 0  |  쫓아냄 0회  |  역전 0회</div>
+    <div id="resStreakLine" class="res-streak-line" aria-live="polite">연속 도전 0/10판 · 0승 0패</div>
     <div class="res-bars" aria-hidden="true">
       <div id="resBarP" style="width:50%"></div>
       <div id="resBarA" style="width:50%"></div>
@@ -901,6 +977,45 @@
       <button type="button" id="retryBtn" class="primary-btn">다시 하기</button>
       <button type="button" id="resultTimeBtn" class="ghost-btn">처음으로</button>
     </div>
+  </div>
+</div>
+
+<!-- v087: -SEP 26 월별 출석 달력 팝업 -->
+<div id="checkinOverlay" class="overlay hidden">
+  <div class="card calendar-card" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="cal-head">
+      <h2 id="calTitle"><span class="cal-badge big" aria-hidden="true"><span class="cal-top">-SEP</span><span class="cal-day">26</span></span><span id="calMonthLabel">출석 달력</span></h2>
+      <span class="cal-sub">매일 오전 9시 리셋</span>
+    </div>
+    <div class="cal-stats">
+      <div class="cal-stat month"><span>이번 달 출석</span><strong id="calMonthCount">이번 달 0일</strong></div>
+      <div class="cal-stat streak"><span>이어서 출석 중</span><strong id="calStreakCount">연속 0일</strong></div>
+    </div>
+    <div class="cal-weekdays" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+    <div id="calGrid" class="cal-grid"></div>
+    <div class="cal-reward-line">🎁 매일 출석 <b>🐸🐝 5초 부활권 10장</b> · 24시간 유효 · 2판에 1번 자동 적용</div>
+    <button type="button" id="calClaimBtn" class="primary-btn">오늘 출석 체크 · 5초 부활권 10장 받기</button>
+    <button type="button" id="calCloseBtn" class="ghost-btn">닫기</button>
+  </div>
+</div>
+
+<!-- v088: 연속 도전 보상(5판/10판) 수령 팝업 -->
+<div id="streakOverlay" class="overlay hidden">
+  <div class="card streak-card" role="dialog" aria-modal="true" aria-labelledby="streakTitle">
+    <div class="streak-burst" aria-hidden="true">🎉</div>
+    <h2 id="streakTitle">연속 도전 5판 달성!</h2>
+    <p id="streakSub" class="streak-sub">3승 2패 · 60% 이상 달성!</p>
+    <div class="streak-reward-chip" id="streakRewardChip">🐜 15초 일꾼 지원권 2장 <small>(3일 기간제)</small></div>
+    <div class="streak-actions" id="streakActions">
+      <button type="button" id="streakBaseBtn" class="primary-btn">2장 받기</button>
+      <button type="button" id="streakAdBtn" class="ghost-btn">📺 광고 보고 1.5배 (3장) 받기</button>
+    </div>
+    <div id="streakAdBox" class="streak-ad hidden">
+      <div class="streak-ad-title" id="streakAdTitle">📺 모의 광고 재생 중… (2초)</div>
+      <div class="ad-bar" aria-hidden="true"><div id="streakAdFill" class="ad-bar-fill"></div></div>
+      <div class="ad-note" id="streakAdNote">잠시 후 자동으로 보상이 지급돼요</div>
+    </div>
+    <p class="streak-note">✨ 5판 3승 → 2장 · 10판 6승 → 5장 · 10판 5승 5패 → 1장 (10판 1사이클 · 3일 기간제 · 광고로 최대 1.5배)</p>
   </div>
 </div>
 
@@ -924,12 +1039,12 @@
   //   3분: 시작 일4·병0 → 300점 일+1·병+1(일5·병1) → 600점 일+1(일6·병1)
   //   5분: 시작 일5·병0 → 300점 일+1·병+1(일6·병1) → 600점 일+1·병+1(일7·병2) → 900점 일+1·병+1(일8·병3)
   const DURATIONS = [
-    { sec: 180, label: "3분", tier: 1, startWorkers: 4, maxWorkers: 6, maxSoldiers: 1, supportGap: 100,
+    { sec: 180, label: "3분", tier: 1, startWorkers: 4, maxWorkers: 6, maxSoldiers: 1,
       speedSteps: [1.00, 1.25, 1.50], finalSpurtMult: 2.00, finalSpurtSec: 30,
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 0 } ],
       milestoneHint: "3분: 300점 일+1·병+1 → 600점 일+1",
       regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 },
-    { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3, supportGap: 200,
+    { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3,
       speedSteps: [1.00, 1.125, 1.25, 1.375, 1.50], finalSpurtMult: 2.00, finalSpurtSec: 30,
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 1 }, { score: 900, workers: 1, soldiers: 1 } ],
       milestoneHint: "5분: 300점 일+1·병+1 → 600점 일+1·병+1 → 900점 일+1·병+1",
@@ -939,9 +1054,8 @@
     WORKER_SPEED: 64,
     SOLDIER_SPEED: 68,
     SOLDIER_RANGE: 95,
-    RISE_UP_STOP_GAP: 30,
-    RISE_UP_MULT: 1.75,
-    PLAYER_SPEED_CAP: 2.20, // v0.8.6: Rise Up(×1.75) + 속도 상승·막판 스퍼트(200%) 중복 시 내 개미 배율 상한
+    // v087: 구 자동 가속(Rise-Up) 완전 제거 — 내 개미는 속도 상승·막판 스퍼트(최대 200%)만으로 달린다.
+    PLAYER_SPEED_CAP: 2.20, // 속도 상승·막판 스퍼트(200%) 안전 상한
     FINAL_SPURT_MULT: 2.00, FINAL_SPURT_SEC: 30, REVERSAL_COOLDOWN_SEC: 15,
     END_AD_TIME: 3.0,
     SOLDIER_HIT_DIST: 21,
@@ -986,6 +1100,38 @@
     TICKET_USE: { 180: 1, 300: 2 },
     REWARD_LABEL: "🐸🐝 5초 부활권"
   };
+  // v088: 15초 일꾼 지원권 (단일 권종 · 자동 투입 · AI 대결 전용)
+  //   수동 +지원 버튼 없음 — 50~99점 뒤지면 1마리, 100점+ 뒤지면 2마리, 15초 후 재판정.
+  //   판당 예산: 3분 3장(45초분) · 5분 5장(75초분) · 실제 = min(필요, 남은 장수, 남은 예산).
+  const WORKER_PASS = {
+    DURATION_SEC: 15,
+    TIMED_DAYS: 3,
+    TIMED_MS: 3 * 24 * 3600 * 1000,
+    BUDGET: { 180: 3, 300: 5 },
+    TRIGGER_1: 50,
+    TRIGGER_2: 100,
+    AI_ONLY_NOTE: "AI 대결 전용 (추후 사람 대 사람 PvP 다자 모드에는 미적용)"
+  };
+  // v088: 연속 도전(10판 1사이클) 승률 보상 — 세션 단위(sessionStorage) · 3일 기간제
+  const STREAK_RULES = {
+    CYCLE: 10, MID_GAMES: 5, MID_WINS: 3,
+    END_WINS: 6, CONSOL_WINS: 5,
+    MID_BASE: 2, MID_AD: 3,
+    END_BASE: 5, END_AD: 8,
+    CONSOL_BASE: 1, CONSOL_AD: 2,
+    TIMED_DAYS: 3,
+    AD_SEC: 2.2
+  };
+  // v087: 티 안 나는 AI 소프트 페이싱 — 점수 직접 조작 절대 금지(오직 AI 속도·판단 템포·과일 우선순위만 조절)
+  const AI_PACING = {
+    EASE_FROM: 50, EASE_MID: 80, EASE_FULL: 100, EASE_OFF: 30, // AI 리드 50~80 약하게 · 80~100 강하게 · 30 이내 복귀
+    CHASE_FROM: 30, CHASE_FULL: 80,                            // 플레이어가 30+ 앞서면 슬쩍 따라붙어 50+ 격차 방지
+    LATE_SEC: 30, CLOSE_MARGIN: 10,                            // 막판 30초 ±10점 초박빙 지향
+    BIG_SPLIT_BITES: 2, BIG_SPLIT_PRIORITY: 2.4,               // 수박·멜론 2입 차면 AI가 자연스럽게 합류
+    EASE_SPEED: 0.24, CHASE_SPEED: 0.12,
+    AI_STREAK_GUARD: { speed: 0.83, tempo: 1.45, big: 0.55 },
+    PLAYER_STREAK_TIGHTEN: { speed: 1.07, tempo: 0.86, big: 1.25 }
+  };
   const LS_KEYS = {
     matchCount: "antWars.matchCount",
     ticketDay: "antWars.ticketDay",
@@ -993,11 +1139,17 @@
     ticketResolved: "antWars.ticketResolved",
     checkinDay: "antWars.checkinDay",
     checkinStreak: "antWars.checkinStreak",
+    checkinDates: "antWars.checkinDates",     // v087: 출석한 날짜 키 배열 ["YYYY-MM-DD", ...] (오전 9시 기준 하루)
     warnSettings: "antWars.warnSettings",
     audioSettings: "antWars.audioSettings",
     matchHistory: "antWars.matchHistory",     // v0.8.6: 판 기록 배열 [{ mode, score, aiScore, ts }]
-    tapHintDone: "antWars.tapHintDone"        // v0.8.6: 첫 과일 탭 손짓 힌트 1회 완료 플래그
+    tapHintDone: "antWars.tapHintDone",       // v0.8.6: 첫 과일 탭 손짓 힌트 1회 완료 플래그
+    streakSide: "antWars.streakSide",         // v087: 최근 연승 주인 ("player" | "ai" | "")
+    streakCount: "antWars.streakCount",       // v087: 최근 연승 횟수 (연승 상한 2 보정의 근거)
+    passTimed: "antWars.workerPassTimed",     // v088: 3일 기간제 일꾼 지원권 [{ at, exp }] (만료 빠른 순)
+    passPerm: "antWars.workerPassPerm"        // v088: 영구 일꾼 지원권 장수
   };
+  const SESSION_KEYS = { streak: "antWars.sessionStreak" }; // v088: 세션 연속 도전(10판 1사이클) — 탭을 닫으면 0/10
   const HISTORY_MAX = 500;                  // v0.8.6: 로컬 판 기록 보관 상한
 
   // v0.8.6: 막판 20초 시간 임박 경고 — 주황색(#FF9500 / #FFB020) 단일 통일 + 화면 전체 은은한 깜빡임
@@ -1019,7 +1171,7 @@
   // v0.6: 개미 크기 v0.5(0.82)의 약 2/3 = 0.55 & 팀 컬러(내 팀 흰색 · AI 팀 검정색)
   const ANT_SCALE = 0.55;
   const ANT_PALETTE = {
-    player: { body: "#FFFDF4", hi: "#FFFFFF", edge: "#6E6656", dark: "#4A4436", leg: "#756E5E", helm: "#3F392C", eye: "#332E24", chevron: "#B57A12" },
+    player: { body: "#FFFDF4", hi: "#FFFFFF", edge: "#6E6656", dark: "#4A4436", leg: "#635A46", helm: "#3F392C", eye: "#332E24", chevron: "#B57A12" },
     ai:     { body: "#26262B", hi: "#5C5C66", edge: "#08080A", dark: "#DDDDE4", leg: "#141417", helm: "#E6E4DA", eye: "#F6F2E2", chevron: "#FFD76E" }
   };
   // v0.7: 고득점 과일(멜론·수박)은 정중앙(0.50)보다 내 쪽(여왕집·아래쪽)으로 10~15% 아래인 y 0.60~0.65에 스폰
@@ -1074,7 +1226,6 @@
   const aiScoreEl = $("aiScore");
   const playerAntsEl = $("playerAnts");
   const aiAntsEl = $("aiAnts");
-  const risePillEl = $("risePill");
   const speedPillEl = $("speedPill");
   const duelBarEl = $("duelBar");
   const barPlayerEl = $("barPlayer");
@@ -1139,6 +1290,32 @@
   const recGlobalAvgEl = $("recordGlobalAvg");
   const recPendingEl = $("recordPending");
   const resStoryEl = $("resStory");
+  // v087 refs — 🔥 역전! 폭발 연출 · 아래 여왕집 위 부활 HUD · 지원권 상태 · 출석 달력
+  const reversalFxEl = $("reversalFx");
+  const respawnRowEl = $("respawnRow");
+  const supportWaveEl = $("supportWave");
+  const supportWaveTextEl = $("supportWaveText");
+  const workerPassCountEl = $("workerPassCount");
+  const checkinOverlay = $("checkinOverlay");
+  const calMonthLabelEl = $("calMonthLabel");
+  const calMonthCountEl = $("calMonthCount");
+  const calStreakCountEl = $("calStreakCount");
+  const calGridEl = $("calGrid");
+  const calClaimBtn = $("calClaimBtn");
+  const calCloseBtn = $("calCloseBtn");
+  const resStreakLineEl = $("resStreakLine");
+  // v088 refs — 연속 도전 보상 수령 팝업
+  const streakOverlay = $("streakOverlay");
+  const streakTitleEl = $("streakTitle");
+  const streakSubEl = $("streakSub");
+  const streakRewardChipEl = $("streakRewardChip");
+  const streakActionsEl = $("streakActions");
+  const streakBaseBtn = $("streakBaseBtn");
+  const streakAdBtn = $("streakAdBtn");
+  const streakAdBox = $("streakAdBox");
+  const streakAdTitle = $("streakAdTitle");
+  const streakAdFill = $("streakAdFill");
+  const streakAdNote = $("streakAdNote");
 
   /* ───────────────────────── State ───────────────────────── */
   const state = {
@@ -1154,7 +1331,21 @@
     timeLeft: 180,
     playerScore: 0,
     aiScore: 0,
-    supportActive: false, // v0.7: 자동 Rise Up! 가속 (뒤질 때 즉시 발동 · 30점 이내면 종료)
+    started: false,       // v087: 첫 과일 탭 순간 true — 그 전까지 타이머·경기 시간 정지
+    // v087: 티 안 나는 AI 소프트 페이싱 (ease·chase·closeEase·waveNudge 는 0..1 스무딩 값)
+    pacing: { ease: 0, chase: 0, closeEase: 0, waveNudge: 0, speedMult: 1, tempoMult: 1, bigPriority: 1, mode: "normal", aiLead: 0, playerLead: 0 },
+    // v088: 15초 일꾼 지원권 — 3일 기간제(만료 시각 배열) 먼저 · 그다음 영구
+    workerPass: { timed: [], perm: 0 },
+    wave: { active: false, tLeft: 0, total: WORKER_PASS.DURATION_SEC, count: 0, cost: 0, ids: [], seq: 0, startedAt: 0 },
+    waveBudgetUsed: 0,    // 이번 판 사용한 장수 (3분 최대 3 · 5분 최대 5)
+    // v088: 세션 연속 도전(10판 1사이클) 진행 상황 · 보상 대기
+    session: { played: 0, wins: 0, losses: 0, ties: 0 },
+    pendingStreakReward: null,
+    streakAd: { active: false, tLeft: 0, total: STREAK_RULES.AD_SEC, reward: 0 },
+    lastStreakLine: "",
+    streakSide: "",       // v087: 최근 연승 주인 (localStorage antWars.streakSide)
+    streakCount: 0,       // v087: 최근 연승 횟수 (localStorage antWars.streakCount)
+    checkinDates: [],     // v087: 출석 날짜 목록 (localStorage antWars.checkinDates)
     adLeft: 0,            // 매판 종료 모의 광고 남은 시간
     adDone: false,
     adPending: null,      // v0.8: 광고 끝난 뒤 자동으로 실행할 동작 ("restart" | "home")
@@ -1186,7 +1377,7 @@
     speedStepIdx: 0,      // v0.8: 1분 단위 속도 단계 (0 = 100%)
     lastSpeedToast: "",
     finalSpurtFired: false, // v0.8.6: 막판 30초 200% 스퍼트 토스트 1회 플래그
-    reversal: { wasBehind: false, count: 0, lastAt: -999 }, // v0.8.6: 열세 경험 후 앞지르기(🔥 역전!) 기록
+    reversal: { wasBehind: false, count: 0, lastAt: -999, fxCount: 0, fxShown: false, fxTimer: 0 }, // v0.8.6: 열세 경험 후 앞지르기(🔥 역전!) · v087: 폭발 줌 연출
     hintDone: false,      // v0.8.6: 첫 과일 탭 손짓 힌트 완료(1회)
     recordTab: 180,       // v0.8.6: 🏆 기록 팝업 현재 탭 (180 | 300)
     matchHistory: [],     // v0.8.6: 판 기록 [{ mode, score, aiScore, ts }]
@@ -1310,9 +1501,102 @@
     state.ticketResolvedKey = lsGet(LS_KEYS.ticketResolved) || "";
     state.checkinDay = lsGet(LS_KEYS.checkinDay) || "";
     state.checkinStreak = Math.max(0, parseInt(lsGet(LS_KEYS.checkinStreak) || "0", 10) || 0);
+    // v087: 출석 날짜 목록 (예전 저장값 checkinDay 도 날짜 목록으로 이어 받음) · 최근 연승
+    state.checkinDates = loadCheckinDates();
+    if (state.checkinDay && state.checkinDates.indexOf(state.checkinDay) < 0) {
+      state.checkinDates.push(state.checkinDay);
+      state.checkinDates.sort();
+      saveCheckinDates();
+    }
+    state.streakSide = lsGet(LS_KEYS.streakSide) || "";
+    if (state.streakSide !== "player" && state.streakSide !== "ai") state.streakSide = "";
+    state.streakCount = Math.max(0, parseInt(lsGet(LS_KEYS.streakCount) || "0", 10) || 0);
+    if (!state.streakSide) state.streakCount = 0;
+    // v088: 일꾼 지원권 불러오기(만료분 정리)
+    loadWorkerPass();
+    // v088: 세션 연속 도전 (sessionStorage — 탭을 닫으면 다음 방문은 0/10)
+    sessionStreakLoad();
     // v0.8.6: 첫 과일 탭 힌트 1회 플래그 · 로컬 판 기록 불러오기
     state.hintDone = lsGet(LS_KEYS.tapHintDone) === "1";
     state.matchHistory = loadMatchHistory();
+  }
+  /* ───────────────────────── v087: 출석 날짜 목록 · 월별 달력 ─────────────────────────
+     하루 경계는 오전 9시(dayKey = (now - 9h)의 날짜) — 달력도 같은 기준의 '출석 하루'로 표시한다. */
+  function loadCheckinDates() {
+    try {
+      const arr = JSON.parse(lsGet(LS_KEYS.checkinDates) || "[]");
+      if (Array.isArray(arr)) {
+        const seen = {}, out = [];
+        for (let i = 0; i < arr.length; i++) {
+          const k = String(arr[i] || "");
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && !seen[k]) { seen[k] = 1; out.push(k); }
+        }
+        out.sort();
+        return out;
+      }
+    } catch (e) {}
+    return [];
+  }
+  function saveCheckinDates() { lsSet(LS_KEYS.checkinDates, JSON.stringify(state.checkinDates)); }
+  function streakFromDates(dates, ms) {
+    const set = {};
+    for (let i = 0; i < dates.length; i++) set[dates[i]] = 1;
+    const today = dayKeyOf(ms);
+    let d = shiftedDate(ms);
+    if (!set[today]) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1); // 오늘 아직 전이면 어제 기준 연속
+    let n = 0, guard = 0;
+    while (set[dayKeyFromDate(d)] && guard++ < 400) {
+      n++;
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+    }
+    return n;
+  }
+  function calNowParts(ms) {
+    const d = shiftedDate(ms);
+    return { y: d.getFullYear(), m: d.getMonth(), today: d.getDate() };
+  }
+  function renderCheckinCalendar() {
+    if (!calGridEl) return;
+    const now = nowMs(), p = calNowParts(now);
+    const ym = p.y + "-" + String(p.m + 1).padStart(2, "0");
+    const set = {};
+    let monthCount = 0;
+    for (let i = 0; i < state.checkinDates.length; i++) {
+      const k = state.checkinDates[i];
+      set[k] = 1;
+      if (k.indexOf(ym + "-") === 0) monthCount++;
+    }
+    if (calMonthLabelEl) calMonthLabelEl.textContent = p.y + "년 " + (p.m + 1) + "월 출석 달력";
+    if (calMonthCountEl) calMonthCountEl.textContent = "이번 달 " + monthCount + "일";
+    if (calStreakCountEl) calStreakCountEl.textContent = "연속 " + streakFromDates(state.checkinDates, now) + "일";
+    const firstDow = new Date(p.y, p.m, 1).getDay();
+    const daysInMonth = new Date(p.y, p.m + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell blank"></div>';
+    for (let day = 1; day <= daysInMonth; day++) {
+      const key = ym + "-" + String(day).padStart(2, "0");
+      const done = !!set[key], isToday = day === p.today;
+      const dow = (firstDow + day - 1) % 7;
+      const cls = "cal-cell" + (done ? " done" : "") + (isToday ? " today" : "") + (dow === 0 ? " sun" : (dow === 6 ? " sat" : ""));
+      html += '<div class="' + cls + '" data-day="' + day + '" data-key="' + key + '"' + (isToday ? ' aria-current="date"' : "") + '>' +
+        '<span class="cal-dnum">' + day + '</span>' +
+        (done ? '<span class="cal-stamp" aria-label="출석 완료">✅</span>' : (isToday ? '<span class="cal-today-tag">오늘</span>' : "")) +
+        '</div>';
+    }
+    calGridEl.innerHTML = html;
+    const claimed = state.checkinDay === dayKeyOf(now);
+    if (calClaimBtn) {
+      calClaimBtn.disabled = claimed;
+      calClaimBtn.textContent = claimed ? ("✅ 오늘 출석 완료 · 잔여 " + state.tickets + "장") : ("오늘 출석 체크 · 5초 부활권 " + CHECKIN.DAILY_TICKETS + "장 받기");
+    }
+  }
+  function openCheckinCalendar() {
+    if (!checkinOverlay) return;
+    renderCheckinCalendar();
+    checkinOverlay.classList.remove("hidden");
+  }
+  function closeCheckinCalendar() {
+    if (checkinOverlay) checkinOverlay.classList.add("hidden");
   }
   /* ───────────────────────── v0.8.6: 로컬 판 기록 (기록 · 랭킹 팝업 평균 계산) ─────────────────────────
      판이 끝날 때마다 { mode, score, aiScore, ts } 를 localStorage antWars.matchHistory 배열에 쌓고,
@@ -1373,6 +1657,7 @@
   function claimedToday() { return state.checkinDay === dayKeyOf(nowMs()); }
   function effectiveStreak() {
     const now = nowMs(), today = dayKeyOf(now);
+    if (state.checkinDates && state.checkinDates.length) return streakFromDates(state.checkinDates, now);
     if (state.checkinDay === today || state.checkinDay === yesterdayKeyOf(now)) return state.checkinStreak;
     return 0;
   }
@@ -1404,16 +1689,20 @@
     refreshDaily();
     const now = nowMs(), today = dayKeyOf(now);
     if (state.checkinDay === today) {
-      toast("📅 오늘은 이미 출석했어요 · 오전 9시에 다시 열려요");
+      toast("✅ 오늘은 이미 출석했어요 · 오전 9시에 다시 열려요");
+      if (checkinOverlay && !checkinOverlay.classList.contains("hidden")) renderCheckinCalendar();
       return false;
     }
     if (state.checkinDay === yesterdayKeyOf(now)) state.checkinStreak = state.checkinStreak + 1;
     else state.checkinStreak = 1;
     state.checkinDay = today;
+    if (state.checkinDates.indexOf(today) < 0) { state.checkinDates.push(today); state.checkinDates.sort(); }
+    state.checkinStreak = Math.max(state.checkinStreak, streakFromDates(state.checkinDates, now));
     state.tickets = CHECKIN.DAILY_TICKETS;
-    saveTickets(); saveCheckin();
+    saveTickets(); saveCheckin(); saveCheckinDates();
     syncCheckinUI();
-    toast("📅 출석 체크 완료! 🐸🐝 5초 부활권 " + CHECKIN.DAILY_TICKETS + "장 지급!");
+    if (checkinOverlay && !checkinOverlay.classList.contains("hidden")) renderCheckinCalendar();
+    toast("✅ 출석 체크 완료! 🐸🐝 5초 부활권 " + CHECKIN.DAILY_TICKETS + "장 지급!");
     return true;
   }
   // 2판에 1번(1·3·5·7판…) 자동 적용 — 3분 1장 · 5분 2장.
@@ -1478,6 +1767,331 @@
       ticketPillEl.classList.toggle("on", !!state.ticketApplied);
     }
   }
+  /* ───────────────────────── v088: 15초 일꾼 지원권 저장소 (3일 기간제 → 영구 순 차감) ───────────────────────── */
+  function loadWorkerPass() {
+    let timed = [];
+    try {
+      const raw = lsGet(LS_KEYS.passTimed);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) {
+        const now = nowMs();
+        for (let i = 0; i < arr.length; i++) {
+          const e = arr[i];
+          if (!e) continue;
+          const exp = Number(e.exp), at = Number(e.at) || 0;
+          if (isFinite(exp) && exp > now) timed.push({ at: at, exp: exp });
+        }
+      }
+    } catch (e) { timed = []; }
+    timed.sort(function (a, b) { return a.exp - b.exp; });
+    state.workerPass.timed = timed;
+    state.workerPass.perm = Math.max(0, parseInt(lsGet(LS_KEYS.passPerm) || "0", 10) || 0);
+    saveWorkerPass();
+  }
+  function saveWorkerPass() {
+    lsSet(LS_KEYS.passTimed, JSON.stringify(state.workerPass.timed));
+    lsSet(LS_KEYS.passPerm, String(state.workerPass.perm));
+  }
+  function expireWorkerPass() {
+    const now = nowMs();
+    const before = state.workerPass.timed.length;
+    state.workerPass.timed = state.workerPass.timed.filter(function (e) { return e.exp > now; });
+    if (state.workerPass.timed.length !== before) saveWorkerPass();
+  }
+  function workerPassTimedCount() { expireWorkerPass(); return state.workerPass.timed.length; }
+  function workerPassTotal() { return workerPassTimedCount() + Math.max(0, state.workerPass.perm); }
+  function grantWorkerPassTimed(n, days) {
+    const now = nowMs();
+    const exp = now + (days || WORKER_PASS.TIMED_DAYS) * 24 * 3600 * 1000;
+    for (let i = 0; i < n; i++) state.workerPass.timed.push({ at: now, exp: exp });
+    state.workerPass.timed.sort(function (a, b) { return a.exp - b.exp; });
+    saveWorkerPass();
+    syncSupportUi();
+  }
+  function grantWorkerPassPerm(n) { state.workerPass.perm = Math.max(0, state.workerPass.perm + n); saveWorkerPass(); syncSupportUi(); }
+  // 3일 기간제(만료 빠른 순)부터 먼저 차감하고, 다 쓰면 영구 차감
+  function spendWorkerPass(n) {
+    expireWorkerPass();
+    let left = Math.max(0, Math.floor(n));
+    const want = left;
+    while (left > 0 && state.workerPass.timed.length) { state.workerPass.timed.shift(); left--; }
+    if (left > 0) { const use = Math.min(left, state.workerPass.perm); state.workerPass.perm -= use; left -= use; }
+    saveWorkerPass();
+    return want - left;
+  }
+  function waveBudgetMax() { return WORKER_PASS.BUDGET[Number(state.selectedDuration)] || WORKER_PASS.BUDGET[180]; }
+  function syncSupportUi() {
+    if (workerPassCountEl) {
+      const n = workerPassTotal();
+      const txt = "🐜 지원권 " + n + "장";
+      if (workerPassCountEl.textContent !== txt) workerPassCountEl.textContent = txt;
+      workerPassCountEl.classList.toggle("zero", n <= 0);
+    }
+    if (supportWaveEl && supportWaveTextEl) {
+      if (state.wave.active) {
+        const em = state.wave.count >= 2 ? "🐜🐜" : "🐜";
+        const sec = Math.max(0, Math.ceil(state.wave.tLeft - 1e-6));
+        const txt = em + " +" + state.wave.count + " · " + sec + "초";
+        if (supportWaveTextEl.textContent !== txt) supportWaveTextEl.textContent = txt;
+        supportWaveEl.classList.remove("hidden");
+      } else {
+        supportWaveEl.classList.add("hidden");
+      }
+    }
+  }
+  /* v088: 15초 일꾼 지원권 자동 투입 — 게임 중 버튼 없음, 점수 상황 따라 게임이 알아서 출격.
+     · 50~99점 뒤짐 → 1마리 · 100점+ 뒤짐 → 2마리 · 15초 끝난 뒤에만 다음 웨이브 재판정
+     · 실제 마릿수 = min(필요, 남은 보유 장수, 판당 남은 예산) — 음수·중복 발동 불가 */
+  function startWorkerWave() {
+    if (state.wave.active) return 0;
+    const deficit = state.aiScore - state.playerScore;
+    if (deficit < WORKER_PASS.TRIGGER_1) return 0;
+    const needed = deficit >= WORKER_PASS.TRIGGER_2 ? 2 : 1;
+    const budgetLeft = Math.max(0, waveBudgetMax() - state.waveBudgetUsed);
+    const ticketsLeft = workerPassTotal();
+    const actual = Math.min(needed, ticketsLeft, budgetLeft);
+    if (actual <= 0) return 0;
+    const spent = spendWorkerPass(actual);
+    if (spent <= 0) return 0;
+    state.waveBudgetUsed += spent;
+    state.wave.seq = (state.wave.seq || 0) + 1;
+    const ids = [];
+    for (let i = 0; i < spent; i++) {
+      const a = spawnAnt("player", "worker", true);
+      a.workerPass = true;
+      a.waveId = state.wave.seq;
+      ids.push(a.id);
+      if (!state.simSilent) { addRing(a.x, a.y, "#FFD45C"); addSparkle(a.x, a.y); }
+    }
+    state.wave.active = true;
+    state.wave.tLeft = WORKER_PASS.DURATION_SEC;
+    state.wave.total = WORKER_PASS.DURATION_SEC;
+    state.wave.count = spent;
+    state.wave.cost = spent;
+    state.wave.ids = ids;
+    state.wave.startedAt = state.elapsed;
+    if (!state.simSilent) toast("🐜 일꾼 지원권 " + spent + "장 사용 · " + spent + "마리 15초 출격!");
+    syncSupportUi();
+    syncBadges();
+    return spent;
+  }
+  function endWorkerWave() {
+    const w = state.wave;
+    if (!w || !w.active) return;
+    for (let i = 0; i < w.ids.length; i++) {
+      const a = getAntById(w.ids[i]);
+      if (!a) continue;
+      const idx = ants.indexOf(a);
+      if (idx >= 0) ants.splice(idx, 1);
+      if (!state.simSilent) addSparkle(a.x, a.y);
+    }
+    w.active = false; w.tLeft = 0; w.count = 0; w.cost = 0; w.ids = [];
+    syncSupportUi();
+    syncBadges();
+  }
+  function updateWorkerPass(dt) {
+    if (!state.started || state.phase !== "playing") return;
+    if (state.wave.active) {
+      state.wave.tLeft -= dt;
+      if (state.wave.tLeft <= 0) endWorkerWave();
+    }
+    if (state.wave.active) return; // 한 번에 한 세트 — 15초 끝난 뒤에만 재판정
+    if (!state.foraging) return;   // 깃발이 없으면 양쪽 개미가 쉬는 중 — 지원 개미도 출격하지 않음
+    startWorkerWave();
+  }
+
+  /* ───────────────────────── v087: 연승 기록 (localStorage) ───────────────────────── */
+  function streakPacingMode() {
+    if (state.streakSide === "ai" && state.streakCount >= 2) return "aiStreakGuard";
+    if (state.streakSide === "player" && state.streakCount >= 2) return "playerStreakTighten";
+    return "normal";
+  }
+  function saveStreak() {
+    lsSet(LS_KEYS.streakSide, state.streakSide);
+    lsSet(LS_KEYS.streakCount, String(state.streakCount));
+  }
+
+  /* ───────────────────────── v088: 세션 연속 도전 (10판 1사이클 · sessionStorage) ───────────────────────── */
+  function sessionStreakLoad() {
+    let o = null;
+    try { const raw = sessionStorage.getItem(SESSION_KEYS.streak); if (raw) o = JSON.parse(raw); } catch (e) { o = null; }
+    state.session = {
+      played: o && isFinite(Number(o.played)) ? Math.max(0, Math.min(10, Math.floor(Number(o.played)))) : 0,
+      wins: o && isFinite(Number(o.wins)) ? Math.max(0, Math.floor(Number(o.wins))) : 0,
+      losses: o && isFinite(Number(o.losses)) ? Math.max(0, Math.floor(Number(o.losses))) : 0,
+      ties: o && isFinite(Number(o.ties)) ? Math.max(0, Math.floor(Number(o.ties))) : 0
+    };
+  }
+  function sessionStreakSave() {
+    try { sessionStorage.setItem(SESSION_KEYS.streak, JSON.stringify(state.session)); } catch (e) {}
+  }
+  function streakLineText(s) {
+    return "연속 도전 " + Math.min(s.played, STREAK_RULES.CYCLE) + "/10판 · " + s.wins + "승 " + s.losses + "패" + (s.ties ? (" " + s.ties + "무") : "");
+  }
+  // 판 종료 시 1회 — 연승(localStorage) + 세션 연속 도전(10판 사이클) 갱신, 마일스톤 보상 대기열 반환
+  function recordOutcomeAndStreak() {
+    const p = state.playerScore, a = state.aiScore;
+    // 1) 최근 연승 — 양쪽 최대 2연승 보정의 근거
+    const side = p > a ? "player" : (a > p ? "ai" : "");
+    if (!side) { state.streakSide = ""; state.streakCount = 0; }
+    else if (state.streakSide === side) state.streakCount += 1;
+    else { state.streakSide = side; state.streakCount = 1; }
+    saveStreak();
+    // 2) 세션 연속 도전 (10판 1사이클) — 중간에 앱을 나가면 다음 방문은 0/10
+    const s = state.session;
+    s.played += 1;
+    if (p > a) s.wins += 1; else if (a > p) s.losses += 1; else s.ties += 1;
+    state.lastStreakLine = streakLineText(s);
+    let reward = null;
+    if (s.played === STREAK_RULES.MID_GAMES && s.wins >= STREAK_RULES.MID_WINS) {
+      reward = {
+        id: "m5", title: "🎉 연속 도전 5판 달성!", sub: s.wins + "승 " + s.losses + "패 · 60% 이상 달성!",
+        base: STREAK_RULES.MID_BASE, ad: STREAK_RULES.MID_AD,
+        chip: "🐜 15초 일꾼 지원권 " + STREAK_RULES.MID_BASE + "장",
+        baseLabel: STREAK_RULES.MID_BASE + "장 받기",
+        adLabel: "📺 광고 보고 1.5배 (" + STREAK_RULES.MID_AD + "장) 받기"
+      };
+    }
+    if (s.played >= STREAK_RULES.CYCLE) {
+      if (s.wins >= STREAK_RULES.END_WINS) {
+        reward = {
+          id: "m10", title: "🏆 연속 도전 10판 달성!", sub: s.wins + "승 " + s.losses + "패 · 60% 이상 달성!",
+          base: STREAK_RULES.END_BASE, ad: STREAK_RULES.END_AD,
+          chip: "🐜 15초 일꾼 지원권 +" + STREAK_RULES.END_BASE + "장",
+          baseLabel: STREAK_RULES.END_BASE + "장 받기",
+          adLabel: "📺 광고 보고 약 1.5배 (" + STREAK_RULES.END_AD + "장) 받기"
+        };
+      } else if (s.wins === STREAK_RULES.CONSOL_WINS && s.losses === STREAK_RULES.CONSOL_WINS) {
+        reward = {
+          id: "a10", title: "🎈 연속 도전 10판 · 아차상!", sub: "5승 5패 · 1승만 더 하면 60%!",
+          base: STREAK_RULES.CONSOL_BASE, ad: STREAK_RULES.CONSOL_AD,
+          chip: "🐜 15초 일꾼 지원권 " + STREAK_RULES.CONSOL_BASE + "장",
+          baseLabel: STREAK_RULES.CONSOL_BASE + "장 받기",
+          adLabel: "📺 광고 보고 +1장 (총 " + STREAK_RULES.CONSOL_AD + "장) 받기"
+        };
+      }
+      // 10판 사이클 완료 → 다음 판부터 0/10 새로 시작
+      s.played = 0; s.wins = 0; s.losses = 0; s.ties = 0;
+    }
+    sessionStreakSave();
+    state.pendingStreakReward = reward;
+    return reward;
+  }
+  function openStreakOverlay(r) {
+    if (!streakOverlay || !r) return;
+    state.streakAd = { active: false, tLeft: 0, total: STREAK_RULES.AD_SEC, reward: 0 };
+    if (streakTitleEl) streakTitleEl.textContent = r.title;
+    if (streakSubEl) streakSubEl.textContent = r.sub;
+    if (streakRewardChipEl) streakRewardChipEl.innerHTML = r.chip + ' <small>(' + STREAK_RULES.TIMED_DAYS + '일 기간제)</small>';
+    if (streakBaseBtn) streakBaseBtn.textContent = r.baseLabel;
+    if (streakAdBtn) streakAdBtn.textContent = r.adLabel;
+    if (streakAdBox) streakAdBox.classList.add("hidden");
+    if (streakActionsEl) streakActionsEl.classList.remove("hidden");
+    streakOverlay.classList.remove("hidden");
+  }
+  function claimStreakReward(withAd) {
+    const r = state.pendingStreakReward;
+    if (!r) return 0;
+    const n = withAd ? r.ad : r.base;
+    grantWorkerPassTimed(n, STREAK_RULES.TIMED_DAYS);
+    state.pendingStreakReward = null;
+    state.streakAd.active = false;
+    if (streakOverlay) streakOverlay.classList.add("hidden");
+    toast("🎁 15초 일꾼 지원권 " + n + "장 지급! (" + STREAK_RULES.TIMED_DAYS + "일 기간제)");
+    syncSupportUi();
+    return n;
+  }
+  function startStreakRewardAd() {
+    const r = state.pendingStreakReward;
+    if (!r || state.streakAd.active) return;
+    state.streakAd = { active: true, tLeft: STREAK_RULES.AD_SEC, total: STREAK_RULES.AD_SEC, reward: r.ad };
+    if (streakActionsEl) streakActionsEl.classList.add("hidden");
+    if (streakAdBox) streakAdBox.classList.remove("hidden");
+    if (streakAdFill) streakAdFill.style.width = "0%";
+    if (streakAdTitle) streakAdTitle.textContent = "📺 모의 광고 재생 중… (" + Math.ceil(STREAK_RULES.AD_SEC) + "초)";
+  }
+  function updateStreakAd(dt) {
+    if (!state.streakAd.active) return;
+    state.streakAd.tLeft = Math.max(0, state.streakAd.tLeft - dt);
+    const pct = 100 * (1 - state.streakAd.tLeft / state.streakAd.total);
+    if (streakAdFill) streakAdFill.style.width = pct.toFixed(1) + "%";
+    if (streakAdNote) streakAdNote.textContent = Math.ceil(state.streakAd.tLeft - 1e-6) + "초 남음 · 끝나면 보상이 지급돼요";
+    if (state.streakAd.tLeft <= 0) {
+      state.streakAd.active = false;
+      claimStreakReward(true);
+    }
+  }
+
+  /* ───────────────────────── v087: 티 안 나는 AI 소프트 페이싱 ─────────────────────────
+     절대 규칙: 점수(state.playerScore / state.aiScore)를 직접 더하거나 빼지 않는다.
+     오직 ① AI 개미 이동 속도 ② AI 판단 템포(retarget 간격) ③ AI 과일 우선순위(eff 가중치)만 조절한다. */
+  function bigSplitWanted(f) {
+    if (!f || f.isDropped || f.remaining <= 0) return false;
+    const t = f.origType || f.type;
+    if (!isBigType(t)) return false;
+    const b = f.bites || {};
+    return Math.max(b.player || 0, b.ai || 0) >= AI_PACING.BIG_SPLIT_BITES;
+  }
+  function updateAiPacing(dt) {
+    const p = state.pacing;
+    const diff = state.playerScore - state.aiScore;
+    const aiLead = -diff, playerLead = diff;
+    const mode = streakPacingMode();
+    const late = state.timeLeft <= AI_PACING.LATE_SEC;
+
+    // ① AI 리드 50~80 약하게 · 80~100 강하게 완화 / 30점 이내로 좁혀지면 0으로 복귀
+    let easeTarget;
+    if (aiLead >= AI_PACING.EASE_FULL) easeTarget = 1;
+    else if (aiLead >= AI_PACING.EASE_MID) easeTarget = 0.35 + 0.65 * (aiLead - AI_PACING.EASE_MID) / (AI_PACING.EASE_FULL - AI_PACING.EASE_MID);
+    else if (aiLead >= AI_PACING.EASE_FROM) easeTarget = 0.35 * (aiLead - AI_PACING.EASE_FROM) / (AI_PACING.EASE_MID - AI_PACING.EASE_FROM);
+    else if (aiLead <= AI_PACING.EASE_OFF) easeTarget = 0;
+    else easeTarget = p.ease; // 30~50 구간: 복귀 완료까지 유지
+    if (mode === "playerStreakTighten") easeTarget *= 0.55;          // 플레이어 2연승 뒤: AI가 3연승을 쉽게 내주지 않게 완화 폭 축소
+    if (mode === "aiStreakGuard") easeTarget = Math.max(easeTarget, 0.92); // AI 2연승 뒤: 다음 판은 확실히 완화(3연승 차단)
+    {
+      const rate = easeTarget > p.ease ? 0.9 : 1.4;
+      p.ease = clamp(p.ease + clamp(easeTarget - p.ease, -rate * dt, rate * dt), 0, 1);
+    }
+
+    // ② 플레이어가 크게 앞서면(30+) AI가 슬쩍 따라붙어 50+ 격차를 막는다 · 막판엔 ±10점 지향
+    let chaseTarget = 0;
+    if (playerLead >= AI_PACING.CHASE_FROM) chaseTarget = clamp((playerLead - AI_PACING.CHASE_FROM) / (AI_PACING.CHASE_FULL - AI_PACING.CHASE_FROM), 0, 1) * 0.75;
+    if (late) chaseTarget = Math.max(chaseTarget, clamp((playerLead - AI_PACING.CLOSE_MARGIN) / 30, 0, 1) * 0.9);
+    if (mode === "aiStreakGuard") chaseTarget = 0;
+    p.chase = clamp(p.chase + clamp(chaseTarget - p.chase, -1.2 * dt, 1.2 * dt), 0, 1);
+
+    // ③ 막판 30초 — AI가 10점 넘게 앞서면 천천히 완화해 ±10점 안팎 승부로
+    let closeEaseTarget = 0;
+    if (late && aiLead > AI_PACING.CLOSE_MARGIN) closeEaseTarget = clamp((aiLead - AI_PACING.CLOSE_MARGIN) / 25, 0, 1);
+    if (mode === "aiStreakGuard") closeEaseTarget = Math.max(closeEaseTarget, 1);
+    p.closeEase = clamp(p.closeEase + clamp(closeEaseTarget - p.closeEase, -1.0 * dt, 1.0 * dt), 0, 1);
+
+    // ④ 지원군(15초 일꾼 지원권) 활동 중 — 플레이어가 추격할 맛만 나게 아주 살짝만 보정 (~55-60% 승률)
+    const waveTarget = state.wave.active ? 1 : 0;
+    p.waveNudge = clamp(p.waveNudge + clamp(waveTarget - p.waveNudge, -1.5 * dt, 1.5 * dt), 0, 1);
+
+    // 합산 — 모두 '속도·템포·과일 우선순위'에만 반영된다
+    let speed = 1, tempo = 1, big = 1;
+    const easeEff = clamp(Math.max(p.ease * AI_PACING.EASE_SPEED, p.closeEase * 0.18) + p.waveNudge * 0.08, 0, 0.30);
+    speed *= (1 - easeEff);
+    tempo *= (1 + p.ease * 0.55 + p.closeEase * 0.35 + p.waveNudge * 0.15);
+    big *= (1 - p.ease * 0.45);
+    speed *= (1 + p.chase * AI_PACING.CHASE_SPEED);
+    tempo *= (1 - p.chase * 0.18);
+    big *= (1 + p.chase * 0.35);
+    if (mode === "aiStreakGuard") { speed *= AI_PACING.AI_STREAK_GUARD.speed; tempo *= AI_PACING.AI_STREAK_GUARD.tempo; big *= AI_PACING.AI_STREAK_GUARD.big; }
+    else if (mode === "playerStreakTighten") { speed *= AI_PACING.PLAYER_STREAK_TIGHTEN.speed; tempo *= AI_PACING.PLAYER_STREAK_TIGHTEN.tempo; big *= AI_PACING.PLAYER_STREAK_TIGHTEN.big; }
+
+    p.speedMult = clamp(speed, 0.60, 1.22);
+    p.tempoMult = clamp(tempo, 0.65, 2.00);
+    p.bigPriority = clamp(big, 0.40, 1.80);
+    p.aiLead = aiLead; p.playerLead = playerLead; p.diff = diff;
+    p.mode = mode !== "normal" ? mode : (p.ease > 0.05 ? "rubberEase" : (p.chase > 0.05 ? "chase" : (p.closeEase > 0.05 ? "closeFinish" : "normal")));
+  }
+  function resetPacing() {
+    state.pacing = { ease: 0, chase: 0, closeEase: 0, waveNudge: 0, speedMult: 1, tempoMult: 1, bigPriority: 1, mode: "normal", aiLead: 0, playerLead: 0 };
+  }
+
   function openHelp() {
     if (!helpOverlay) return;
     helpOverlay.classList.remove("hidden");
@@ -1665,7 +2279,7 @@
 
   // v0.8.5: 오디오 설정 — 배경음악 + 공격 효과음 각각 ON/OFF ({ bgmOn, sfxOn } · 구버전 boolean/{enabled} 형태 호환)
   let audioSettings = { bgmOn: true, sfxOn: true };
-  const sfxStats = { playCount: 0, frogCount: 0, waspCount: 0, lastSfx: null, lastAtSec: 0 };
+  const sfxStats = { playCount: 0, frogCount: 0, waspCount: 0, reversalCount: 0, lastSfx: null, lastAtSec: 0 };
   const bgm = {
     ctx: null, chain: null, trackGain: null,
     track: null, playing: false, paused: false,
@@ -2206,10 +2820,13 @@
     const cfg = predCfgNow();
     const fast = ant.side === "player" && state.ticketApplied;
     const sec = fast ? cfg.respawnFast : cfg.respawnDefault; // AI는 항상 10초
-    state.respawning.push({
-      side: ant.side, role: ant.role, tLeft: sec, total: sec, originId: ant.id,
-      aiSlot: ant.aiSlot, aiContester: !!ant.aiContester
-    });
+    // v088: 15초 지원 개미는 임시 일꾼 — 사냥당하면 부활 대기 없이 그대로 사라진다 (영구 추가 없음)
+    if (!ant.workerPass) {
+      state.respawning.push({
+        side: ant.side, role: ant.role, tLeft: sec, total: sec, originId: ant.id,
+        aiSlot: ant.aiSlot, aiContester: !!ant.aiContester
+      });
+    }
     pred.eaten++;
     if (pred.kind === "wasp") pred.strikesLeft = Math.max(0, (pred.strikesMax || 2) - pred.eaten);
     state.predatorEatenTotal++;
@@ -2517,7 +3134,6 @@
   function poolTier() { return durCfg().tier; }
   function hillCount() { return 1; } // v0.6: 3분·5분 모두 팀당 입구 1개(단일 지하 개미집)
   function hillCfg() { return durCfg(); }
-  function supportGap() { return durCfg().supportGap; }
   // v0.8.6: 1분 단위 공통 속도 단계 (양쪽 개미 동일 배율) — 3분 100→125→150% · 5분 100→112.5→125→137.5→150%
   //        막판 30초는 200% 피날레 스퍼트 (🔥 막판 30초 스퍼트! 토스트 1회).
   //       경과 시간 = 제한 시간(duration) - 남은 시간(timeLeft).
@@ -2540,9 +3156,8 @@
     return (pct % 1 === 0 ? String(pct) : pct.toFixed(1)) + "%";
   }
   function playerCombinedSpeedMult() {
-    let mult = SPEED.playerMul * speedRampMult();
-    if (state.supportActive) mult *= CFG.RISE_UP_MULT;
-    return Math.min(CFG.PLAYER_SPEED_CAP, mult); // v0.8: Rise Up 중복 시 최대 1.90배
+    // v087: 구 자동 가속(Rise-Up) 제거 — 내 개미는 시간 속도 상승·막판 스퍼트만 적용 (최대 200%)
+    return Math.min(CFG.PLAYER_SPEED_CAP, SPEED.playerMul * speedRampMult());
   }
   function maxWorkers() { return durCfg().maxWorkers; }
   function maxSoldiers() { return durCfg().maxSoldiers; }
@@ -2631,6 +3246,11 @@
     canvas.height = Math.round(h * dpr);
     layoutHills();
     waitPrompt.style.top = (bandHeight() + 44) + "px"; // v0.7: 여왕집 라벨 아래 · 과일 위 뜨는 안내 (pointer-events:none)
+    // v087: 아래 여왕집 바로 위 부활 HUD · 지원 상태 · 지원권 배지 위치 (여왕집 띠 높이에 맞춰)
+    const bhNow = bandHeight();
+    stage.style.setProperty("--rb", (bhNow + 42) + "px");
+    stage.style.setProperty("--wv", (bhNow + 74) + "px");
+    stage.style.setProperty("--pc", (bhNow + 5) + "px");
     for (const f of foods) {
       f.x = clamp(f.x, 26, w - 26);
       f.y = clamp(f.y, topPad() + 10, h - botPad() - 10);
@@ -2658,9 +3278,9 @@
     const grad = g.createLinearGradient(0, 0, w * 0.25, h);
     grad.addColorStop(0, "#F7E7B4");
     grad.addColorStop(0.18, "#E3DD9F");
-    grad.addColorStop(0.48, "#B9C983");
-    grad.addColorStop(0.78, "#93AE68");
-    grad.addColorStop(1, "#7D9A56");
+    grad.addColorStop(0.48, "#C2D28C");
+    grad.addColorStop(0.78, "#A3BE77");
+    grad.addColorStop(1, "#8EAB62");
     g.fillStyle = grad;
     g.fillRect(0, 0, w, h);
 
@@ -2751,8 +3371,8 @@
 
     // Sunlit central clearing
     const clear = g.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, Math.min(w, h) * 0.56);
-    clear.addColorStop(0, "rgba(255,248,208,0.38)");
-    clear.addColorStop(0.65, "rgba(255,248,208,0.16)");
+    clear.addColorStop(0, "rgba(255,250,214,0.46)");
+    clear.addColorStop(0.65, "rgba(255,248,210,0.20)");
     clear.addColorStop(1, "rgba(255,248,208,0)");
     g.fillStyle = clear;
     g.fillRect(0, 0, w, h);
@@ -3239,7 +3859,7 @@
         x: clamp(opts.x, 24, state.vw - 24), y: clamp(opts.y, bandHeight() + 30, state.vh - bandHeight() - 30),
         baseR: 9 + Math.min(6, amount / 6),
         initial: amount, remaining: amount, biteValue: amount,
-        isDropped: true, ttl: 8.5
+        isDropped: true, ttl: 8.5, bites: { player: 0, ai: 0 }
       };
       foods.push(f);
       return f;
@@ -3256,7 +3876,7 @@
       id: state.nextId++, type: type, origType: type,
       x: x, y: y, baseR: spec.baseR,
       initial: spec.value, remaining: spec.value, biteValue: spec.biteValue,
-      isDropped: false, ttl: null
+      isDropped: false, ttl: null, bites: { player: 0, ai: 0 } // v087/v088: 팀별 입 수 (수박·멜론 자연 분할)
     };
     foods.push(f);
     if (state.stats.spawned[type] != null) state.stats.spawned[type]++;
@@ -3317,7 +3937,9 @@
       phase: Math.random() * 6.283,
       spawnAnim: animate ? 0.35 : 0,
       idleT: 0,
-      targetHill: null
+      targetHill: null,
+      workerPass: false, // v088: 15초 일꾼 지원권으로 출격한 지원 개미 표시
+      waveId: 0
     };
     if (a.aiSlot >= 0) a.aiContester = keepSlot && keepSlot.aiSlot != null ? !!keepSlot.aiContester : ((a.aiSlot % 2) === 0); // v0.6: ~50% of AI workers contest player flags, ~50% disperse
     ants.push(a);
@@ -3335,10 +3957,17 @@
     state.hasForaged = false;
     state.elapsed = 0; state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.supportActive = false; state.adLeft = 0; state.adDone = false; state.adPending = null;
+    state.started = false;
+    resetPacing();
+    state.wave = { active: false, tLeft: 0, total: WORKER_PASS.DURATION_SEC, count: 0, cost: 0, ids: [], seq: 0, startedAt: 0 };
+    state.waveBudgetUsed = 0;
+    state.pendingStreakReward = null;
+    state.streakAd = { active: false, tLeft: 0, total: STREAK_RULES.AD_SEC, reward: 0 };
+    state.adLeft = 0; state.adDone = false; state.adPending = null;
     state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.finalSpurtFired = false;
-    state.reversal = { wasBehind: false, count: 0, lastAt: -999 };
+    state.reversal = { wasBehind: false, count: 0, lastAt: -999, fxCount: state.reversal.fxCount || 0, fxShown: false, fxTimer: 0 };
+    if (reversalFxEl) reversalFxEl.classList.remove("show");
     state.resultStory = null;
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
@@ -3352,11 +3981,14 @@
     demoState.t = 0; demoState.paused = false;
     demoState.ants = []; demoState.frog = null; demoState.wasps = []; demoState.waspHitFired = [false, false]; demoState.frogHitFired = [false, false];
     adOverlay.classList.add("hidden");
+    if (checkinOverlay) checkinOverlay.classList.add("hidden");
+    if (streakOverlay) streakOverlay.classList.add("hidden");
     refreshDaily();
     refreshDemoWindow();
     buildDemoActors(demoState.t);
     syncHud();
     syncBadges();
+    syncSupportUi();
   }
 
   function startGame(isRestart, preserveTicket) {
@@ -3365,10 +3997,17 @@
     state.elapsed = 0;
     state.timeLeft = durationInfo(state.selectedDuration).sec;
     state.playerScore = 0; state.aiScore = 0;
-    state.supportActive = false; state.adLeft = 0; state.adDone = false; state.adPending = null;
+    state.started = false; // v087: 첫 과일 탭 순간 타이머 출발 (그 전엔 03:00/05:00 정지)
+    resetPacing();         // v087: 이전 판 페이싱 초기화 (연승 보정은 streakPacingMode()가 반영)
+    state.wave = { active: false, tLeft: 0, total: WORKER_PASS.DURATION_SEC, count: 0, cost: 0, ids: [], seq: 0, startedAt: 0 };
+    state.waveBudgetUsed = 0;
+    state.pendingStreakReward = null;
+    state.streakAd = { active: false, tLeft: 0, total: STREAK_RULES.AD_SEC, reward: 0 };
+    state.adLeft = 0; state.adDone = false; state.adPending = null;
     state.speedStepIdx = 0; state.lastSpeedToast = "";
     state.finalSpurtFired = false;
-    state.reversal = { wasBehind: false, count: 0, lastAt: -999 };
+    state.reversal = { wasBehind: false, count: 0, lastAt: -999, fxCount: state.reversal.fxCount || 0, fxShown: false, fxTimer: 0 };
+    if (reversalFxEl) reversalFxEl.classList.remove("show");
     state.resultStory = null;
     state.milestoneIdx = 0; state.lastMilestoneMsg = "";
     state.spawnCount.player = 0; state.spawnCount.ai = 0;
@@ -3407,6 +4046,8 @@
 
     startModal.classList.add("hidden");
     resultModal.classList.add("hidden");
+    if (streakOverlay) streakOverlay.classList.add("hidden");
+    if (checkinOverlay) checkinOverlay.classList.add("hidden");
     clearResultLock(); // v0.8.3: 새 판 시작 시 결과 버튼 잠금 해제
     pauseOverlay.classList.add("hidden");
     adOverlay.classList.add("hidden");
@@ -3417,6 +4058,7 @@
     syncBadges();
     // v0.8.4: 판 시작과 동시에 고른 시간의 자장가 BGM 시작 (3분 → 3min · 5분 → 5min)
     bgmStart(bgmTrackForDuration(state.selectedDuration));
+    syncSupportUi();
     const notice = ticketNoticeText();
     toast(state.ticketApplied ? (notice + " · 잔여 " + state.tickets + "장") : notice);
   }
@@ -3425,7 +4067,9 @@
     if (state.phase === "result") return;
     state.phase = "result";
     state.timeLeft = 0;
-    state.supportActive = false;
+    endWorkerWave(); // v088: 진행 중이던 지원 개미 정리
+    if (reversalFxEl) reversalFxEl.classList.remove("show");
+    state.reversal.fxShown = false;
     state.adLeft = 0;
     state.adDone = false;
     state.adPending = null;
@@ -3440,10 +4084,12 @@
     pauseOverlay.classList.add("hidden");
     waitPrompt.classList.add("hidden");
     bgmStop(); // v0.8.4: 판 종료와 함께 배경음악 페이드 아웃·정리
+    recordOutcomeAndStreak(); // v087/v088: 연승 기록 + 세션 연속 도전(10판 1사이클) 보상 판정
     showResultModal();
     refreshDaily();
     syncHud();
     syncBadges();
+    syncSupportUi();
   }
 
   function backToTimeSelect() {
@@ -3468,22 +4114,14 @@
   }
 
   /* ───────────────────────── Simulation ───────────────────────── */
-  function aiRubberFactor() {
-    const diff = state.playerScore - state.aiScore; // + = player leads
-    let f;
-    if (diff >= 0) f = 1 + Math.min(0.20, diff / 130);
-    else f = Math.max(0.80, 1 + diff / 100);
-    if (state.timeLeft <= 30 && diff < -5) f = Math.min(f, 0.82);
-    return f;
-  }
-
   function antSpeed(a) {
     const ramp = speedRampMult(); // v0.8: 양쪽 개미 공통 시간 속도 배율
     if (a.side === "player") {
       const base = a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED;
-      return base * playerCombinedSpeedMult(); // v0.7 Rise Up! ×1.75 · v0.8 상한 1.90배
+      return base * playerCombinedSpeedMult(); // v087: 구 자동 가속 없음 — 속도 상승·막판 스퍼트만
     }
-    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * aiRubberFactor() * ramp;
+    // v087: AI 속도 = 기본 × 티 안 나는 소프트 페이싱 배율(속도만 조절 · 점수는 절대 직접 조작하지 않음)
+    return (a.role === "soldier" ? CFG.SOLDIER_SPEED : CFG.WORKER_SPEED) * SPEED.aiBase * state.pacing.speedMult * ramp;
   }
 
   function pickFoodFor(ant, excludeFlagged) {
@@ -3493,7 +4131,8 @@
       const f = foods[i];
       if (f.remaining <= 0) continue;
       const flagged = state.flags.indexOf(f.id) >= 0;
-      if (excludeFlagged && flagged) continue;
+      // v087/v088: 큰 과일(수박·멜론)을 한 팀이 2입 먼저 챙기면 AI는 깃발 여부와 관계없이 자연스럽게 합류한다
+      if (excludeFlagged && flagged && !(ant.side === "ai" && bigSplitWanted(f))) continue;
       const d = Math.max(1, Math.hypot(f.x - ant.x, f.y - ant.y));
       let crowd = 0;
       for (let j = 0; j < ants.length; j++) {
@@ -3510,6 +4149,10 @@
         else if (ft === "melon") eff *= 1.60;
         else if (ft === "apple") eff *= 1.14;
         if (f.isDropped) eff *= 1.18;
+        if (bigF) {
+          eff *= state.pacing.bigPriority; // v087: AI 소프트 페이싱 — 큰 과일 우선순위만 조절
+          if (bigSplitWanted(f)) eff *= AI_PACING.BIG_SPLIT_PRIORITY; // 수박·멜론 2입 → 자연 분할 합류
+        }
         eff /= (1 + crowd * (bigF ? 0.35 : 0.85));
         if (eff > bestScore) { bestScore = eff; best = f; }
       } else {
@@ -3522,7 +4165,8 @@
       }
     }
     ant.targetFoodId = best ? best.id : null;
-    ant.retarget = (ant.side === "ai" ? 0.6 : 0.8) + Math.random() * 0.6;
+    // v087: AI 판단 템포 = 재선택 간격 × tempoMult (티 안 나는 소프트 페이싱)
+    ant.retarget = (ant.side === "ai" ? 0.6 * state.pacing.tempoMult : 0.8) + Math.random() * 0.6;
     return best;
   }
 
@@ -3558,6 +4202,15 @@
     const take = Math.min(f.biteValue, f.remaining);
     if (take <= 0) return;
     f.remaining -= take;
+    if (!f.bites) f.bites = { player: 0, ai: 0 };
+    f.bites[a.side] = (f.bites[a.side] || 0) + 1;
+    // v087/v088: 수박·멜론을 한 팀이 2입 먼저 챙기면 AI가 자연스럽게 최우선 합류 (강제 튕김·차단 없음)
+    if (!f.isDropped && isBigType(f.origType || f.type) && Math.max(f.bites.player || 0, f.bites.ai || 0) === AI_PACING.BIG_SPLIT_BITES) {
+      for (let i = 0; i < ants.length; i++) {
+        const o = ants[i];
+        if (o.side === "ai" && o.role === "worker" && o.state !== "return" && o.stun <= 0) o.retarget = Math.min(o.retarget, 0.08 + Math.random() * 0.16);
+      }
+    }
     a.carried = take;
     a.carriedType = f.isDropped ? f.origType : f.type;
     a.state = "return";
@@ -3739,7 +4392,7 @@
           // ~50% of AI workers contest the flagged fruits (spread evenly across the flags)
           const wf = getFood(state.flags[(a.aiSlot >> 1) % state.flags.length]);
           if (wf) { f = wf; a.targetFoodId = wf.id; }
-          a.retarget = 0.6;
+          a.retarget = 0.6 * state.pacing.tempoMult; // v087: AI 판단 템포
         } else {
           // the other ~50% disperse to unflagged fruit
           if (!f || f.remaining <= 0 || isFlagged(f.id) || a.retarget <= 0) f = pickFoodFor(a, true);
@@ -3826,6 +4479,21 @@
   }
 
   function updateGame(dt) {
+    // v087: 첫 과일을 누르기 전에는 타이머·경기 시간이 멈춰 있고 양쪽 개미도 대기한다.
+    if (!state.started) {
+      for (let i = 0; i < ants.length; i++) updateAntIdle(ants[i], dt);
+      updateNests(dt);
+      updateParticles(dt);
+      if (!state.simSilent) {
+        state.uiSyncTimer -= dt;
+        if (state.uiSyncTimer <= 0) {
+          state.uiSyncTimer = 0.1;
+          syncHud();
+          syncBadges();
+        }
+      }
+      return;
+    }
     state.elapsed += dt;
     // #9: the match timer always counts down while playing — only the manual Pause button stops it.
     state.timeLeft -= dt;
@@ -3834,10 +4502,10 @@
       endGame();
       return;
     }
-    // v0.7: 자동 Rise Up! 판정 — 뒤질 때 즉시 가속, 30점 이내로 따라잡으면 자동 종료 (버튼·광고 없음)
-    updateRiseUp();
+    updateAiPacing(dt);   // v087: 티 안 나는 AI 소프트 페이싱 (속도·템포·과일 우선순위만)
+    updateWorkerPass(dt); // v088: 15초 일꾼 지원권 자동 투입 · 15초 만료
     updateSpeedStep(); // v0.8.6: 1분 경계 속도 상승 + 막판 30초 200% 스퍼트 토스트
-    updateReversal();  // v0.8.6: 열세 → 우세 순간 🔥 역전! 토스트 + 횟수
+    updateReversal();  // v0.8.6/v087: 열세 → 우세 순간 🔥 역전! 폭발 줌 연출 + 횟수
     for (let i = 0; i < state.hillsP.length; i++) state.hillsP[i].pulse = Math.max(0, state.hillsP[i].pulse - dt * 2.2);
     for (let i = 0; i < state.hillsA.length; i++) state.hillsA[i].pulse = Math.max(0, state.hillsA[i].pulse - dt * 2.2);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 18);
@@ -3845,10 +4513,11 @@
     if (state.foraging) {
       updateSpawns(dt);
       for (let i = 0; i < ants.length; i++) updateAnt(ants[i], dt);
-      if (state.supportActive && !state.simSilent) {
+      // v088: 15초 지원 개미 금빛 반짝임
+      if (!state.simSilent) {
         for (let i = 0; i < ants.length; i++) {
           const a = ants[i];
-          if (a.side === "player" && Math.random() < dt * 6) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
+          if (a.workerPass && Math.random() < dt * 7) addSparkle(a.x + rand(-7, 7), a.y + rand(-7, 7));
         }
       }
       // drop any stale flag ids defensively; when the last flag is gone, both teams stop foraging
@@ -3913,27 +4582,6 @@
     if (fired) { syncHud(); syncBadges(); }
   }
 
-  // v0.7: ⚡ Rise Up! 자동 발동/종료 — 3분 100점 · 5분 200점 이상 뒤지면 버튼·광고 없이 즉시 가속(내 개미 ×1.75),
-  //       AI와 차이가 30점 이하로 좁혀지면 자동 종료. 과일을 가리는 팝업 없음 — HUD 표시만.
-  function updateRiseUp() {
-    if (state.phase !== "playing") return;
-    const gap = state.aiScore - state.playerScore;
-    if (!state.supportActive) {
-      if (gap >= supportGap()) {
-        state.supportActive = true;
-        if (!state.simSilent) {
-          toast("⚡ Rise Up! 자동 발동 · 개미 ×1.75 가속!");
-          addFloater("⚡ Rise Up!", state.vw / 2, state.vh * 0.42, "#A86B08", 1.2, 17);
-          for (let i = 0; i < state.hillsP.length; i++) addRing(state.hillsP[i].x, state.hillsP[i].y, "#FFD76E");
-          for (let i = 0; i < ants.length; i++) if (ants[i].side === "player") addBurst(ants[i].x, ants[i].y, 2, "#FFE48A");
-        }
-      }
-    } else if (gap <= CFG.RISE_UP_STOP_GAP) {
-      state.supportActive = false;
-      if (!state.simSilent) toast("✅ 30점 이내! ⚡ Rise Up! 자동 종료");
-    }
-  }
-
   // v0.8: 1분마다 속도 단계가 오를 때 은은한 토스트를 한 번만 띄운다 (단계당 1회).
   function updateSpeedStep() {
     const idx = speedRampIndex();
@@ -3968,11 +4616,60 @@
         state.reversal.lastAt = state.elapsed;
         state.reversal.count += 1;
         if (!state.simSilent) {
-          toast("🔥 역전!");
-          addFloater("🔥 역전!", state.vw / 2, state.vh * 0.36, "#C9432B", 1.1, 18);
+          // v087: 작은 토스트 대신 중앙 위(AI 쪽 35%) 폭발 줌 임팩트 + 4음 오르골 차임
+          showReversalFx();
+          playReversalChime();
         }
       }
     }
+  }
+  /* v087: 🔥 역전! 폭발 줌 임팩트 — scale(0.35) → scale(2.4) → 페이드아웃 (1.05초 · pointer-events:none) */
+  function showReversalFx() {
+    if (!reversalFxEl) return;
+    reversalFxEl.classList.remove("show");
+    void reversalFxEl.offsetWidth; // 애니메이션 재시작
+    reversalFxEl.classList.add("show");
+    state.reversal.fxShown = true;
+    state.reversal.fxCount = (state.reversal.fxCount || 0) + 1;
+    clearTimeout(state.reversal.fxTimer);
+    state.reversal.fxTimer = setTimeout(function () {
+      if (reversalFxEl) reversalFxEl.classList.remove("show");
+      state.reversal.fxShown = false;
+    }, 1070);
+  }
+  /* v087: 역전 상승 4음 효과음 — 맑은 오르골·종소리 아르페지오 C5→E5→G5→C6 (도-미-솔-도! · 약 0.50초)
+     0바이트 Web Audio 합성 · ⚙️ 설정 효과음(sfxOn) OFF면 무음 · 실제 경기 중에만 재생 */
+  const REVERSAL_CHIME = { NOTES: [523.25, 659.25, 783.99, 1046.5], NAMES: ["C5", "E5", "G5", "C6"], STEP: 0.095, DUR: 0.22, PEAK: 0.22 };
+  function playReversalChime() {
+    if (!audioSettings.sfxOn) return false;
+    if (state.phase !== "playing") return false;
+    if (!bgmEnsureContext() || !bgm.ctx) return false;
+    bgmResumeContext();
+    const ctx = bgm.ctx, t0 = ctx.currentTime + 0.01;
+    try {
+      for (let i = 0; i < REVERSAL_CHIME.NOTES.length; i++) {
+        const when = t0 + i * REVERSAL_CHIME.STEP, freq = REVERSAL_CHIME.NOTES[i], dur = REVERSAL_CHIME.DUR;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.linearRampToValueAtTime(REVERSAL_CHIME.PEAK, when + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.16);
+        g.connect(ctx.destination);
+        const o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = freq;
+        const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq * 2.002;
+        const o3 = ctx.createOscillator(); o3.type = "triangle"; o3.frequency.value = freq * 3.01;
+        const g2 = ctx.createGain(); g2.gain.value = 0.20;
+        const g3 = ctx.createGain(); g3.gain.value = 0.06;
+        o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+        o1.start(when); o2.start(when); o3.start(when);
+        const stopAt = when + dur + 0.20;
+        o1.stop(stopAt); o2.stop(stopAt); o3.stop(stopAt);
+        sfxTrackEnd(o1, [o1, o2, o3, g, g2, g3]);
+      }
+      sfxStats.reversalCount = (sfxStats.reversalCount || 0) + 1;
+      sfxStats.lastSfx = "reversal";
+      sfxStats.lastAtSec = +state.elapsed.toFixed(2);
+      return true;
+    } catch (e) { return false; }
   }
 
   function updateIdle(dt) {
@@ -4047,10 +4744,10 @@
   /* ───────────────────────── Input & actions ───────────────────────── */
   // #9: crisp floating prompt while no fruit is flagged (at start / mid-game)
   function syncWaitPrompt() {
-    const waiting = state.phase === "playing" && !state.foraging;
+    const waiting = state.phase === "playing" && (!state.foraging || !state.started);
     waitPrompt.classList.toggle("hidden", !waiting);
     if (waiting) {
-      const txt = state.hasForaged ? "🍓 과일을 눌러 계속하세요!" : "🍓 과일을 눌러 목표를 선택하세요!";
+      const txt = !state.started ? "🍓 과일을 눌러 시작하세요!" : "🍓 과일을 눌러 계속하세요!";
       if (waitPrompt.textContent !== txt) waitPrompt.textContent = txt;
     }
   }
@@ -4082,6 +4779,13 @@
       state.flags.push(f.id);
       // v0.8.6: 첫 과일 탭 순간 손짓 힌트(펄스 링) 즉시 소멸 · 다시 안 나옴
       if (!state.hintDone) { state.hintDone = true; lsSet(LS_KEYS.tapHintDone, "1"); }
+      if (!state.started) {
+        // v087: 플레이어가 첫 과일을 누르는 순간 타이머·경기 시작 (그 전까지 03:00/05:00 정지)
+        state.started = true;
+        state.elapsed = 0;
+        state.timeLeft = durationInfo(state.selectedDuration).sec;
+        state.uiSyncTimer = 0;
+      }
       if (!state.foraging) {
         state.foraging = true;
         const first = !state.hasForaged;
@@ -4317,8 +5021,11 @@
     resBest.textContent = String(best);
     resNewRecord.classList.toggle("hidden", !isNew);
 
+    // v087/v088: 결과 화면 하단 1줄 — 연속 도전 5/10판 · 3승 2패
+    if (resStreakLineEl) resStreakLineEl.textContent = state.lastStreakLine || "연속 도전 0/10판 · 0승 0패";
     resultModal.classList.remove("hidden");
     startResultLock(); // v0.8.3: 결과 화면 열림과 동시에 두 버튼 5초 잠금 + 남은 초 표시
+    if (state.pendingStreakReward) openStreakOverlay(state.pendingStreakReward); // 5판/10판 마일스톤 수령 팝업
   }
 
   /* ───────────────────────── v0.8.6: 🏆 기록 · 랭킹 팝업 (3분 | 5분 탭) ─────────────────────────
@@ -4398,10 +5105,9 @@
     const str = fmtTime(state.timeLeft);
     if (timerText.textContent !== str) timerText.textContent = str;
     const playing = state.phase === "playing";
-    const chasing = playing && state.supportActive;
-    timerPill.classList.toggle("urgent", playing && state.timeLeft <= 15.5 && !chasing);
-    timerPill.classList.toggle("rush", chasing);
-    stage.classList.toggle("rush", chasing);
+    timerPill.classList.toggle("urgent", playing && state.started && state.timeLeft <= 15.5);
+    timerPill.classList.remove("rush");
+    stage.classList.remove("rush");
     if (playerScoreEl.textContent !== String(state.playerScore)) playerScoreEl.textContent = String(state.playerScore);
     if (aiScoreEl.textContent !== String(state.aiScore)) aiScoreEl.textContent = String(state.aiScore);
     const durLabel = "⏱️ " + durationInfo(state.selectedDuration).label;
@@ -4423,7 +5129,7 @@
     updateWarnBorder(); // v0.8.2: 남은 20초 이하 경고 테두리 (3분·5분 공통 · ON/OFF·색·밝기 설정 반영)
   }
 
-  // v0.7: 개미 마릿수 배지(일4 · 병0)와 자동 Rise Up! HUD 표시를 동기화 — 과일을 가리는 버튼/팝업 없음
+  // v0.7/v087: 개미 마릿수 배지(일4 · 병0) · 아래 여왕집 위 부활 대기 좌/우 · 속도 배지 · 지원권 상태 동기화
   function syncBadges() {
     const pW = countAnts("player", "worker"), pS = countAnts("player", "soldier");
     const aW = countAnts("ai", "worker"), aS = countAnts("ai", "soldier");
@@ -4442,15 +5148,14 @@
       playerRespawnEl.classList.add("hidden");
     }
     if (ar) {
-      const txt = emoji + " " + ar.count + " · " + ar.sec + "초";
+      // v087: 오른쪽 = AI 개미(검정) 부활 대기 — "AI 2 · 8초"
+      const txt = "AI " + ar.count + " · " + ar.sec + "초";
       if (aiRespawnEl.textContent !== txt) aiRespawnEl.textContent = txt;
       aiRespawnEl.classList.remove("hidden");
     } else {
       aiRespawnEl.classList.add("hidden");
     }
-    hudStatusEl.classList.toggle("has-respawn", !!(pr || ar));
-    const chasing = state.phase === "playing" && state.supportActive;
-    risePillEl.classList.toggle("hidden", !chasing);
+    hudStatusEl.classList.remove("has-respawn");
     // v0.8: 1분 단위 속도 배지 — 재생 중 속도가 100%보다 높을 때만 HUD 중앙에 표시
     const ramp = speedRampMult();
     const rampOn = state.phase === "playing" && ramp > 1.0001;
@@ -4460,6 +5165,7 @@
       if (speedPillEl.textContent !== sTxt) speedPillEl.textContent = sTxt;
     }
     syncTicketHud();
+    syncSupportUi();
     syncWaitPrompt();
   }
 
@@ -4529,26 +5235,26 @@
     // subsoil (deepest, darkest)
     let b = band(0.40, 1.08);
     let gr = g.createLinearGradient(0, yAt(0.40), 0, yAt(1.08));
-    gr.addColorStop(0, "#6E4C32");
-    gr.addColorStop(0.55, "#573B27");
-    gr.addColorStop(1, "#3F2B1B");
+    gr.addColorStop(0, "#94704D");
+    gr.addColorStop(0.55, "#7A593D");
+    gr.addColorStop(1, "#614630");
     g.fillStyle = gr;
     g.fillRect(p.x, b.y, p.w, b.h + 2);
 
     // topsoil (warm brown)
     b = band(0.05, 0.50);
     gr = g.createLinearGradient(0, yAt(0.05), 0, yAt(0.50));
-    gr.addColorStop(0, "#8E6845");
-    gr.addColorStop(0.55, "#7A5636");
-    gr.addColorStop(1, "rgba(110,76,50,0)");
+    gr.addColorStop(0, "#AC8560");
+    gr.addColorStop(0.55, "#96704C");
+    gr.addColorStop(1, "rgba(126,92,60,0)");
     g.fillStyle = gr;
     g.fillRect(p.x, b.y, p.w, b.h);
 
     // grass root layer right under the surface
     b = band(-0.02, 0.20);
     gr = g.createLinearGradient(0, yAt(0), 0, yAt(0.20));
-    gr.addColorStop(0, "rgba(72,50,30,0.95)");
-    gr.addColorStop(1, "rgba(72,50,30,0)");
+    gr.addColorStop(0, "rgba(110,82,52,0.92)");
+    gr.addColorStop(1, "rgba(110,82,52,0)");
     g.fillStyle = gr;
     g.fillRect(p.x, b.y, p.w, b.h);
 
@@ -4628,9 +5334,9 @@
       g.quadraticCurveTo((pcr.x + prl.x) / 2, (pcr.y + prl.y) / 2 + dir * 3, prl.x, prl.y);
     };
     g.lineCap = "round"; g.lineJoin = "round";
-    pathAll(); g.strokeStyle = "rgba(34,20,10,0.40)"; g.lineWidth = tw + 6; g.stroke();
-    pathAll(); g.strokeStyle = "rgba(46,28,14,0.78)"; g.lineWidth = tw + 2.4; g.stroke();
-    pathAll(); g.strokeStyle = "#D9BC90"; g.lineWidth = tw; g.stroke();
+    pathAll(); g.strokeStyle = "rgba(52,34,18,0.36)"; g.lineWidth = tw + 6; g.stroke();
+    pathAll(); g.strokeStyle = "rgba(72,48,28,0.72)"; g.lineWidth = tw + 2.4; g.stroke();
+    pathAll(); g.strokeStyle = "#E8D0A6"; g.lineWidth = tw; g.stroke();
     pathAll(); g.strokeStyle = "rgba(255,244,220,0.35)"; g.lineWidth = Math.max(1.5, tw * 0.28); g.stroke();
 
     // ── chambers: flat floor, gently domed ceiling, compacted rim, inner shading ──
@@ -4641,15 +5347,15 @@
       chamberPath(g, ch);
       g.strokeStyle = "rgba(40,24,12,0.88)"; g.lineWidth = 2.2; g.stroke();
       const cg = g.createLinearGradient(0, ch.topY, 0, ch.floorY);
-      cg.addColorStop(0, "#C7A473");
-      cg.addColorStop(0.55, "#E1C598");
-      cg.addColorStop(1, "#EDD6AE");
+      cg.addColorStop(0, "#D9BC90");
+      cg.addColorStop(0.55, "#F0D9B0");
+      cg.addColorStop(1, "#FBEBCB");
       chamberPath(g, ch);
       g.fillStyle = cg; g.fill();
       g.save(); chamberPath(g, ch); g.clip();
       const sg = g.createLinearGradient(0, ch.topY, 0, ch.topY + ch.h * 0.55);
-      sg.addColorStop(0, "rgba(58,36,16,0.42)");
-      sg.addColorStop(1, "rgba(58,36,16,0)");
+      sg.addColorStop(0, "rgba(84,56,28,0.30)");
+      sg.addColorStop(1, "rgba(84,56,28,0)");
       g.fillStyle = sg; g.fillRect(ch.cx - ch.w / 2, ch.topY - 2, ch.w, ch.h);
       g.strokeStyle = "rgba(255,246,222,0.6)"; g.lineWidth = 1.4;
       g.beginPath(); g.moveTo(ch.cx - ch.w * 0.42, ch.floorY - 1.5); g.lineTo(ch.cx + ch.w * 0.42, ch.floorY - 1.5); g.stroke();
@@ -4712,33 +5418,46 @@
     g.closePath();
   }
 
-  const QUEEN_WINGS = 2; // v0.8.6: 여왕개미 반투명 날개 한 쌍 (흰 여왕 · 검정 여왕 모두)
+  const QUEEN_WINGS = 2; // v0.8.6/v087: 여왕개미 반투명 날개 한 쌍 (흰 여왕 · 검정 여왕 모두) — 더 크고 선명하게
+  // v087: 온전한 개미 다리 6개 — 좌 3 · 우 3, [hip, knee, foot] 관절이 또렷하고 바닥까지 닿는다
+  const QUEEN_LEGS = [
+    [[-11.5, -5.0], [-19.0, -1.2], [-22.5, 4.4]],
+    [[-8.0, -6.8], [-13.5, 0.8], [-14.0, 6.0]],
+    [[-4.0, -7.8], [-7.0, 0.4], [-6.0, 6.2]],
+    [[0.5, -7.6], [2.8, 0.6], [2.2, 6.2]],
+    [[3.5, -8.4], [9.2, 0.6], [9.6, 6.0]],
+    [[6.0, -9.4], [13.5, -1.5], [16.5, 4.4]]
+  ];
   function drawQueenWings(g, t, side) {
     const flap = Math.sin(t * 6.4 + (side === "player" ? 0.3 : 1.5));
     g.save();
-    g.lineCap = "round";
+    g.lineCap = "round"; g.lineJoin = "round";
     for (let wi = 0; wi < 2; wi++) {
       g.save();
-      g.translate(-1.5 - wi * 1.2, -15.5);
-      g.rotate((wi === 0 ? -0.62 : -0.30) + flap * (wi === 0 ? 0.10 : 0.14));
-      const wl = wi === 0 ? 1 : 0.82;
-      const grd = g.createLinearGradient(0, 0, -18 * wl, -10 * wl);
-      grd.addColorStop(0, "rgba(255,255,255,0.62)");
-      grd.addColorStop(0.55, "rgba(226,240,255,0.46)");
-      grd.addColorStop(1, "rgba(196,222,255,0.30)");
+      g.translate(-1.0 - wi * 1.5, -16.0 - wi * 0.8);
+      g.rotate((wi === 0 ? 0.60 : 0.24) + flap * (wi === 0 ? 0.08 : 0.11)); // 양(+)의 각도 = 위쪽(등)으로 쫙 펼친 날개
+      const wl = wi === 0 ? 1 : 0.84;
+      const L = 24 * wl, W = 8.8 * wl;
+      const grd = g.createLinearGradient(0, 0, -L, -W * 0.5);
+      grd.addColorStop(0, "rgba(255,255,255,0.90)");
+      grd.addColorStop(0.5, "rgba(216,238,255,0.76)");
+      grd.addColorStop(1, "rgba(158,204,250,0.60)");
       g.fillStyle = grd;
-      g.strokeStyle = "rgba(150,178,214,0.78)";
-      g.lineWidth = 0.85;
+      g.strokeStyle = "rgba(80,114,170,0.95)";
+      g.lineWidth = 1.35;
       g.beginPath();
       g.moveTo(0, 0);
-      g.bezierCurveTo(-3 * wl, -7.5 * wl, -12 * wl, -13.5 * wl, -19.5 * wl, -9.5 * wl);
-      g.bezierCurveTo(-14 * wl, -3.6 * wl, -6 * wl, 0.8, 0, 0);
+      g.bezierCurveTo(-L * 0.20, -W * 1.05, -L * 0.74, -W * 1.12, -L, -W * 0.28);
+      g.bezierCurveTo(-L * 0.80, W * 0.52, -L * 0.28, W * 0.52, 0, 0);
       g.closePath();
       g.fill(); g.stroke();
-      // 은은한 날개맥
-      g.strokeStyle = "rgba(255,255,255,0.7)"; g.lineWidth = 0.7;
-      g.beginPath(); g.moveTo(-1, -1); g.quadraticCurveTo(-9 * wl, -8 * wl, -17 * wl, -9 * wl); g.stroke();
-      g.beginPath(); g.moveTo(-3 * wl, -2.5 * wl); g.quadraticCurveTo(-8 * wl, -5 * wl, -13 * wl, -7 * wl); g.stroke();
+      // 또렷한 날개맥 3줄 + 하이라이트
+      g.strokeStyle = "rgba(80,114,170,0.62)"; g.lineWidth = 0.95;
+      g.beginPath(); g.moveTo(-1.5, -0.6); g.quadraticCurveTo(-L * 0.50, -W * 0.55, -L * 0.94, -W * 0.24); g.stroke();
+      g.beginPath(); g.moveTo(-1.5, 0.2); g.quadraticCurveTo(-L * 0.46, -W * 0.06, -L * 0.86, W * 0.04); g.stroke();
+      g.beginPath(); g.moveTo(-2.5, 0.6); g.quadraticCurveTo(-L * 0.42, W * 0.24, -L * 0.66, W * 0.28); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,0.88)"; g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(-2.0, -1.2); g.quadraticCurveTo(-L * 0.32, -W * 0.82, -L * 0.66, -W * 0.62); g.stroke();
       g.restore();
     }
     g.restore();
@@ -4756,18 +5475,21 @@
     const qy = cc.floorY - 6.6 * s;
     g.save();
     g.translate(qx, qy);
-    g.fillStyle = "rgba(70,45,20,0.25)";
-    g.beginPath(); g.ellipse(0, 0.5, 22 * s, 4.6 * s, 0, 0, Math.PI * 2); g.fill();
+    // v087: 다리가 잘려 보이게 하던 바닥 그림자 타원 삭제 — 다리 전체가 바닥까지 또렷하게 보인다
     g.scale(s * (1 + 0.018 * breathe), s * (1 + 0.055 * breathe + munch));
-    // v0.8.6: 반투명 예쁜 날개 한 쌍 — 금빛 왕관과 함께 멀리서도 "여왕개미!" 한눈에
+    // v0.8.6/v087: 더 크고 선명한 반투명 날개 한 쌍 — 금빛 왕관과 함께 멀리서도 "여왕개미!" 한눈에
     drawQueenWings(g, t, side);
-    // legs
-    g.strokeStyle = pal.leg; g.lineWidth = 1.7; g.lineCap = "round";
-    for (let i = 0; i < 3; i++) {
-      const lx = -9 + i * 6.5;
-      const sw = Math.sin(t * 5 + i) * 0.5;
-      g.beginPath(); g.moveTo(lx, 1); g.quadraticCurveTo(lx + 1, 4, lx - 2.5 + sw, 6.5); g.stroke();
-      g.beginPath(); g.moveTo(lx + 4, 1); g.quadraticCurveTo(lx + 4.5, 4, lx + 6.5 + sw, 5.5); g.stroke();
+    // v087: 온전한 개미 다리 6개 — 좌 3 · 우 3, hip→knee→foot 관절 뚜렷 · 바닥까지 닿아 잘림 없음
+    for (let i = 0; i < QUEEN_LEGS.length; i++) {
+      const L = QUEEN_LEGS[i];
+      const tw = Math.sin(t * 3.2 + i * 1.15) * 0.5;
+      g.strokeStyle = pal.leg; g.lineWidth = 2.35; g.lineCap = "round"; g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(L[0][0], L[0][1]);
+      g.quadraticCurveTo(L[1][0], L[1][1], L[2][0] + tw, L[2][1]);
+      g.stroke();
+      g.fillStyle = pal.leg;
+      g.beginPath(); g.arc(L[1][0], L[1][1], 1.35, 0, Math.PI * 2); g.fill();
     }
     // abdomen (large, gentle bob)
     const abob = Math.sin(t * 1.9 + (side === "player" ? 0 : 1.3)) * 0.8;
@@ -5355,13 +6077,16 @@
     // shadow
     g.fillStyle = "rgba(42,54,24,0.22)";
     g.beginPath(); g.ellipse(0, 3 * big, 8.5 * big, 3.6 * big, 0, 0, Math.PI * 2); g.fill();
-    // emergency chase rush: golden glow on player ants only
-    if (a.side === "player" && state.supportActive && state.phase === "playing") {
+    // v088: 15초 일꾼 지원권으로 출격한 지원 개미 — 금빛 후광 + 금빛 테두리
+    const goldPass = !!a.workerPass;
+    if (goldPass) {
       if (state.moteSprite) {
-        g.globalAlpha = 0.5 + Math.sin(t * 10 + a.id) * 0.14;
-        g.drawImage(state.moteSprite, -17 * big, -17 * big, 34 * big, 34 * big);
+        g.globalAlpha = 0.74 + Math.sin(t * 9 + a.id) * 0.14;
+        g.drawImage(state.moteSprite, -20 * big, -20 * big, 40 * big, 40 * big);
         g.globalAlpha = 1;
       }
+      g.strokeStyle = "rgba(245,186,40,0.92)"; g.lineWidth = 2.4;
+      g.beginPath(); g.arc(0, 0, 12.5 * big, 0, Math.PI * 2); g.stroke();
     }
     g.rotate(a.angle);
     g.scale(s, s);
@@ -5383,7 +6108,7 @@
     // abdomen (fine dark edge keeps white ants crisp on the green garden)
     g.fillStyle = pal.body;
     g.beginPath(); g.ellipse(-6, 0, 6, 4.4, 0, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = pal.edge; g.lineWidth = 0.85; g.stroke();
+    g.strokeStyle = goldPass ? "#E7A51C" : pal.edge; g.lineWidth = goldPass ? 1.35 : 0.85; g.stroke();
     if (a.side === "player") {
       g.fillStyle = "rgba(112,102,82,0.22)";
       g.beginPath(); g.ellipse(-6, 1.9, 4.7, 1.9, 0.05, 0, Math.PI * 2); g.fill();
@@ -5798,13 +6523,6 @@
     if (state.shake > 0.2 && state.phase === "playing") {
       ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
     }
-    if (state.supportActive && state.phase === "playing") {
-      const rg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.72);
-      rg.addColorStop(0, "rgba(255,214,90,0.16)");
-      rg.addColorStop(1, "rgba(255,214,90,0.02)");
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, w, h);
-    }
     drawNestContents(ctx, "ai", t);
     drawNestContents(ctx, "player", t);
     drawNestEntrance(ctx, state.hillsA[0], t, "ai");
@@ -5857,6 +6575,7 @@
       updateParticles(dt);
       syncResultLock(); // v0.8.3: 결과 버튼 5초 잠금 카운트다운 (5→4→3→2→1→해제)
       updateEndAd(dt); // v0.7: 매판 종료 모의 광고 3초 카운트다운
+      updateStreakAd(dt); // v088: 연속 도전 보상 모의 광고 카운트다운
     }
     syncWarnBorderFrame();
     render();
@@ -5883,8 +6602,9 @@
     return {
       version: "v0.8.6",
       phase: state.phase,
+      started: state.started,
       foraging: state.foraging,
-      waiting: state.phase === "playing" && !state.foraging,
+      waiting: state.phase === "playing" && (!state.foraging || !state.started),
       hasForaged: state.hasForaged,
       speed: "normal",
       duration: state.selectedDuration,
@@ -5952,15 +6672,85 @@
         toastText: toastEl.textContent,
         toastShowing: toastEl.classList.contains("show")
       },
-      riseUp: {
-        active: state.supportActive,
-        gap: supportGap(),
-        stopGap: CFG.RISE_UP_STOP_GAP,
-        mult: CFG.RISE_UP_MULT,
-        gapNow: gapNow,
-        visible: !risePillEl.classList.contains("hidden"),
-        pillText: risePillEl.textContent,
-        speedNow: +antSpeed({ side: "player", role: "worker" }).toFixed(2)
+      // v087: 구 자동 가속 제거 → 티 안 나는 AI 소프트 페이싱(속도·판단 템포·과일 우선순위만)
+      pacing: {
+        mode: state.pacing.mode,
+        ease: +state.pacing.ease.toFixed(3),
+        chase: +state.pacing.chase.toFixed(3),
+        closeEase: +state.pacing.closeEase.toFixed(3),
+        waveNudge: +state.pacing.waveNudge.toFixed(3),
+        speedMult: +state.pacing.speedMult.toFixed(4),
+        tempoMult: +state.pacing.tempoMult.toFixed(4),
+        bigPriority: +state.pacing.bigPriority.toFixed(4),
+        aiLead: gapNow,
+        playerLead: -gapNow,
+        streakMode: streakPacingMode(),
+        thresholds: { easeFrom: AI_PACING.EASE_FROM, easeMid: AI_PACING.EASE_MID, easeFull: AI_PACING.EASE_FULL, easeOff: AI_PACING.EASE_OFF, chaseFrom: AI_PACING.CHASE_FROM, lateSec: AI_PACING.LATE_SEC, closeMargin: AI_PACING.CLOSE_MARGIN },
+        bigSplitBites: AI_PACING.BIG_SPLIT_BITES,
+        bigSplitActive: foods.filter(function (f) { return bigSplitWanted(f); }).map(function (f) { return f.id; }),
+        playerWorkerSpeed: +antSpeed({ side: "player", role: "worker" }).toFixed(2),
+        aiWorkerSpeed: +antSpeed({ side: "ai", role: "worker" }).toFixed(2),
+        riseUpExists: !!document.getElementById("risePill")
+      },
+      // v087: 최근 연승 (localStorage antWars.streakSide / streakCount) — 양쪽 최대 2연승 보정
+      streak: { side: state.streakSide, count: state.streakCount, mode: streakPacingMode() },
+      checkinDates: state.checkinDates.slice(),
+      calendar: {
+        open: !!(checkinOverlay && !checkinOverlay.classList.contains("hidden")),
+        monthLabel: calMonthLabelEl ? calMonthLabelEl.textContent : "",
+        monthText: calMonthCountEl ? calMonthCountEl.textContent : "",
+        streakText: calStreakCountEl ? calStreakCountEl.textContent : "",
+        cells: calGridEl ? calGridEl.querySelectorAll(".cal-cell:not(.blank)").length : 0,
+        doneCells: calGridEl ? calGridEl.querySelectorAll(".cal-cell.done").length : 0,
+        todayCells: calGridEl ? calGridEl.querySelectorAll(".cal-cell.today").length : 0,
+        todayKey: calGridEl && calGridEl.querySelector(".cal-cell.today") ? calGridEl.querySelector(".cal-cell.today").getAttribute("data-key") : null,
+        claimDisabled: calClaimBtn ? !!calClaimBtn.disabled : null,
+        claimText: calClaimBtn ? calClaimBtn.textContent.trim() : ""
+      },
+      // v088: 15초 일꾼 지원권 · 자동 투입 웨이브
+      workerPass: {
+        timed: state.workerPass.timed.length,
+        perm: state.workerPass.perm,
+        total: workerPassTotal(),
+        earliestExp: state.workerPass.timed.length ? state.workerPass.timed[0].exp : null,
+        text: workerPassCountEl ? workerPassCountEl.textContent : ""
+      },
+      wave: {
+        active: state.wave.active,
+        seq: state.wave.seq || 0,
+        tLeft: +state.wave.tLeft.toFixed(2),
+        count: state.wave.count,
+        cost: state.wave.cost,
+        ids: state.wave.ids.slice(),
+        budgetUsed: state.waveBudgetUsed,
+        budgetMax: waveBudgetMax(),
+        budgetLeft: Math.max(0, waveBudgetMax() - state.waveBudgetUsed),
+        statusVisible: !!(supportWaveEl && !supportWaveEl.classList.contains("hidden")),
+        statusText: supportWaveTextEl ? supportWaveTextEl.textContent : "",
+        antsAlive: state.wave.active ? state.wave.ids.filter(function (id) { return !!getAntById(id); }).length : 0,
+        aiOnlyNote: WORKER_PASS.AI_ONLY_NOTE
+      },
+      // v088: 세션 연속 도전(10판 1사이클) · 보상 대기/팝업
+      sessionStreak: { played: state.session.played, wins: state.session.wins, losses: state.session.losses, ties: state.session.ties, line: state.lastStreakLine, resLineText: resStreakLineEl ? resStreakLineEl.textContent : "" },
+      pendingStreakReward: state.pendingStreakReward ? Object.assign({}, state.pendingStreakReward) : null,
+      streakOverlay: {
+        open: !!(streakOverlay && !streakOverlay.classList.contains("hidden")),
+        title: streakTitleEl ? streakTitleEl.textContent : "",
+        sub: streakSubEl ? streakSubEl.textContent : "",
+        chip: streakRewardChipEl ? streakRewardChipEl.textContent.replace(/\s+/g, " ").trim() : "",
+        baseLabel: streakBaseBtn ? streakBaseBtn.textContent : "",
+        adLabel: streakAdBtn ? streakAdBtn.textContent : "",
+        adActive: !!state.streakAd.active,
+        adLeft: +state.streakAd.tLeft.toFixed(2),
+        storage: (function () { try { return sessionStorage.getItem(SESSION_KEYS.streak) || ""; } catch (e) { return ""; } })()
+      },
+      sessionStorageRaw: (function () { try { return sessionStorage.getItem(SESSION_KEYS.streak) || ""; } catch (e) { return ""; } })(),
+      localStorageRaw: {
+        streakSide: lsGet(LS_KEYS.streakSide) || "",
+        streakCount: lsGet(LS_KEYS.streakCount) || "",
+        checkinDates: lsGet(LS_KEYS.checkinDates) || "",
+        passTimed: lsGet(LS_KEYS.passTimed) || "",
+        passPerm: lsGet(LS_KEYS.passPerm) || ""
       },
       speedRamp: {
         step: speedRampIndex(),
@@ -6091,7 +6881,14 @@
         lastAtSec: state.reversal.lastAt < 0 ? null : +state.reversal.lastAt.toFixed(2),
         cooldownSec: CFG.REVERSAL_COOLDOWN_SEC,
         toastText: toastEl.textContent,
-        toastShowing: toastEl.classList.contains("show")
+        toastShowing: toastEl.classList.contains("show"),
+        // v087: 🔥 역전! 폭발 줌 임팩트 + 4음 오르골 차임
+        fxShown: !!(reversalFxEl && reversalFxEl.classList.contains("show")),
+        fxCount: state.reversal.fxCount || 0,
+        fxText: reversalFxEl ? reversalFxEl.textContent.trim() : "",
+        fxTop: reversalFxEl ? (reversalFxEl.style.top || getComputedStyle(reversalFxEl).top) : "",
+        fxBox: reversalFxEl ? (function () { const cs = getComputedStyle(reversalFxEl); return { bg: cs.backgroundColor, pointerEvents: cs.pointerEvents, position: cs.position, top: cs.top, anim: cs.animationName, dur: cs.animationDuration }; })() : null,
+        chimeCount: sfxStats.reversalCount || 0
       },
       hint: (function () {
         const hf = findHintTargetFood();
@@ -6120,6 +6917,7 @@
         };
       })(),
       queenWings: QUEEN_WINGS,
+      queenLegs: QUEEN_LEGS.length,
       respawning: state.respawning.map(function (r) {
         return { side: r.side, role: r.role, tLeft: +r.tLeft.toFixed(2), total: r.total, originId: r.originId };
       }),
@@ -6189,6 +6987,8 @@
         sfxPlayCount: sfxStats.playCount,
         sfxFrogCount: sfxStats.frogCount,
         sfxWaspCount: sfxStats.waspCount,
+        sfxReversalCount: sfxStats.reversalCount || 0,
+        reversalChime: { notes: REVERSAL_CHIME.NAMES.slice(), freqs: REVERSAL_CHIME.NOTES.slice(), step: REVERSAL_CHIME.STEP, dur: REVERSAL_CHIME.DUR, peak: REVERSAL_CHIME.PEAK },
         lastSfx: sfxStats.lastSfx,
         lastSfxAtSec: sfxStats.lastAtSec,
         sfxToggleText: sfxCfgToggle ? sfxCfgToggle.textContent.trim() : "",
@@ -6212,8 +7012,7 @@
         durationBadge: durationBadge.textContent,
         playerAnts: playerAntsEl.textContent,
         aiAnts: aiAntsEl.textContent,
-        riseHidden: risePillEl.classList.contains("hidden"),
-        riseText: risePillEl.textContent,
+        riseUpExists: !!document.getElementById("risePill"),
         speedHidden: speedPillEl.classList.contains("hidden"),
         speedText: speedPillEl.textContent.trim(),
         resultRetryText: retryBtn.textContent.trim(),
@@ -6231,6 +7030,12 @@
         playerRespawnText: playerRespawnEl.textContent,
         aiRespawnHidden: aiRespawnEl.classList.contains("hidden"),
         aiRespawnText: aiRespawnEl.textContent,
+        respawnInStage: !!(respawnRowEl && respawnRowEl.closest("#stage")),
+        respawnRowBg: respawnRowEl ? getComputedStyle(respawnRowEl).backgroundColor : "",
+        respawnFontPx: playerRespawnEl ? parseFloat(getComputedStyle(playerRespawnEl).fontSize) : 0,
+        workerPassText: workerPassCountEl ? workerPassCountEl.textContent : "",
+        supportWaveVisible: !!(supportWaveEl && !supportWaveEl.classList.contains("hidden")),
+        supportWaveText: supportWaveTextEl ? supportWaveTextEl.textContent : "",
         hudHasRespawn: hudStatusEl.classList.contains("has-respawn"),
         ticketPillHidden: ticketPillEl.classList.contains("hidden"),
         ticketPillText: ticketPillEl.textContent,
@@ -6253,10 +7058,10 @@
         big: { 1: BIG_POOL[1], 2: BIG_POOL[2] }
       },
       foods: foods.map(function (f) {
-        return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), yFrac: +(f.y / state.vh).toFixed(4), remaining: f.remaining, r: +foodRadius(f).toFixed(1) };
+        return { id: f.id, type: f.type, origType: f.origType, isDropped: !!f.isDropped, x: Math.round(f.x), y: Math.round(f.y), yFrac: +(f.y / state.vh).toFixed(4), remaining: f.remaining, r: +foodRadius(f).toFixed(1), bites: f.bites ? { player: f.bites.player || 0, ai: f.bites.ai || 0 } : null, bigSplit: bigSplitWanted(f) };
       }),
       ants: ants.map(function (a) {
-        return { id: a.id, side: a.side, role: a.role, state: a.state, targetFoodId: a.targetFoodId, carried: a.carried, carriedType: a.carriedType, stun: +a.stun.toFixed(2), x: Math.round(a.x), y: Math.round(a.y), homeHill: a.homeHill, targetHill: a.targetHill, aiSlot: a.aiSlot, aiContester: !!a.aiContester };
+        return { id: a.id, side: a.side, role: a.role, state: a.state, targetFoodId: a.targetFoodId, carried: a.carried, carriedType: a.carriedType, stun: +a.stun.toFixed(2), x: Math.round(a.x), y: Math.round(a.y), homeHill: a.homeHill, targetHill: a.targetHill, aiSlot: a.aiSlot, aiContester: !!a.aiContester, workerPass: !!a.workerPass };
       }),
       stats: {
         deliveries: state.stats.deliveries,
@@ -6364,10 +7169,37 @@
     setScores: function (p, a) {
       if (p != null) state.playerScore = Math.max(0, Math.floor(p));
       if (a != null) state.aiScore = Math.max(0, Math.floor(a));
-      if (state.phase === "playing") { checkMilestones(); updateRiseUp(); updateReversal(); }
+      if (state.phase === "playing") { checkMilestones(); updateReversal(); }
       syncHud(); syncBadges();
       return snapshot();
     },
+    // v087 테스트 훅: 출석 달력 · 첫 과일 탭 전 타이머 확인용
+    openCheckinCalendar: function () { openCheckinCalendar(); return snapshot(); },
+    closeCheckinCalendar: function () { closeCheckinCalendar(); return snapshot(); },
+    // v087 테스트 훅: 최근 연승 설정/초기화 (localStorage antWars.streakSide · streakCount)
+    setStreak: function (side, count) {
+      state.streakSide = (side === "player" || side === "ai") ? side : "";
+      state.streakCount = Math.max(0, Math.floor(Number(count) || 0));
+      saveStreak();
+      return snapshot();
+    },
+    // v088 테스트 훅: 일꾼 지원권 지급/초기화 · 세션 연속 도전 초기화 · 보상 팝업 조작
+    grantWorkerPass: function (timedN, permN, days) {
+      if (timedN) grantWorkerPassTimed(Math.max(0, Math.floor(Number(timedN) || 0)), days || WORKER_PASS.TIMED_DAYS);
+      if (permN) grantWorkerPassPerm(Math.max(0, Math.floor(Number(permN) || 0)));
+      syncSupportUi();
+      return snapshot();
+    },
+    resetWorkerPass: function () { state.workerPass = { timed: [], perm: 0 }; saveWorkerPass(); syncSupportUi(); return snapshot(); },
+    resetSessionStreak: function () { state.session = { played: 0, wins: 0, losses: 0, ties: 0 }; state.lastStreakLine = ""; sessionStreakSave(); return snapshot(); },
+    setSessionStreak: function (played, wins, losses, ties) {
+      state.session = { played: Math.max(0, Math.floor(Number(played) || 0)), wins: Math.max(0, Math.floor(Number(wins) || 0)), losses: Math.max(0, Math.floor(Number(losses) || 0)), ties: Math.max(0, Math.floor(Number(ties) || 0)) };
+      sessionStreakSave();
+      return snapshot();
+    },
+    claimStreakReward: function (withAd) { const n = claimStreakReward(!!withAd); return { granted: n, st: snapshot() }; },
+    startStreakAd: function () { startStreakRewardAd(); return snapshot(); },
+    finishStreakAd: function () { updateStreakAd(STREAK_RULES.AD_SEC + 1); return snapshot(); },
     finish: function (opts) {
       opts = opts || {};
       if (opts.playerScore != null) state.playerScore = Math.max(0, Math.floor(opts.playerScore));
@@ -6408,12 +7240,14 @@
       const hud = $("hud").getBoundingClientRect();
       const pa = playerAntsEl.getBoundingClientRect();
       const aa = aiAntsEl.getBoundingClientRect();
-      const rp = risePillEl.getBoundingClientRect();
       const pr = playerRespawnEl.getBoundingClientRect();
       const ar = aiRespawnEl.getBoundingClientRect();
       const tp = ticketPillEl.getBoundingClientRect();
       const nt = document.querySelector(".hud-notice").getBoundingClientRect();
       const hs = hudStatusEl.getBoundingClientRect();
+      const sw = supportWaveEl.getBoundingClientRect();
+      const wp = workerPassCountEl.getBoundingClientRect();
+      const rr = respawnRowEl.getBoundingClientRect();
       return {
         innerWidth: window.innerWidth, innerHeight: window.innerHeight,
         scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
@@ -6428,7 +7262,9 @@
         ticketPill: { x: tp.x, y: tp.y, w: tp.width, h: tp.height, right: tp.right, bottom: tp.bottom, hidden: ticketPillEl.classList.contains("hidden") },
         hudNotice: { y: nt.y, h: nt.height, bottom: nt.bottom },
         hudStatus: { x: hs.x, y: hs.y, w: hs.width, h: hs.height, right: hs.right, bottom: hs.bottom },
-        risePill: { x: rp.x, y: rp.y, w: rp.width, h: rp.height, right: rp.right, bottom: rp.bottom, hidden: risePillEl.classList.contains("hidden") }
+        respawnRow: { x: rr.x, y: rr.y, w: rr.width, h: rr.height, right: rr.right, bottom: rr.bottom },
+        supportWave: { x: sw.x, y: sw.y, w: sw.width, h: sw.height, right: sw.right, bottom: sw.bottom, hidden: supportWaveEl.classList.contains("hidden") },
+        workerPassCount: { x: wp.x, y: wp.y, w: wp.width, h: wp.height, right: wp.right, bottom: wp.bottom }
       };
     }
   };
@@ -6453,8 +7289,14 @@
   pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
   retryBtn.addEventListener("click", function () { if (!retryBtn.disabled) openEndAd("restart"); });
   resultTimeBtn.addEventListener("click", function () { if (!resultTimeBtn.disabled) openEndAd("home"); });
-  // v0.8.1: SEP 26 출석 체크 카드 · 도움말 모달
-  if (checkinCard) checkinCard.addEventListener("click", function () { doClaimCheckin(); });
+  // v0.8.1/v087: -SEP 26 출석 체크 카드 → 월별 출석 달력 팝업 · 도움말 모달
+  if (checkinCard) checkinCard.addEventListener("click", function () { openCheckinCalendar(); });
+  if (calClaimBtn) calClaimBtn.addEventListener("click", function () { doClaimCheckin(); renderCheckinCalendar(); });
+  if (calCloseBtn) calCloseBtn.addEventListener("click", function () { closeCheckinCalendar(); });
+  if (checkinOverlay) checkinOverlay.addEventListener("click", function (e) { if (e.target === checkinOverlay) closeCheckinCalendar(); });
+  // v088: 연속 도전 보상 수령 팝업
+  if (streakBaseBtn) streakBaseBtn.addEventListener("click", function () { claimStreakReward(false); });
+  if (streakAdBtn) streakAdBtn.addEventListener("click", function () { startStreakRewardAd(); });
   if (helpBtn) helpBtn.addEventListener("click", function () { openHelp(); });
   if (helpCloseBtn) helpCloseBtn.addEventListener("click", function () { closeHelp(); });
   if (helpOverlay) helpOverlay.addEventListener("click", function (e) { if (e.target === helpOverlay) closeHelp(); });
@@ -6510,6 +7352,7 @@
     window.addEventListener("resize", function () { resizeCanvas(false); });
     syncHud();
     syncBadges();
+    syncSupportUi();
     requestAnimationFrame(frame);
   })();
 })();
