@@ -42,34 +42,48 @@
     background: #93AC68;
   }
 
-  /* ───── Top HUD ───── */
+  /* ───── Top HUD (v0.8.6 polish: 2줄 슬림 · 완벽 좌우 대칭 · 상단 버튼 0개) ───── */
   #hud {
     flex-shrink: 0; position: relative; z-index: 10;
-    padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
+    padding: calc(4px + env(safe-area-inset-top)) 10px 4px;
     background: linear-gradient(180deg, rgba(253,247,231,0.98), rgba(250,240,214,0.96));
     border-bottom: 1px solid rgba(166,132,76,0.28);
     box-shadow: 0 3px 10px rgba(92,70,30,0.12);
   }
-  .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 44px; }
-  .hud-brand {
-    display: flex; align-items: center; gap: 5px; min-width: 0; flex-shrink: 0;
-    font-family: var(--font-title); font-size: 15px; line-height: 1.1;
-    color: #4C3823; white-space: nowrap;
+  .hud-row1 {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    column-gap: 6px; min-height: 46px;
   }
-  .brand-badge {
-    font-family: var(--font-body); font-weight: 800; font-size: 10.5px;
-    color: #A33D2C; background: #FFE7DD;
-    border: 1px solid rgba(196,80,60,0.35);
-    padding: 1px 6px; border-radius: 999px;
+  .hud-side { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .hud-side.p { justify-content: flex-start; }
+  .hud-side.a { justify-content: flex-end; }
+  .hud-team {
+    font-family: var(--font-title); font-weight: 400; font-size: 12.5px; line-height: 1;
+    padding: 3px 7px 2px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .hud-team.p { color: #4A3E2A; background: #FFFDF5; border: 1.5px solid rgba(120,100,60,0.55); }
+  .hud-team.a { color: #F7F9FF; background: linear-gradient(180deg, #46599B, #2F3C73); border: 1.5px solid #24305E; }
+  .hud-score {
+    font-family: var(--font-num); font-weight: 800; font-size: 36px; line-height: 0.86;
+    letter-spacing: -0.3px; font-variant-numeric: tabular-nums;
+  }
+  .hud-score.p { color: #3B3223; }
+  .hud-score.a { color: #17171B; }
+  .hud-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; }
+  .hud-brand {
+    font-family: var(--font-title); font-weight: 400; font-size: 10.5px; line-height: 1;
+    letter-spacing: 0.3px; color: #6B4E2A; white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.95);
   }
   .timer-pill {
     display: flex; align-items: center; gap: 4px;
-    font-family: var(--font-num); font-weight: 700; font-size: 24px; line-height: 1;
+    font-family: var(--font-num); font-weight: 800; font-size: 28px; line-height: 1;
     color: #4A3826; background: #FFF9E8;
-    border: 1.5px solid #E4CBA0; border-radius: 999px;
-    padding: 5px 12px 4px; box-shadow: inset 0 1px 0 #fff;
-    white-space: nowrap; flex-shrink: 0;
+    border: 2px solid #E4CBA0; border-radius: 999px;
+    padding: 2px 13px 2px 9px; box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(150,120,70,0.16);
+    white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
   }
+  .timer-ico { width: 20px; height: 20px; flex: 0 0 20px; color: #8A5A2B; }
   .timer-pill.urgent { color: #B53525; border-color: #E0816E; background: #FFF0EA; animation: timerPulse 0.9s infinite; }
   @keyframes timerPulse { 50% { transform: scale(1.05); } }
   .timer-pill.rush {
@@ -77,60 +91,17 @@
     background: linear-gradient(180deg, #FFF3B0, #FFD75E);
     box-shadow: 0 0 12px rgba(255,196,55,0.65), inset 0 1px 0 #fff;
   }
-  .hud-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .icon-btn {
-    width: 44px; height: 44px; border-radius: 14px;
-    border: 1.5px solid #DCC08D;
-    background: linear-gradient(180deg, #FFFBF0, #F3E6C8);
-    color: #4E3A26; font-size: 19px; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; box-shadow: 0 2px 0 rgba(140,105,55,0.22);
-    padding: 0;
-  }
-  .icon-btn:active { transform: translateY(2px); box-shadow: none; }
-
-  .hud-scores { display: flex; align-items: center; gap: 8px; margin-top: 4px; height: 40px; }
-  .pbox { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex-shrink: 0; }
-  .abox { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; }
-  .score-label {
-    display: flex; align-items: center; gap: 4px;
-    font-size: 10.5px; font-weight: 800; color: #6A5338; white-space: nowrap;
-  }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  /* v0.7: 개미 마릿수 배지(일4 · 병0) */
-  .hud-status {
-    position: relative; display: flex; align-items: center; justify-content: space-between;
-    height: 20px; margin-top: 2px;
-  }
+  .hud-row2 { display: flex; align-items: center; gap: 7px; margin-top: 2px; height: 18px; }
   .ant-pill {
     font-family: var(--font-body); font-size: 10px; font-weight: 800; line-height: 1;
-    padding: 4px 7px; border-radius: 999px; white-space: nowrap;
+    padding: 4px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
   }
   .ant-pill.p { background: #FFFDF5; color: #4A3E2A; border: 1px solid rgba(120,100,60,0.45); }
   .ant-pill.a { background: linear-gradient(180deg, #46599B, #2F3C73); color: #F7F9FF; border: 1px solid #24305E; }
-  /* v0.8: HUD 중앙 = 1분 단위 속도 배지(💨 115%) — 과일 위에 뜨지 않음 */
-  .hud-center {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    pointer-events: none; white-space: nowrap;
-  }
-  .speed-pill {
-    font-family: var(--font-num); font-weight: 700; font-size: 12px; line-height: 1;
-    padding: 3px 8px 2px; border-radius: 999px; white-space: nowrap; pointer-events: none;
-    color: #1F4E78; background: linear-gradient(180deg, #EEF8FF, #C9E6FF);
-    border: 1px solid #7FB4DE; box-shadow: 0 1px 0 rgba(46,96,140,0.25), inset 0 1px 0 #fff;
-  }
-  .dot.p { background: #FFFFFF; border: 1.5px solid #5E5545; }
-  .dot.a { background: #1D1D21; border: 1.5px solid #FFFDF5; }
-  .score-main {
-    font-family: var(--font-num); font-weight: 700; font-size: 24px; line-height: 0.95;
-    color: #3B3223;
-  }
-  .abox .score-main { color: #17171B; }
-  /* v0.6: 가운데 0 고정 기준선 양방향 막대 (100점 차 = 반쪽 폭 100%) */
-  .duel { flex: 1 1 auto; min-width: 56px; display: flex; flex-direction: column; gap: 1px; }
+  /* v0.8.6 polish: 끌어당김 막대 — 2줄에 납작하게, 리드 숫자는 가운데 크림빛 알약으로 또렷하게 */
+  .duel { flex: 1 1 auto; min-width: 56px; position: relative; height: 16px; display: flex; align-items: center; }
   .duel-track {
-    position: relative; height: 15px; border-radius: 999px;
+    position: relative; width: 100%; height: 13px; border-radius: 999px;
     background: #DCCBA2; overflow: hidden;
     border: 1px solid rgba(110,86,45,0.45);
     box-shadow: inset 0 1px 2px rgba(85,65,30,0.22);
@@ -158,20 +129,32 @@
     box-shadow: 0 0 0 1.5px rgba(255,250,235,0.95);
     z-index: 3; pointer-events: none;
   }
-  .duel-lead { position: relative; height: 16px; line-height: 16px; }
+  .duel-lead {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    z-index: 4; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px; pointer-events: none; height: 16px;
+  }
   .duel-tag {
-    position: absolute; top: 0; font-family: var(--font-body);
-    font-size: 10px; font-weight: 800; line-height: 16px; color: #6A5338;
+    font-family: var(--font-body); font-size: 8.5px; font-weight: 800; line-height: 1;
+    color: #5B4630; text-shadow: 0 1px 0 rgba(255,250,235,0.95);
   }
-  .duel-tag.l { left: 2px; }
-  .duel-tag.r { right: 2px; }
   #leadDiff {
-    position: absolute; top: 0; font-family: var(--font-num); font-weight: 700;
-    font-size: 17px; line-height: 16px;
+    font-family: var(--font-num); font-weight: 800; font-size: 15px; line-height: 1;
+    min-width: 30px; text-align: center; padding: 1px 8px 0; border-radius: 999px;
+    background: rgba(255,251,238,0.97); border: 1px solid rgba(150,120,70,0.50);
+    box-shadow: 0 1px 0 rgba(120,90,40,0.20);
   }
-  #leadDiff.left { left: 22px; color: #3B3223; }
-  #leadDiff.right { right: 24px; color: #17171B; }
-  #leadDiff.tie { left: 50%; transform: translateX(-50%); color: #A8946F; font-size: 13px; }
+  #leadDiff.left { color: #3B3223; }
+  #leadDiff.right { color: #17171B; }
+  #leadDiff.tie { color: #8A7556; font-size: 12px; }
+  /* v0.8.6 polish: 1분 단위 속도 배지 — 상단 AI 흙 띠 왼쪽 구석(여왕개미와 겹침 0) */
+  .speed-pill {
+    position: absolute; left: 7px; top: 4px; z-index: 6;
+    font-family: var(--font-num); font-weight: 800; font-size: 12px; line-height: 1;
+    padding: 4px 8px 3px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    color: #1F4E78; background: linear-gradient(180deg, #EEF8FF, #C9E6FF);
+    border: 1px solid #7FB4DE; box-shadow: 0 1px 0 rgba(46,96,140,0.25), inset 0 1px 0 #fff;
+  }
 
   /* ───── Stage / Canvas ───── */
   #stage {
@@ -244,9 +227,9 @@
   .ad-note { font-size: 11.5px; font-weight: 700; color: #7D684B; margin-bottom: 10px; }
   .ad-card .primary-btn { min-height: 50px; font-size: 19px; }
 
-  /* ───── Toast (v087: 햇살 크림빛 · 밝고 산뜻하게) ───── */
+  /* ───── Toast (v087: 햇살 크림빛 · 밝고 산뜻하게 · v0.8.6 polish: 하단 버튼·부활 대기 위로) ───── */
   #toast {
-    position: fixed; left: 50%; bottom: calc(114px + env(safe-area-inset-bottom));
+    position: fixed; left: 50%; bottom: calc(var(--toastB, 170px) + env(safe-area-inset-bottom));
     transform: translate(-50%, 8px);
     z-index: 80; pointer-events: none;
     background: linear-gradient(180deg, #FFFDF4, #FFF2C8); color: #5A3C12;
@@ -259,6 +242,25 @@
     overflow: hidden; text-overflow: ellipsis;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ───── v0.8.6 polish: 15초 일꾼 지원군 자동 출동 — 이모지 없는 순수 글씨 '출동!' 황금빛 팝업 ─────
+     scale 0.7 → 1.12 → 1.0 · 약 0.95초 페이드아웃 · pointer-events:none · 띄울 때 이전 토스트를 지운다 */
+  #deployPop {
+    position: fixed; left: 50%; top: 42%;
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 85; pointer-events: none; opacity: 0; white-space: nowrap;
+    font-family: var(--font-title); font-weight: 400; font-size: 46px; line-height: 1;
+    letter-spacing: 1px; color: #FFE24A; -webkit-text-stroke: 1.8px #FFF8DC;
+    text-shadow: 0 4px 0 #C17A0A, -2px -2px 0 #FFF8DC, 2px -2px 0 #FFF8DC, -2px 2px 0 #FFF8DC, 2px 2px 0 #FFF8DC, 0 0 22px rgba(255,210,80,0.95), 0 8px 18px rgba(90,50,5,0.55);
+  }
+  #deployPop.show { animation: deployPop 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+  @keyframes deployPop {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+    34%  { opacity: 1; transform: translate(-50%, -50%) scale(1.0); }
+    64%  { opacity: 1; transform: translate(-50%, -50%) scale(1.0); }
+    100% { opacity: 0; transform: translate(-50%, -56%) scale(1.0); }
+  }
 
   /* ───── Overlays & Cards ───── */
   .overlay {
@@ -423,9 +425,9 @@
   /* ───── v0.8.1: 사냥꾼 부활 HUD · 부활권 안내 · SEP 26 출석 체크 · 도움말 ───── */
   .ant-side { display: flex; align-items: center; gap: 3px; min-width: 0; flex-shrink: 0; }
 
-  /* ───── v087: 사냥꾼 부활 대기 — 아래 내 여왕집 바로 위 좌·우 분리 · 무배경 · 큰 글씨 ───── */
+  /* ───── v087/v0.8.6 polish: 부활 대기·지원권은 하단 버튼 위 한 줄 · 좌우 버튼(🔊·📳 ↔ ⏸)은 같은 수평선 ───── */
   #stageBottomHud { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 5; pointer-events: none; }
-  #respawnRow { position: absolute; left: 8px; right: 8px; bottom: var(--rb, 24px); display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+  #respawnRow { position: absolute; left: 8px; right: 8px; bottom: var(--rb, 60px); display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none; }
   .frog-respawn {
     font-family: var(--font-title); font-size: 17px; font-weight: 400; line-height: 1.05;
     letter-spacing: 0.2px; white-space: nowrap; pointer-events: none; flex-shrink: 0;
@@ -439,7 +441,7 @@
     text-shadow: -1.6px -1.6px 0 #2E2214, 1.6px -1.6px 0 #2E2214, -1.6px 1.6px 0 #2E2214, 1.6px 1.6px 0 #2E2214, 0 0 8px rgba(255,248,214,0.7), 0 3px 6px rgba(40,26,8,0.55);
   }
   .frog-respawn.hidden { display: none; }
-  #supportWave { position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--wv, 54px); pointer-events: none; }
+  #supportWave { position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--wv, 90px); pointer-events: none; }
   .support-wave-pill {
     display: inline-block; font-family: var(--font-title); font-size: 13.5px; line-height: 1.1;
     padding: 4px 12px 3px; border-radius: 999px; white-space: nowrap; pointer-events: none;
@@ -449,12 +451,36 @@
   }
   @keyframes supportWavePulse { from { transform: scale(1); } to { transform: scale(1.05); } }
   #workerPassCount {
-    position: absolute; left: 8px; bottom: var(--pc, 4px); pointer-events: none;
-    font-family: var(--font-title); font-size: 12.5px; line-height: 1.1; white-space: nowrap;
+    pointer-events: none; white-space: nowrap; margin: 0 auto; flex-shrink: 0;
+    font-family: var(--font-title); font-size: 12.5px; line-height: 1.1;
     color: #7A4E08; background: rgba(255,251,236,0.94); border: 1px solid #E8C477;
     border-radius: 999px; padding: 3px 9px 2px; box-shadow: 0 2px 6px rgba(90,64,20,0.20);
   }
   #workerPassCount.zero { color: #8A7556; border-color: #E0D0AC; }
+  /* v0.8.6 polish: 하단 1탭 버튼 — 왼쪽 🔊(소리) · 📳(진동), 오른쪽 ⏸(일시정지) 같은 수평 높이 · 44×44 */
+  #bottomControls {
+    position: absolute; left: 8px; right: 8px; bottom: var(--ctl, 84px);
+    display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none;
+  }
+  .ctl-left { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+  .ctl-btn {
+    width: 44px; height: 44px; border-radius: 14px; padding: 0; cursor: pointer;
+    border: 1.5px solid #E2B25A;
+    background: linear-gradient(180deg, #FFFDF4, #FFE7A6);
+    color: #5A3C12; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 rgba(150,105,35,0.26), inset 0 1px 0 #fff;
+    pointer-events: auto;
+  }
+  .ctl-btn svg { width: 24px; height: 24px; display: block; }
+  .ctl-btn:active { transform: translateY(2px); box-shadow: none; }
+  .ctl-btn.on { border-color: #E0A93A; background: linear-gradient(180deg, #FFF7CF, #FFD978); color: #5A3A08; }
+  .ctl-btn.off { border-color: #CBB994; background: linear-gradient(180deg, #F6F0E2, #E7DCC4); color: #9C8C74; box-shadow: 0 2px 0 rgba(120,100,60,0.16), inset 0 1px 0 #fff; }
+  .ctl-btn .ico-off { display: none; }
+  .ctl-btn.off .ico-on { display: none; }
+  .ctl-btn.off .ico-off { display: block; }
+  #pauseBtn .ico-play { display: none; }
+  #pauseBtn.paused .ico-pause { display: none; }
+  #pauseBtn.paused .ico-play { display: block; }
 
   /* ───── v087: 🔥 역전! 폭발 줌 임팩트 — 중앙보다 살짝 위(AI 쪽 35%) · 무배경 · 투명 배경 ───── */
   #reversalFx {
@@ -476,12 +502,14 @@
     100% { transform: translate(-50%, -50%) scale(2.75); opacity: 0; }
   }
 
-  .hud-notice { display: flex; align-items: center; justify-content: center; height: 15px; margin-top: 2px; }
+  /* v0.8.6 polish: 부활권 안내 pill — 첫 과일 탭 전 대기 중에만 잠깐 표시하고 경기 시작 후 자동 숨김 */
   .ticket-pill {
-    font-family: var(--font-title); font-size: 9.5px; line-height: 1;
-    padding: 3px 8px 2px; border-radius: 999px; white-space: nowrap;
-    color: #6B563A; background: rgba(255,250,235,0.94);
-    border: 1px solid rgba(150,120,70,0.38);
+    position: absolute; left: 50%; top: var(--tt, 126px); transform: translateX(-50%); z-index: 4;
+    pointer-events: none; white-space: nowrap;
+    font-family: var(--font-title); font-size: 11px; line-height: 1;
+    padding: 5px 11px 4px; border-radius: 999px;
+    color: #6B563A; background: rgba(255,250,235,0.96);
+    border: 1px solid rgba(150,120,70,0.38); box-shadow: 0 3px 10px rgba(70,55,25,0.16);
   }
   .ticket-pill.on {
     color: #2F5A1B; background: linear-gradient(180deg, #F1FADC, #DDEFBE);
@@ -624,11 +652,12 @@
   }
 
   @media (max-width: 380px) {
-    .hud-top { gap: 4px; }
-    .hud-brand { font-size: 13px; gap: 3px; }
-    .brand-badge { font-size: 9.5px; padding: 1px 5px; }
-    .timer-pill { font-size: 20px; padding: 4px 8px 4px; gap: 2px; }
-    .hud-actions { gap: 4px; }
+    .hud-row1 { column-gap: 4px; min-height: 40px; }
+    .hud-brand { font-size: 9.5px; letter-spacing: 0.1px; }
+    .hud-score { font-size: 31px; }
+    .hud-team { font-size: 11.5px; padding: 2px 6px 1px; }
+    .timer-pill { font-size: 25px; padding: 2px 10px 2px 7px; gap: 3px; }
+    .timer-ico { width: 17px; height: 17px; flex-basis: 17px; }
   }
 
   @media (max-height: 700px) {
@@ -647,9 +676,9 @@
     .help-card { padding: 8px 12px 6px; }
     .help-head { margin-bottom: 4px; }
     .help-head h2 { font-size: 19px; }
-    .help-list { gap: 2px; margin-bottom: 5px; }
-    .help-list li { font-size: 13px; line-height: 1.4; gap: 6px; }
-    .help-ico { flex-basis: 18px; font-size: 13px; }
+    .help-list { gap: 1px; margin-bottom: 4px; }
+    .help-list li { font-size: 12.4px; line-height: 1.32; gap: 5px; }
+    .help-ico { flex-basis: 16px; font-size: 12px; }
     .help-card .primary-btn { min-height: 44px; font-size: 17px; }
     .warn-card { padding-top: 11px; padding-bottom: 10px; }
     .warn-desc { margin-bottom: 7px; line-height: 1.42; }
@@ -659,8 +688,8 @@
     .warn-card .primary-btn { min-height: 44px; }
   }
   @media (max-height: 800px) {
-    .hud-top { height: 40px; }
-    .hud-status { height: 18px; margin-top: 1px; }
+    .hud-row1 { min-height: 40px; }
+    .hud-row2 { margin-top: 1px; }
     .dur-btn { min-height: 46px; }
     .dur-grid { margin-bottom: 7px; }
     .primary-btn { min-height: 48px; font-size: 19px; }
@@ -668,6 +697,15 @@
     /* v087: 360×780 같은 화면에서도 도움말이 스크롤 없이 한 화면에 수납 */
     .help-list { gap: 3px; margin-bottom: 8px; }
     .help-list li { font-size: 13px; line-height: 1.42; }
+  }
+  @media (max-height: 700px) {
+    /* v0.8.6 polish: 360×667 짧은 화면에서도 13줄 도움말이 스크롤 없이 한 화면에 수납 */
+    .help-list { gap: 1px; margin-bottom: 4px; }
+    .help-list li { font-size: 12.3px; line-height: 1.3; gap: 5px; }
+    .help-ico { flex-basis: 16px; font-size: 12px; }
+    .help-head { margin-bottom: 3px; }
+    .help-head h2 { font-size: 18px; }
+    .help-card .primary-btn { min-height: 42px; font-size: 16px; }
   }
 
   /* ───── v087: -SEP 26 월별 출석 달력 팝업 (Maze for Pi 방식 · 밝고 산뜻한 햇살 크림) ───── */
@@ -736,24 +774,25 @@
 <body>
 <div id="app">
   <header id="hud">
-    <div class="hud-top">
-      <div class="hud-brand">
-        <span>🐜 Ant Rush Pi</span>
-        <span class="brand-badge" id="durationBadge">⏱️ 3분</span>
+    <div class="hud-row1">
+      <div class="hud-side p" role="group" aria-label="내 점수">
+        <span class="hud-team p" aria-hidden="true">나</span>
+        <strong class="hud-score p" id="playerScore">0</strong>
       </div>
-      <div class="timer-pill" id="timerPill">
-        <span aria-hidden="true">⏱</span><span id="timerText">03:00</span>
+      <div class="hud-mid">
+        <div class="hud-brand" id="hudBrand">Ant Rush Pi</div>
+        <div class="timer-pill" id="timerPill">
+          <svg class="timer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.2" r="8"/><path d="M12 8.6v4.8l3.1 2"/><path d="M9.2 2.6h5.6"/><path d="M12 2.6v1.8"/></svg>
+          <span id="timerText">03:00</span>
+        </div>
       </div>
-      <div class="hud-actions">
-        <button type="button" id="pauseBtn" class="icon-btn" aria-label="일시정지">⏸</button>
-        <button type="button" id="restartBtn" class="icon-btn" aria-label="다시 시작">↺</button>
+      <div class="hud-side a" role="group" aria-label="AI 점수">
+        <strong class="hud-score a" id="aiScore">0</strong>
+        <span class="hud-team a" aria-hidden="true">AI</span>
       </div>
     </div>
-    <div class="hud-scores">
-      <div class="pbox">
-        <span class="score-label"><i class="dot p"></i>내 점수</span>
-        <strong class="score-main" id="playerScore">0</strong>
-      </div>
+    <div class="hud-row2">
+      <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
       <div class="duel" id="duelBar" role="img" aria-label="점수 차 0, 동점">
         <div class="duel-track" aria-hidden="true">
           <div class="duel-half l"><div id="barPlayer"></div></div>
@@ -762,48 +801,62 @@
         </div>
         <div class="duel-lead" aria-hidden="true">
           <span class="duel-tag l">나</span>
-          <span class="duel-tag r">AI</span>
           <span id="leadDiff" class="tie">0</span>
+          <span class="duel-tag r">AI</span>
         </div>
       </div>
-      <div class="abox">
-        <span class="score-label">AI 점수 <i class="dot a"></i></span>
-        <strong class="score-main" id="aiScore">0</strong>
-      </div>
-    </div>
-    <div class="hud-status" id="hudStatus">
-      <div class="ant-side p">
-        <span class="ant-pill p" id="playerAnts">일4 · 병0</span>
-      </div>
-      <div class="hud-center">
-        <span id="speedPill" class="speed-pill hidden" aria-live="polite">💨 115%</span>
-      </div>
-      <div class="ant-side a">
-        <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
-      </div>
-    </div>
-    <div class="hud-notice">
-      <span id="ticketPill" class="ticket-pill hidden" aria-live="polite">🐸 부활권 미적용 판 (10초)</span>
+      <span class="ant-pill a" id="aiAnts">일4 · 병0</span>
     </div>
   </header>
 
   <main id="stage">
     <canvas id="game" aria-label="Ant Rush Pi 전장"></canvas>
     <div id="waitPrompt" class="hidden" aria-live="polite">🍓 과일을 눌러 시작하세요!</div>
+    <span id="speedPill" class="speed-pill hidden" aria-live="polite">💨 115%</span>
+    <span id="ticketPill" class="ticket-pill hidden" aria-live="polite">🐸 부활권 미적용 판 (10초)</span>
     <div id="reversalFx" aria-hidden="true"><span class="reversal-row"><span class="reversal-emoji">🔥</span> <span class="reversal-text">역전!</span></span></div>
-    <div id="stageBottomHud" aria-hidden="true">
-      <div id="supportWave" class="hidden"><span class="support-wave-pill" id="supportWaveText">🐜 +1 · 15초</span></div>
+    <div id="stageBottomHud">
+      <div id="supportWave" class="hidden" aria-hidden="true"><span class="support-wave-pill" id="supportWaveText">🐜 +1 · 15초</span></div>
       <div id="respawnRow">
         <span class="frog-respawn p hidden" id="playerRespawn" aria-live="polite">🐸 1 · 5초</span>
+        <span id="workerPassCount">🐜 지원권 0장</span>
         <span class="frog-respawn a hidden" id="aiRespawn" aria-live="polite">AI 2 · 8초</span>
       </div>
-      <span id="workerPassCount">🐜 지원권 0장</span>
+      <div id="bottomControls">
+        <div class="ctl-left">
+          <button type="button" id="soundToggleBtn" class="ctl-btn on" aria-label="소리 끄기" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.6 9.4h3.3L11.8 5.6v12.8L6.9 14.6H3.6z" fill="currentColor" stroke="none"/>
+              <path class="ico-on" d="M15.1 9.1a4.2 4.2 0 0 1 0 5.8"/>
+              <path class="ico-on" d="M17.9 6.6a7.8 7.8 0 0 1 0 10.8"/>
+              <path class="ico-off" d="M15.2 9.4l5.4 5.4M20.6 9.4l-5.4 5.4"/>
+            </svg>
+          </button>
+          <button type="button" id="vibToggleBtn" class="ctl-btn on" aria-label="진동 끄기" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8.4" y="4" width="7.2" height="16" rx="2" fill="currentColor" stroke="none"/>
+              <rect x="10.3" y="6.2" width="3.4" height="9.2" rx="0.8" fill="#FFF9E8" stroke="none"/>
+              <circle cx="12" cy="17.4" r="0.9" fill="#FFF9E8" stroke="none"/>
+              <path class="ico-on" d="M5.3 8.4c-1.2 2.3-1.2 4.9 0 7.2"/>
+              <path class="ico-on" d="M18.7 8.4c1.2 2.3 1.2 4.9 0 7.2"/>
+              <path class="ico-off" d="M4.6 4.4l14.8 15.2"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" id="pauseBtn" class="ctl-btn pause" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <g class="ico-pause"><rect x="6" y="5" width="4.4" height="14" rx="1.8"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.8"/></g>
+            <path class="ico-play" d="M8 5.2v13.6L19 12z"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <div id="timeWarnBorder" aria-hidden="true" data-level="0" data-warn-on="1"></div>
   </main>
 </div>
 
 <div id="toast" aria-live="polite"></div>
+<div id="deployPop" role="status" aria-live="polite">출동!</div>
 
 <!-- 시작 화면 (v087: 외곽 베이지 카드 제거 · 정원·여왕집 전면 개방 · 큰 제목 플로팅 · 버튼 🏆 → ? 도움말 → ⚙️ 설정) -->
 <div id="startOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
@@ -813,7 +866,7 @@
       <div class="start-actions">
         <button type="button" id="recordBtn" class="help-btn trophy-btn" aria-haspopup="dialog" aria-controls="recordOverlay" aria-label="🏆 기록 · 랭킹">🏆</button>
         <button type="button" id="helpBtn" class="help-btn" aria-haspopup="dialog" aria-controls="helpOverlay">? 도움말</button>
-        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 공격 효과음 · 시간 임박 경고">⚙️ 설정</button>
+        <button type="button" id="warnCfgBtn" class="help-btn warn-open-btn" aria-haspopup="dialog" aria-controls="warnCfgOverlay" aria-label="⚙️ 설정 · 배경음악 · 효과음 · 진동 · 시간 임박 경고">⚙️ 설정</button>
       </div>
     </div>
     <h1 id="startTitle" class="game-title">🐜 Ant Rush Pi</h1>
@@ -866,14 +919,14 @@
       <li><span class="help-ico">🍓</span><span><b>먹이를 톡!</b> 최대 3곳 깃발(FIFO) · 깃발이 없으면 개미만 쉬어요(타이머는 계속).</span></li>
       <li><span class="help-ico">✨</span><span><b>300점마다 양쪽 자동 투입!</b> 3분 300·600점 / 5분 300·600·900점에 일·병 추가.</span></li>
       <li><span class="help-ico">🐸</span><span><b>청개구리와 말벌이 나타나 개미를 공격해요!</b> 예고 때 탭하면 쫓아낼 수 있어요.</span></li>
-      <li><span class="help-ico">👑</span><span><b>여왕개미는 여왕집에서 안전하게!</b> 받은 과일을 먹으며 하트를 띄워요.</span></li>
+      <li><span class="help-ico">👑</span><span><b>여왕개미는 여왕집에서 안전하게!</b> 물어 온 과일은 저장고에 실시간으로 쌓이고, 골고루 먹으며 하트를 띄워요.</span></li>
       <li><span class="help-ico">🔁</span><span><b>사냥 당한 개미는?</b> 10초 뒤 여왕집에서 부활! (부활권 적용 판은 내 개미 5초)</span></li>
-      <li><span class="help-ico">🐜</span><span><b>15초 일꾼 지원권!</b> 50점 뒤지면 자동 1마리 · 100점+ 뒤지면 2마리 (3분 3장/5분 5장 · 3일 기간제 먼저 · AI 대결 전용)</span></li>
+      <li><span class="help-ico">🐜</span><span><b>15초 일꾼 지원권!</b> 50점 뒤지면 자동 1마리 · 100점+ 뒤지면 2마리(황금빛 <b>출동!</b> 팝업) · 3분 3장/5분 5장 · 3일 기간제 먼저 · AI 대결 전용</span></li>
       <li><span class="help-ico">🏆</span><span><b>연속 도전 보상!</b> 5판 3승 → 2장 · 10판 6승 → 5장 · 10판 5승 5패 → 1장 (광고 시 최대 1.5배 · 3일 기간제)</span></li>
       <li><span class="help-ico">🚨</span><span><b>막판 20초 경고!</b> 주황빛이 은은하게 깜빡여요. ⚙️ 설정에서 ON/OFF · 밝기 1~5단계.</span></li>
-      <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 3분 100→125→150%, 5분 100→112.5→150%, 막판 30초는 200% 스퍼트!</span></li>
+      <li><span class="help-ico">💨</span><span><b>1분마다 속도 UP!</b> 3분 100→125→150% · 5분 100→112.5→150%, 막판 30초 200%. 후반(3분 01:30↓·5분 02:30↓)에 앞서면 <b>🔥 역전!</b></span></li>
       <li><span class="help-ico">📺</span><span><b>첫 판 후 2판마다 광고 1회!</b> 홀수 판(1·3·5…)만, 짝수 판은 바로 이어져요.</span></li>
-      <li><span class="help-ico">⏸</span><span><b>일시정지하면</b> 타이머·개미·사냥꾼·음악 모두 멈춰요. (결과 버튼 5초 잠금)</span></li>
+      <li><span class="help-ico">⏸</span><span><b>오른쪽 아래 ⏸</b> 일시정지(타이머·개미·사냥꾼·음악 정지) · <b>왼쪽 아래 🔊·📳</b> 1탭 ON/OFF(⚙️ 설정 연동) · 결과 버튼 5초 잠금</span></li>
     </ul>
     <button type="button" id="helpCloseBtn" class="primary-btn">닫기</button>
   </div>
@@ -917,21 +970,25 @@
   </div>
 </div>
 
-<!-- ⚙️ v0.8.6: 설정 — 배경음악 ON/OFF · 공격 효과음 ON/OFF · 시간 임박 경고 (주황색 단일 · ON/OFF · 밝기 1~5단계) -->
+<!-- ⚙️ v0.8.6: 설정 — 배경음악 ON/OFF · 효과음 ON/OFF · 진동 ON/OFF · 시간 임박 경고 (주황색 단일 · ON/OFF · 밝기 1~5단계) -->
 <div id="warnCfgOverlay" class="overlay hidden">
   <div class="card warn-card" role="dialog" aria-modal="true" aria-labelledby="warnCfgTitle">
     <div class="warn-head">
       <h2 id="warnCfgTitle">⚙️ 설정</h2>
-      <span class="warn-sub">v0.8.6 · 배경음악 · 효과음 · 경고</span>
+      <span class="warn-sub">v0.8.6 · 소리 · 진동 · 경고</span>
     </div>
-    <p class="warn-desc">잔잔한 배경음악(기본 ON)과 사냥꾼 공격 효과음(기본 ON · 실제 경기 중에만)이 흐르고, 3분·5분 공통 — 남은 시간이 <b>20초 이하</b>가 되면 화면 전체에 옅은 <b>주황색</b> 빛이 숨 쉬듯 깜빡이며 종료 임박을 알려요. 밝기는 1~5단계에서 고를 수 있어요.</p>
+    <p class="warn-desc">게임 화면 왼쪽 아래 <b>🔊</b>·<b>📳</b> 1탭 버튼과 여기 설정은 <b>실시간으로 함께</b> 바뀌어요. 잔잔한 배경음악·효과음(기본 ON · 실제 경기 중에만)과 <b>📳 진동</b>(기본 ON · 지원 기기만)이 흐르고, 남은 시간이 <b>20초 이하</b>가 되면 화면 전체에 옅은 <b>주황색</b> 빛이 숨 쉬듯 깜빡여요.</p>
     <div class="warn-row" id="bgmCfgRow">
       <span>🎵 배경음악</span>
       <button type="button" class="warn-toggle on" id="bgmCfgToggle" role="switch" aria-checked="true" aria-label="배경음악 켜기/끄기">ON</button>
     </div>
     <div class="warn-row" id="sfxCfgRow">
-      <span>🔊 공격 효과음</span>
-      <button type="button" class="warn-toggle on" id="sfxCfgToggle" role="switch" aria-checked="true" aria-label="공격 효과음 켜기/끄기">ON</button>
+      <span>🔊 효과음 <b style="color:#8A6B3F;font-weight:700;font-size:10.5px;">· 공격·역전</b></span>
+      <button type="button" class="warn-toggle on" id="sfxCfgToggle" role="switch" aria-checked="true" aria-label="효과음 켜기/끄기">ON</button>
+    </div>
+    <div class="warn-row" id="vibCfgRow">
+      <span>📳 진동</span>
+      <button type="button" class="warn-toggle on" id="vibCfgToggle" role="switch" aria-checked="true" aria-label="진동 켜기/끄기">ON</button>
     </div>
     <div class="warn-row">
       <span>경고 ON/OFF <b style="color:#B5760A;">· 주황색</b></span>
@@ -1043,12 +1100,12 @@
       speedSteps: [1.00, 1.25, 1.50], finalSpurtMult: 2.00, finalSpurtSec: 30,
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 0 } ],
       milestoneHint: "3분: 300점 일+1·병+1 → 600점 일+1",
-      regularTarget: 6, initialRegular: 5, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 },
+      regularTarget: 5, initialRegular: 4, bigMax: 1, bigFirstMin: 7,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 },
     { sec: 300, label: "5분", tier: 2, startWorkers: 5, maxWorkers: 8, maxSoldiers: 3,
       speedSteps: [1.00, 1.125, 1.25, 1.375, 1.50], finalSpurtMult: 2.00, finalSpurtSec: 30,
       milestones: [ { score: 300, workers: 1, soldiers: 1 }, { score: 600, workers: 1, soldiers: 1 }, { score: 900, workers: 1, soldiers: 1 } ],
       milestoneHint: "5분: 300점 일+1·병+1 → 600점 일+1·병+1 → 900점 일+1·병+1",
-      regularTarget: 8, initialRegular: 7, bigMax: 1, bigFirstMin: 8,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 }
+      regularTarget: 7, initialRegular: 6, bigMax: 1, bigFirstMin: 8,   bigFirstRange: 2,   bigNextMin: 12, bigNextRange: 4 }
   ];
   const CFG = {
     WORKER_SPEED: 64,
@@ -1142,6 +1199,7 @@
     checkinDates: "antWars.checkinDates",     // v087: 출석한 날짜 키 배열 ["YYYY-MM-DD", ...] (오전 9시 기준 하루)
     warnSettings: "antWars.warnSettings",
     audioSettings: "antWars.audioSettings",
+    hapticSettings: "antWars.hapticSettings", // v0.8.6 polish: 진동 ON/OFF { on } (기본 ON)
     matchHistory: "antWars.matchHistory",     // v0.8.6: 판 기록 배열 [{ mode, score, aiScore, ts }]
     tapHintDone: "antWars.tapHintDone",       // v0.8.6: 첫 과일 탭 손짓 힌트 1회 완료 플래그
     streakSide: "antWars.streakSide",         // v087: 최근 연승 주인 ("player" | "ai" | "")
@@ -1219,9 +1277,10 @@
   const ctx = canvas.getContext("2d");
   const timerPill = $("timerPill");
   const timerText = $("timerText");
-  const durationBadge = $("durationBadge");
   const pauseBtn = $("pauseBtn");
-  const restartBtn = $("restartBtn");
+  const soundToggleBtn = $("soundToggleBtn"); // v0.8.6 polish: 좌하단 🔊 1탭 소리 ON/OFF
+  const vibToggleBtn = $("vibToggleBtn");     // v0.8.6 polish: 좌하단 📳 1탭 진동 ON/OFF
+  const deployPopEl = $("deployPop");         // v0.8.6 polish: 15초 지원군 자동 출동 '출동!' 황금 팝업
   const playerScoreEl = $("playerScore");
   const aiScoreEl = $("aiScore");
   const playerAntsEl = $("playerAnts");
@@ -1277,6 +1336,7 @@
   const warnCfgCloseBtn = $("warnCfgCloseBtn");
   const bgmCfgToggle = $("bgmCfgToggle");
   const sfxCfgToggle = $("sfxCfgToggle"); // v0.8.5: 🔊 공격 효과음 ON/OFF
+  const vibCfgToggle = $("vibCfgToggle"); // v0.8.6 polish: 📳 진동 ON/OFF
   // v0.8.6: 🏆 기록·랭킹 팝업 · 결과 승부 스토리 1줄 · 기록 탭
   const recordBtn = $("recordBtn");
   const recordOverlay = $("recordOverlay");
@@ -1759,7 +1819,8 @@
   }
   function syncTicketHud() {
     if (!ticketPillEl) return;
-    const show = state.phase === "playing" || state.phase === "paused";
+    // v0.8.6 polish: 첫 과일 탭 전 대기 중에만 표시 — 경기가 시작되면 자동 숨김
+    const show = state.phase === "playing" && !state.started;
     ticketPillEl.classList.toggle("hidden", !show);
     if (show) {
       const txt = ticketNoticeText();
@@ -1870,7 +1931,9 @@
     state.wave.cost = spent;
     state.wave.ids = ids;
     state.wave.startedAt = state.elapsed;
-    if (!state.simSilent) toast("🐜 일꾼 지원권 " + spent + "장 사용 · " + spent + "마리 15초 출격!");
+    // v0.8.6 polish: 15초 지원군 자동 출동 — 강조 진동 + 이모지 없는 황금빛 '출동!' 팝업 (이전 토스트는 지워진다)
+    haptic([40, 40, 70]);
+    if (!state.simSilent) showDeployPop();
     syncSupportUi();
     syncBadges();
     return spent;
@@ -1997,6 +2060,7 @@
     state.pendingStreakReward = null;
     state.streakAd.active = false;
     if (streakOverlay) streakOverlay.classList.add("hidden");
+    haptic([20, 30, 20]); // v0.8.6 polish: 보상 수령 — 가벼운 진동
     toast("🎁 15초 일꾼 지원권 " + n + "장 지급! (" + STREAK_RULES.TIMED_DAYS + "일 기간제)");
     syncSupportUi();
     return n;
@@ -2202,6 +2266,7 @@
     if (!ov) return;
     renderWarnSettingsUI();
     renderAudioSettingsUI();
+    renderHapticSettingsUI();
     ov.classList.remove("hidden");
   }
   function closeWarnSettings() {
@@ -2321,6 +2386,95 @@
     }
     const srow = $("sfxCfgRow");
     if (srow) srow.dataset.sfxOn = audioSettings.sfxOn ? "1" : "0";
+    syncQuickToggles();
+  }
+  /* ───────────────────────── v0.8.6 polish: 📳 진동 설정 · 손맛 진동 4종 ─────────────────────────
+     기본 ON · localStorage antWars.hapticSettings { on } · navigator.vibrate 미지원(iOS·PC)은 조용히 무시(try/catch).
+     ⚙️ 설정의 📳 진동 스위치와 화면 왼쪽 아래 📳 1탭 버튼이 실시간 동기화된다. */
+  let hapticSettings = { on: true };
+  const hapticStats = { count: 0, last: null, log: [] };
+  function loadHapticSettings() {
+    hapticSettings = { on: true };
+    try {
+      const raw = lsGet(LS_KEYS.hapticSettings);
+      if (raw) {
+        let o = null;
+        try { o = JSON.parse(raw); } catch (e) { o = null; }
+        if (o && typeof o === "object" && typeof o.on === "boolean") hapticSettings.on = o.on;
+        else if (raw === "0" || raw === "false") hapticSettings.on = false;
+      }
+    } catch (e) { hapticSettings = { on: true }; }
+  }
+  function saveHapticSettings() { lsSet(LS_KEYS.hapticSettings, JSON.stringify({ on: !!hapticSettings.on })); }
+  function hapticSupported() {
+    try { return typeof navigator !== "undefined" && typeof navigator.vibrate === "function"; } catch (e) { return false; }
+  }
+  function haptic(pattern) {
+    if (!hapticSettings.on) return false;
+    try {
+      if (!hapticSupported()) return false;
+      const ok = navigator.vibrate(pattern);
+      hapticStats.count++;
+      hapticStats.last = Array.isArray(pattern) ? pattern.slice() : pattern;
+      hapticStats.log.push({ pattern: Array.isArray(pattern) ? pattern.slice() : pattern, at: +state.elapsed.toFixed(2) });
+      if (hapticStats.log.length > 80) hapticStats.log.shift();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function renderHapticSettingsUI() {
+    const on = !!hapticSettings.on;
+    if (vibCfgToggle) {
+      vibCfgToggle.textContent = on ? "ON" : "OFF";
+      vibCfgToggle.classList.toggle("on", on);
+      vibCfgToggle.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    const row = $("vibCfgRow");
+    if (row) row.dataset.vibOn = on ? "1" : "0";
+    syncQuickToggles();
+  }
+  function toggleVibSetting() {
+    hapticSettings.on = !hapticSettings.on;
+    saveHapticSettings();
+    renderHapticSettingsUI();
+    if (hapticSettings.on) haptic(20); // 켤 때 가벼운 확인 진동
+  }
+  function audioAnyOn() { return !!(audioSettings.bgmOn || audioSettings.sfxOn); }
+  // 좌하단 🔊·📳 1탭 버튼과 ⚙️ 설정·localStorage 를 한 곳에서 동기화
+  function syncQuickToggles() {
+    if (soundToggleBtn) {
+      const on = audioAnyOn();
+      soundToggleBtn.classList.toggle("on", on);
+      soundToggleBtn.classList.toggle("off", !on);
+      soundToggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      soundToggleBtn.setAttribute("aria-label", on ? "소리 끄기" : "소리 켜기");
+      soundToggleBtn.dataset.on = on ? "1" : "0";
+    }
+    if (vibToggleBtn) {
+      const on = !!hapticSettings.on;
+      vibToggleBtn.classList.toggle("on", on);
+      vibToggleBtn.classList.toggle("off", !on);
+      vibToggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      vibToggleBtn.setAttribute("aria-label", on ? "진동 끄기" : "진동 켜기");
+      vibToggleBtn.dataset.on = on ? "1" : "0";
+    }
+  }
+  // 🔊 1탭: 배경음악+효과음 통합 ON/OFF (⚙️ 설정의 🎵·🔊 스위치와 같은 저장값)
+  function toggleSoundAll() {
+    const turnOn = !audioAnyOn();
+    audioSettings.bgmOn = turnOn;
+    audioSettings.sfxOn = turnOn;
+    saveAudioSettings();
+    if (!turnOn) {
+      bgmStop(false);
+      if (state.phase === "paused") bgm.track = null;
+    } else if (state.phase === "playing") {
+      bgmStart(bgmTrackForDuration(state.selectedDuration));
+    } else if (state.phase === "paused") {
+      bgm.track = bgmTrackForDuration(state.selectedDuration);
+      bgm.playing = false; bgm.paused = true;
+    }
+    renderAudioSettingsUI();
+    syncQuickToggles();
   }
   function bgmEnsureContext() {
     if (!bgm.supported) return false;
@@ -2546,6 +2700,7 @@
     audioSettings.bgmOn = !audioSettings.bgmOn;
     saveAudioSettings();
     renderAudioSettingsUI();
+    syncQuickToggles();
     if (!audioSettings.bgmOn) {
       bgmStop(false);
       if (state.phase === "paused") { bgm.track = null; }
@@ -2560,6 +2715,7 @@
     audioSettings.sfxOn = !audioSettings.sfxOn;
     saveAudioSettings();
     renderAudioSettingsUI();
+    syncQuickToggles();
   }
   function bgmKickFromGesture() {
     if (state.phase === "playing" && bgm.ctx) bgmResumeContext(); // 효과음(공격 효과음)용 공유 컨텍스트도 제스처에서 재개
@@ -2835,6 +2991,7 @@
       t: +state.elapsed.toFixed(2), kind: pred.kind, predatorId: pred.id,
       side: ant.side, role: ant.role, antId: ant.id, respawnSec: sec
     });
+    if (ant.side === "player") haptic(45); // v0.8.6 polish: 내 개미가 사냥당함 — 45ms 진동 (AI 개미는 무진동)
     // v0.8.5: 실제 경기 중 사냥꾼 공격 효과음 (개구리 혀 · 말벌 침 · sfxOn OFF면 무음 · 시작 화면 데모는 호출 경로 자체가 없음)
     if (pred.kind === "frog") playFrogSfx();
     else playWaspSfx();
@@ -2875,6 +3032,7 @@
   }
   function scarePredator(f) {
     if (!f || f.phase !== "telegraph") return false;
+    haptic(25); // v0.8.6 polish: 청개구리/말벌 쫓아내기 성공 — 짧은 25ms 진동
     const before = f.phase;
     f.scared = true; f.flash = 0.55; f.targetId = null; f.hit = false;
     f.strikesLeft = 0;
@@ -3248,9 +3406,11 @@
     waitPrompt.style.top = (bandHeight() + 44) + "px"; // v0.7: 여왕집 라벨 아래 · 과일 위 뜨는 안내 (pointer-events:none)
     // v087: 아래 여왕집 바로 위 부활 HUD · 지원 상태 · 지원권 배지 위치 (여왕집 띠 높이에 맞춰)
     const bhNow = bandHeight();
-    stage.style.setProperty("--rb", (bhNow + 42) + "px");
-    stage.style.setProperty("--wv", (bhNow + 74) + "px");
-    stage.style.setProperty("--pc", (bhNow + 5) + "px");
+    stage.style.setProperty("--ctl", (bhNow + 8) + "px");    // v0.8.6 polish: 하단 버튼 줄 (좌 🔊·📳 ↔ 우 ⏸ 같은 높이)
+    stage.style.setProperty("--rb", (bhNow + 58) + "px");     // 부활 대기 + 지원권 한 줄 (버튼 위)
+    stage.style.setProperty("--wv", (bhNow + 86) + "px");     // 지원군 진행 알약 (부활 대기 위)
+    stage.style.setProperty("--tt", (bhNow + 88) + "px");     // 부활권 안내 알약 (첫 탭 전 대기 중에만)
+    document.documentElement.style.setProperty("--toastB", (bhNow + 94) + "px"); // 토스트는 하단 UI 위에
     for (const f of foods) {
       f.x = clamp(f.x, 26, w - 26);
       f.y = clamp(f.y, topPad() + 10, h - botPad() - 10);
@@ -3807,13 +3967,16 @@
     for (let i = 0; i < ants.length; i++) if (ants[i].side === side) n++;
     return n;
   }
+  // v0.8.6 polish: 과일 사이 최소 여백 확대(26→46px) + 후보 여러 곳 중 '가장 넓게 떨어진 자리'를 골라
+  //   넓어진 정원 전체에 과일이 골고루, 시원하게 퍼지도록 한다 (한쪽 구석 쏠림 방지).
+  const FRUIT_MIN_GAP = 46;
   function pickSpawnPos(r, central) {
     const w = state.vw, h = state.vh;
     // v0.6: the garden arena sits between the two underground nest diorama bands
     const minY = topPad() + 34;
     const maxY = h - botPad() - 34;
     let fallback = { x: w / 2, y: (minY + maxY) / 2 };
-    for (let tries = 0; tries < 70; tries++) {
+    const cand = function () {
       let x, y;
       if (central) {
         // v0.7: big fruits (melon / watermelon): 10–15% below center toward the player side (y ≈ 0.60–0.65 of the stage)
@@ -3825,27 +3988,49 @@
       }
       x = clamp(x, 40 + r, w - 40 - r);
       y = clamp(y, minY + r, maxY - r);
-      fallback = { x, y };
-      let nearHill = false;
+      return { x: x, y: y };
+    };
+    const nearHill = function (x, y) {
       for (let hi = 0; hi < state.hillsA.length; hi++) {
-        if (dist2(x, y, state.hillsA[hi].x, state.hillsA[hi].y) < Math.pow(CFG.ANTHILL_CLEAR + r, 2)) { nearHill = true; break; }
+        if (dist2(x, y, state.hillsA[hi].x, state.hillsA[hi].y) < Math.pow(CFG.ANTHILL_CLEAR + r, 2)) return true;
       }
-      if (!nearHill) {
-        for (let hi = 0; hi < state.hillsP.length; hi++) {
-          if (dist2(x, y, state.hillsP[hi].x, state.hillsP[hi].y) < Math.pow(CFG.ANTHILL_CLEAR + r, 2)) { nearHill = true; break; }
-        }
+      for (let hi = 0; hi < state.hillsP.length; hi++) {
+        if (dist2(x, y, state.hillsP[hi].x, state.hillsP[hi].y) < Math.pow(CFG.ANTHILL_CLEAR + r, 2)) return true;
       }
-      if (nearHill) continue;
+      return false;
+    };
+    let best = null, bestClear = -1;
+    const tries = central ? 48 : 84;
+    for (let t = 0; t < tries; t++) {
+      const p = cand();
+      const x = p.x, y = p.y;
+      fallback = p;
+      if (nearHill(x, y)) continue;
       // keep the whole fruit clear of the nest diorama bands
       if (y - r < bandHeight() + 6 || y + r > h - bandHeight() - 6) continue;
+      let ok = true, clear = Infinity;
+      for (let i = 0; i < foods.length; i++) {
+        const o = foods[i];
+        const d = Math.sqrt(dist2(x, y, o.x, o.y)) - (o.baseR + r);
+        if (d < FRUIT_MIN_GAP) { ok = false; break; }
+        if (d < clear) clear = d;
+      }
+      if (!ok) continue;
+      if (clear > bestClear) { bestClear = clear; best = p; }
+    }
+    if (best) return best;
+    // 빈 자리가 없을 때만: 예전 여백(26px)으로 한 번 더 시도
+    for (let t2 = 0; t2 < 40; t2++) {
+      const p = cand();
+      if (nearHill(p.x, p.y)) continue;
+      if (p.y - r < bandHeight() + 6 || p.y + r > h - bandHeight() - 6) continue;
       let ok = true;
       for (let i = 0; i < foods.length; i++) {
         const o = foods[i];
         const minD = o.baseR + r + 26;
-        if (dist2(x, y, o.x, o.y) < minD * minD) { ok = false; break; }
+        if (dist2(p.x, p.y, o.x, o.y) < minD * minD) { ok = false; break; }
       }
-      if (!ok) continue;
-      return { x, y };
+      if (ok) return p;
     }
     return fallback;
   }
@@ -4051,7 +4236,7 @@
     clearResultLock(); // v0.8.3: 새 판 시작 시 결과 버튼 잠금 해제
     pauseOverlay.classList.add("hidden");
     adOverlay.classList.add("hidden");
-    pauseBtn.textContent = "⏸";
+    pauseBtn.classList.remove("paused");
     pauseBtn.setAttribute("aria-label", "일시정지");
     syncDurationUI();
     syncHud();
@@ -4104,7 +4289,7 @@
     state.adPending = null;
     state.speedStepIdx = 0;
     state.lastSpeedToast = "";
-    pauseBtn.textContent = "⏸";
+    pauseBtn.classList.remove("paused");
     pauseBtn.setAttribute("aria-label", "일시정지");
     bgmStop(); // v0.8.4: 시작 화면으로 돌아가면 배경음악 정지
     setupIdleScene();
@@ -4612,6 +4797,10 @@
       state.reversal.wasBehind = true;
     } else if (p > a && state.reversal.wasBehind) {
       state.reversal.wasBehind = false;
+      // v0.8.6 polish: 🔥 역전! 은 후반부(경기 시간 50% 이상 경과)에만 발동
+      //   3분(180s) → 남은 01:30 이하 · 5분(300s) → 남은 02:30 이하. 전반부의 리드 뒤집기는 조용히 지나간다.
+      const halfLeft = durCfg().sec * 0.5;
+      if (state.timeLeft > halfLeft + 1e-9) return;
       if (state.elapsed - state.reversal.lastAt >= CFG.REVERSAL_COOLDOWN_SEC) {
         state.reversal.lastAt = state.elapsed;
         state.reversal.count += 1;
@@ -4620,6 +4809,7 @@
           showReversalFx();
           playReversalChime();
         }
+        haptic([30, 50, 60]); // v0.8.6 polish: 🔥 역전! 폭발 진동
       }
     }
   }
@@ -4753,11 +4943,30 @@
   }
 
   let toastTimer = 0;
-  function toast(msg) {
+  function toast(msg, ms) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1500);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, ms || 1500);
+  }
+  /* v0.8.6 polish: 15초 일꾼 지원군 자동 출동 — 이모지 없는 순수 글씨 '출동!' 황금빛 팝업
+     scale 0.7→1.12→1.0 · 약 0.95초 페이드아웃 · pointer-events:none · 떠 있던 이전 토스트는 즉시 지운다 */
+  let deployPopTimer = 0;
+  const DEPLOY_POP_SEC = 0.95;
+  function showDeployPop() {
+    if (!deployPopEl) return;
+    clearTimeout(toastTimer);
+    // 떠 있던 이전 토스트는 페이드 없이 즉시 지운다 (출동! 팝업과 겹쳐 보이지 않게)
+    toastEl.style.transition = "none";
+    toastEl.classList.remove("show");
+    void toastEl.offsetWidth;
+    toastEl.style.transition = "";
+    deployPopEl.textContent = "출동!";
+    deployPopEl.classList.remove("show");
+    void deployPopEl.offsetWidth; // 애니메이션 재시작 (연속 출동도 처음부터 깔끔하게)
+    deployPopEl.classList.add("show");
+    clearTimeout(deployPopTimer);
+    deployPopTimer = setTimeout(function () { deployPopEl.classList.remove("show"); }, Math.round(DEPLOY_POP_SEC * 1000));
   }
   function rebalanceWorkersForFlags() {
     for (let i = 0; i < ants.length; i++) {
@@ -4790,7 +4999,7 @@
         state.foraging = true;
         const first = !state.hasForaged;
         state.hasForaged = true;
-        if (first && !state.simSilent) toast("🐜 출발! 개미들이 달려가요");
+        if (first && !state.simSilent) toast("🐜 출발! 개미들이 달려가요", 1000); // v0.8.6 polish: 약 1.0초만 짧게
       }
     }
     if (state.flags.length === 0) state.foraging = false;
@@ -4965,7 +5174,7 @@
       state.phase = "paused";
       pauseOverlay.classList.remove("hidden");
       pauseInfo.textContent = "남은 시간 " + fmtTime(state.timeLeft) + " · 내 " + state.playerScore + " : AI " + state.aiScore;
-      pauseBtn.textContent = "▶";
+      pauseBtn.classList.add("paused");
       pauseBtn.setAttribute("aria-label", "계속하기");
       bgmPause(); // v0.8.4: 일시정지 중에는 배경음악도 잠시 멈춤
       syncWaitPrompt();
@@ -4973,7 +5182,7 @@
     } else if (state.phase === "paused" && force !== true) {
       state.phase = "playing";
       pauseOverlay.classList.add("hidden");
-      pauseBtn.textContent = "⏸";
+      pauseBtn.classList.remove("paused");
       pauseBtn.setAttribute("aria-label", "일시정지");
       bgmResume(); // v0.8.4: 계속하기와 함께 배경음악 재개
       syncWaitPrompt();
@@ -5089,7 +5298,6 @@
       b.classList.toggle("selected", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     }
-    durationBadge.textContent = "⏱️ " + dur.label;
     startBtn.textContent = "▶ " + dur.label + " 시작";
     syncSupportCopy();
     if (state.phase === "idle") state.timeLeft = dur.sec;
@@ -5110,8 +5318,6 @@
     stage.classList.remove("rush");
     if (playerScoreEl.textContent !== String(state.playerScore)) playerScoreEl.textContent = String(state.playerScore);
     if (aiScoreEl.textContent !== String(state.aiScore)) aiScoreEl.textContent = String(state.aiScore);
-    const durLabel = "⏱️ " + durationInfo(state.selectedDuration).label;
-    if (durationBadge.textContent !== durLabel) durationBadge.textContent = durLabel;
     // v0.6: center-zero bidir bar — white grows LEFT for player lead, black grows RIGHT for AI lead (100 diff = 100% of one half)
     const diff = state.playerScore - state.aiScore;
     const frac = Math.min(1, Math.abs(diff) / 100);
@@ -5155,7 +5361,7 @@
     } else {
       aiRespawnEl.classList.add("hidden");
     }
-    hudStatusEl.classList.remove("has-respawn");
+    if (hudStatusEl) hudStatusEl.classList.remove("has-respawn");
     // v0.8: 1분 단위 속도 배지 — 재생 중 속도가 100%보다 높을 때만 HUD 중앙에 표시
     const ramp = speedRampMult();
     const rampOn = state.phase === "playing" && ramp > 1.0001;
@@ -5418,30 +5624,41 @@
     g.closePath();
   }
 
-  const QUEEN_WINGS = 2; // v0.8.6/v087: 여왕개미 반투명 날개 한 쌍 (흰 여왕 · 검정 여왕 모두) — 더 크고 선명하게
-  // v087: 온전한 개미 다리 6개 — 좌 3 · 우 3, [hip, knee, foot] 관절이 또렷하고 바닥까지 닿는다
+  const QUEEN_WINGS = 2; // v0.8.6/v087: 여왕개미 반투명 날개 한 쌍 (흰 여왕 · 검정 여왕 모두)
+  const QUEEN_WING_L = 28; // v0.8.6 polish: 더 크고 넓게 펼친 반투명 날개 (날개맥 3줄 + 살랑이는 반짝임)
+  // v0.8.6 polish: 날렵하고 우아한 여왕개미 체형 — 잘록한 허리 · 길고 매끈한 배(장폭비 ≈ 2.4) · 슬림한 가슴 · 갸름한 머리
+  const QUEEN_BODY = {
+    abdomen: { cx: -18.5, cy: -13.2, rx: 16.5, ry: 6.8, rot: -0.09 },
+    waist: { cx: -5.4, cy: -13.4, rx: 2.6, ry: 2.2 },
+    thorax: { cx: -0.4, cy: -13.4, rx: 6.4, ry: 4.0, rot: -0.08 },
+    head: { cx: 8.6, cy: -14.2, rx: 6.0, ry: 5.0, rot: 0.05 }
+  };
+  // v087/v0.8.6 polish: 온전한 개미 다리 6개 — 좌 3 · 우 3, 슬림한 관절(hip→knee→foot)이 바닥까지 닿는다
   const QUEEN_LEGS = [
-    [[-11.5, -5.0], [-19.0, -1.2], [-22.5, 4.4]],
-    [[-8.0, -6.8], [-13.5, 0.8], [-14.0, 6.0]],
-    [[-4.0, -7.8], [-7.0, 0.4], [-6.0, 6.2]],
-    [[0.5, -7.6], [2.8, 0.6], [2.2, 6.2]],
-    [[3.5, -8.4], [9.2, 0.6], [9.6, 6.0]],
-    [[6.0, -9.4], [13.5, -1.5], [16.5, 4.4]]
+    [[-4.8, -10.6], [-13.6, -5.2], [-21.0, 4.4]],
+    [[-3.2, -11.4], [-9.6, -1.6], [-12.2, 5.6]],
+    [[-1.4, -11.8], [-4.6, -1.0], [-4.8, 6.0]],
+    [[0.6, -11.8], [2.6, -0.8], [2.2, 6.0]],
+    [[2.4, -11.4], [8.8, -1.4], [9.2, 5.6]],
+    [[4.0, -10.8], [12.6, -4.8], [16.6, 4.4]]
   ];
   function drawQueenWings(g, t, side) {
-    const flap = Math.sin(t * 6.4 + (side === "player" ? 0.3 : 1.5));
+    const ph = side === "player" ? 0.3 : 1.5;
+    const flap = Math.sin(t * 6.4 + ph);
+    const shim = 0.5 + 0.5 * Math.sin(t * 9.1 + ph * 1.7); // v0.8.6 polish: 잔잔한 날개 반짝임(살랑살랑)
     g.save();
     g.lineCap = "round"; g.lineJoin = "round";
     for (let wi = 0; wi < 2; wi++) {
       g.save();
       g.translate(-1.0 - wi * 1.5, -16.0 - wi * 0.8);
-      g.rotate((wi === 0 ? 0.60 : 0.24) + flap * (wi === 0 ? 0.08 : 0.11)); // 양(+)의 각도 = 위쪽(등)으로 쫙 펼친 날개
+      g.rotate((wi === 0 ? 0.62 : 0.25) + flap * (wi === 0 ? 0.10 : 0.14)); // 양(+)의 각도 = 위쪽(등)으로 쫙 펼친 날개
       const wl = wi === 0 ? 1 : 0.84;
-      const L = 24 * wl, W = 8.8 * wl;
+      const L = QUEEN_WING_L * wl, W = 10.2 * wl;
+      g.globalAlpha = 0.82 + 0.16 * shim; // 날개가 살랑거리며 아주 옅게 빛난다
       const grd = g.createLinearGradient(0, 0, -L, -W * 0.5);
-      grd.addColorStop(0, "rgba(255,255,255,0.90)");
-      grd.addColorStop(0.5, "rgba(216,238,255,0.76)");
-      grd.addColorStop(1, "rgba(158,204,250,0.60)");
+      grd.addColorStop(0, "rgba(255,255,255,0.92)");
+      grd.addColorStop(0.5, "rgba(216,238,255,0.78)");
+      grd.addColorStop(1, "rgba(158,204,250,0.62)");
       g.fillStyle = grd;
       g.strokeStyle = "rgba(80,114,170,0.95)";
       g.lineWidth = 1.35;
@@ -5456,7 +5673,7 @@
       g.beginPath(); g.moveTo(-1.5, -0.6); g.quadraticCurveTo(-L * 0.50, -W * 0.55, -L * 0.94, -W * 0.24); g.stroke();
       g.beginPath(); g.moveTo(-1.5, 0.2); g.quadraticCurveTo(-L * 0.46, -W * 0.06, -L * 0.86, W * 0.04); g.stroke();
       g.beginPath(); g.moveTo(-2.5, 0.6); g.quadraticCurveTo(-L * 0.42, W * 0.24, -L * 0.66, W * 0.28); g.stroke();
-      g.strokeStyle = "rgba(255,255,255,0.88)"; g.lineWidth = 0.8;
+      g.strokeStyle = "rgba(255,255,255," + (0.72 + 0.22 * shim).toFixed(2) + ")"; g.lineWidth = 0.8;
       g.beginPath(); g.moveTo(-2.0, -1.2); g.quadraticCurveTo(-L * 0.32, -W * 0.82, -L * 0.66, -W * 0.62); g.stroke();
       g.restore();
     }
@@ -5469,60 +5686,86 @@
     const pal = ANT_PALETTE[side === "player" ? "player" : "ai"];
     // v0.7: 납작한 여왕방에 맞춰 균일 스케일만 줄임(세로로 찌그러뜨리지 않음)
     const s = clamp(cc.h / 42, 0.55, 1.1);
-    const breathe = Math.sin(t * 1.9 + (side === "player" ? 0.4 : 2.1));
+    const ph = side === "player" ? 0.4 : 2.1;
+    const breathe = Math.sin(t * 1.9 + ph);            // 은은한 몸 전체 숨쉬기
+    const abob = Math.sin(t * 1.9 + ph + 0.9) * 0.85;  // v0.8.6 polish: 배 살짝 들썩임
     const munch = (home && home.munch > 0) ? Math.sin((1 - home.munch / 0.8) * Math.PI) * 0.08 : 0;
-    const qx = cc.cx + Math.sin(t * 0.45 + (side === "player" ? 1 : 2.4)) * cc.w * 0.05;
-    const qy = cc.floorY - 6.6 * s;
+    const qx = cc.cx + Math.sin(t * 0.45 + (side === "player" ? 1 : 2.4)) * cc.w * 0.035;
+    const qy = cc.floorY - 6.0 * s;
     g.save();
     g.translate(qx, qy);
     // v087: 다리가 잘려 보이게 하던 바닥 그림자 타원 삭제 — 다리 전체가 바닥까지 또렷하게 보인다
-    g.scale(s * (1 + 0.018 * breathe), s * (1 + 0.055 * breathe + munch));
+    g.scale(s * (1 + 0.012 * breathe), s * (1 + 0.045 * breathe + munch));
     // v0.8.6/v087: 더 크고 선명한 반투명 날개 한 쌍 — 금빛 왕관과 함께 멀리서도 "여왕개미!" 한눈에
     drawQueenWings(g, t, side);
     // v087: 온전한 개미 다리 6개 — 좌 3 · 우 3, hip→knee→foot 관절 뚜렷 · 바닥까지 닿아 잘림 없음
     for (let i = 0; i < QUEEN_LEGS.length; i++) {
       const L = QUEEN_LEGS[i];
-      const tw = Math.sin(t * 3.2 + i * 1.15) * 0.5;
-      g.strokeStyle = pal.leg; g.lineWidth = 2.35; g.lineCap = "round"; g.lineJoin = "round";
+      const tw = Math.sin(t * 3.0 + i * 1.15 + ph) * 0.5;
+      g.strokeStyle = pal.leg; g.lineWidth = 2.2; g.lineCap = "round"; g.lineJoin = "round";
       g.beginPath();
       g.moveTo(L[0][0], L[0][1]);
       g.quadraticCurveTo(L[1][0], L[1][1], L[2][0] + tw, L[2][1]);
       g.stroke();
       g.fillStyle = pal.leg;
-      g.beginPath(); g.arc(L[1][0], L[1][1], 1.35, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(L[1][0], L[1][1], 1.25, 0, Math.PI * 2); g.fill();
     }
-    // abdomen (large, gentle bob)
-    const abob = Math.sin(t * 1.9 + (side === "player" ? 0 : 1.3)) * 0.8;
-    g.fillStyle = pal.body;
-    g.beginPath(); g.ellipse(-14, -12 + abob, 14, 10, -0.12, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = pal.edge; g.lineWidth = 1.1; g.stroke();
-    g.fillStyle = side === "player" ? "rgba(112,102,82,0.22)" : pal.hi;
-    g.globalAlpha = side === "player" ? 1 : 0.55;
-    g.beginPath(); g.ellipse(-15, -8.5 + abob, 10.5, 3.8, -0.1, 0, Math.PI * 2); g.fill();
+    // v0.8.6 polish: 날렵하고 우아한 체형 — 길고 매끈한 배(살짝 들썩) · 잘록한 허리 · 슬림한 가슴 · 갸름한 머리
+    const AB = QUEEN_BODY.abdomen, WA = QUEEN_BODY.waist, TH = QUEEN_BODY.thorax, HD = QUEEN_BODY.head;
+    g.fillStyle = pal.body; g.strokeStyle = pal.edge; g.lineWidth = 1.05;
+    // abdomen (elongated teardrop, gentle breathing bob)
+    g.save();
+    g.translate(AB.cx, AB.cy + abob);
+    g.rotate(AB.rot);
+    g.beginPath(); g.ellipse(0, 0, AB.rx * (1 + 0.015 * breathe), AB.ry * (1 + 0.045 * breathe), 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // 배 위 매끈한 광택 + 아래쪽 은은한 음영
+    g.fillStyle = side === "player" ? "rgba(112,102,82,0.20)" : pal.hi;
+    g.globalAlpha = side === "player" ? 1 : 0.5;
+    g.beginPath(); g.ellipse(-1.5, AB.ry * 0.46, AB.rx * 0.74, AB.ry * 0.30, 0, 0, Math.PI * 2); g.fill();
     g.globalAlpha = 1;
-    g.fillStyle = side === "player" ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.18)";
-    g.beginPath(); g.ellipse(-17, -16 + abob, 6.4, 2.4, -0.2, 0, Math.PI * 2); g.fill();
-    // thorax
-    g.fillStyle = pal.body;
-    g.beginPath(); g.ellipse(-1, -13, 7, 5.6, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-    // head
-    g.beginPath(); g.ellipse(9, -14.5, 7.2, 6.4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-    // antennae
-    g.strokeStyle = pal.leg; g.lineWidth = 1.3;
-    const wig = Math.sin(t * 3.2 + (side === "player" ? 0 : 1.1)) * 1.2;
-    g.beginPath(); g.moveTo(13, -18); g.quadraticCurveTo(19, -23 + wig, 24, -22 + wig); g.stroke();
-    g.beginPath(); g.moveTo(12, -19.5); g.quadraticCurveTo(17, -27, 21, -28 - wig); g.stroke();
+    g.fillStyle = side === "player" ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.20)";
+    g.beginPath(); g.ellipse(-2.5, -AB.ry * 0.42, AB.rx * 0.56, AB.ry * 0.20, -0.05, 0, Math.PI * 2); g.fill();
+    // 우아한 배 마디 2줄 (은은한 곡선)
+    g.strokeStyle = side === "player" ? "rgba(110,96,74,0.30)" : "rgba(255,255,255,0.17)";
+    g.lineWidth = 0.8;
+    g.beginPath(); g.ellipse(-0.5, 0, AB.rx * 0.62, AB.ry * 0.92, 0, -0.9, 0.9); g.stroke();
+    g.beginPath(); g.ellipse(-0.5, 0, AB.rx * 0.30, AB.ry * 0.96, 0, -0.8, 0.8); g.stroke();
+    g.restore();
+    // slender waist (petiole)
+    g.fillStyle = pal.body; g.strokeStyle = pal.edge;
+    g.beginPath(); g.ellipse(WA.cx, WA.cy + abob * 0.6, WA.rx, WA.ry, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    // thorax (slim, tilted)
+    g.save(); g.translate(TH.cx, TH.cy); g.rotate(TH.rot);
+    g.fillStyle = pal.body; g.strokeStyle = pal.edge;
+    g.beginPath(); g.ellipse(0, 0, TH.rx, TH.ry, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = side === "player" ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.18)";
+    g.beginPath(); g.ellipse(-0.8, -TH.ry * 0.38, TH.rx * 0.62, TH.ry * 0.26, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+    // head (graceful oval)
+    g.save(); g.translate(HD.cx, HD.cy); g.rotate(HD.rot);
+    g.fillStyle = pal.body; g.strokeStyle = pal.edge;
+    g.beginPath(); g.ellipse(0, 0, HD.rx, HD.ry, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.restore();
+    // antennae — v0.8.6 polish: 더듬이 까딱까딱 (빠른 잔떨림 + 느린 흔들)
+    g.strokeStyle = pal.leg; g.lineWidth = 1.25; g.lineCap = "round";
+    const twA = Math.sin(t * 3.4 + ph) * 1.1 + Math.sin(t * 7.7 + ph) * 0.5;
+    const twB = Math.sin(t * 3.4 + ph + 1.5) * 1.1 + Math.sin(t * 8.3 + ph + 0.7) * 0.5;
+    g.beginPath(); g.moveTo(12.4, -17.4); g.quadraticCurveTo(18.6, -22.6 + twA, 23.6, -21.2 + twA); g.stroke();
+    g.beginPath(); g.moveTo(11.4, -19.0); g.quadraticCurveTo(16.0, -26.8 + twB * 0.6, 20.2, -27.8 - twB); g.stroke();
     // eyes
     g.fillStyle = pal.eye;
-    g.beginPath(); g.arc(11.5, -16.5, 1.5, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(13.5, -12.5, 1.2, 0, Math.PI * 2); g.fill();
-    // tiny golden crown
+    g.beginPath(); g.arc(10.6, -16.0, 1.45, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(12.4, -12.6, 1.15, 0, Math.PI * 2); g.fill();
+    // tiny golden crown (slightly tilted on the head)
+    g.save();
+    g.translate(8.2, -19.6); g.rotate(-0.10);
     g.fillStyle = "#F2C14E"; g.strokeStyle = "#9E6E14"; g.lineWidth = 0.9;
     g.beginPath();
-    g.moveTo(5, -20.5); g.lineTo(5.4, -25.4); g.lineTo(8, -22.8); g.lineTo(10.4, -26.4); g.lineTo(12.4, -22.8); g.lineTo(15, -25.4); g.lineTo(14.6, -20.5);
+    g.moveTo(-4.4, 0); g.lineTo(-4.0, -4.6); g.lineTo(-1.5, -2.0); g.lineTo(0.8, -5.6); g.lineTo(2.8, -2.0); g.lineTo(5.2, -4.6); g.lineTo(4.8, 0);
     g.closePath(); g.fill(); g.stroke();
     g.fillStyle = "#E4574A";
-    g.beginPath(); g.arc(10.2, -21.6, 1.15, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(0.6, -1.1, 1.1, 0, Math.PI * 2); g.fill();
+    g.restore();
     g.restore();
   }
 
@@ -6639,8 +6882,8 @@
         ownedParity: ownedP === ownedA && ownedPW === ownedAW && ownedPS === ownedAS
       },
       hills: {
-        player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; }),
-        ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; })
+        player: state.hillsP.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, storeTypes: h.store.slice(), feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; }),
+        ai: state.hillsA.map(function (h) { return { x: Math.round(h.x), y: Math.round(h.y), r: h.r, store: h.store.length, storeTypes: h.store.slice(), feedCount: h.feedCount, feedTimer: +h.feedTimer.toFixed(2) }; })
       },
       nest: state.nest ? {
         bandH: bh,
@@ -6888,7 +7131,9 @@
         fxText: reversalFxEl ? reversalFxEl.textContent.trim() : "",
         fxTop: reversalFxEl ? (reversalFxEl.style.top || getComputedStyle(reversalFxEl).top) : "",
         fxBox: reversalFxEl ? (function () { const cs = getComputedStyle(reversalFxEl); return { bg: cs.backgroundColor, pointerEvents: cs.pointerEvents, position: cs.position, top: cs.top, anim: cs.animationName, dur: cs.animationDuration }; })() : null,
-        chimeCount: sfxStats.reversalCount || 0
+        chimeCount: sfxStats.reversalCount || 0,
+        halfLeftSec: durCfg().sec * 0.5, // v0.8.6 polish: 🔥 역전! 은 남은 시간이 이 값 이하(후반부)일 때만
+        secondHalfOnly: true
       },
       hint: (function () {
         const hf = findHintTargetFood();
@@ -6918,6 +7163,30 @@
       })(),
       queenWings: QUEEN_WINGS,
       queenLegs: QUEEN_LEGS.length,
+      queenGeometry: {
+        wingSpan: QUEEN_WING_L, wingCount: QUEEN_WINGS, legs: QUEEN_LEGS.length,
+        abdomen: { rx: QUEEN_BODY.abdomen.rx, ry: QUEEN_BODY.abdomen.ry, ratio: +((QUEEN_BODY.abdomen.rx * 2) / (QUEEN_BODY.abdomen.ry * 2)).toFixed(2) },
+        waist: { rx: QUEEN_BODY.waist.rx, ry: QUEEN_BODY.waist.ry },
+        thorax: { rx: QUEEN_BODY.thorax.rx, ry: QUEEN_BODY.thorax.ry },
+        head: { rx: QUEEN_BODY.head.rx, ry: QUEEN_BODY.head.ry }
+      },
+      haptics: {
+        on: !!hapticSettings.on, supported: hapticSupported(), count: hapticStats.count,
+        last: hapticStats.last, log: hapticStats.log.slice(-12), storage: lsGet(LS_KEYS.hapticSettings) || ""
+      },
+      quickToggles: {
+        soundOn: audioAnyOn(),
+        soundClass: soundToggleBtn ? soundToggleBtn.className : "", soundAria: soundToggleBtn ? (soundToggleBtn.getAttribute("aria-label") || "") : "", soundPressed: soundToggleBtn ? (soundToggleBtn.getAttribute("aria-pressed") || "") : "",
+        vibOn: !!hapticSettings.on,
+        vibClass: vibToggleBtn ? vibToggleBtn.className : "", vibAria: vibToggleBtn ? (vibToggleBtn.getAttribute("aria-label") || "") : "", vibPressed: vibToggleBtn ? (vibToggleBtn.getAttribute("aria-pressed") || "") : "",
+        vibCfgText: vibCfgToggle ? vibCfgToggle.textContent.trim() : "", vibCfgAria: vibCfgToggle ? (vibCfgToggle.getAttribute("aria-checked") || "") : ""
+      },
+      deployPop: {
+        shown: !!(deployPopEl && deployPopEl.classList.contains("show")),
+        text: deployPopEl ? deployPopEl.textContent : "",
+        durSec: DEPLOY_POP_SEC,
+        pointerEvents: deployPopEl ? getComputedStyle(deployPopEl).pointerEvents : ""
+      },
       respawning: state.respawning.map(function (r) {
         return { side: r.side, role: r.role, tLeft: +r.tLeft.toFixed(2), total: r.total, originId: r.originId };
       }),
@@ -7009,7 +7278,7 @@
       },
       best: state.best,
       ui: {
-        durationBadge: durationBadge.textContent,
+        durationLabel: durationInfo(state.selectedDuration).label,
         playerAnts: playerAntsEl.textContent,
         aiAnts: aiAntsEl.textContent,
         riseUpExists: !!document.getElementById("risePill"),
@@ -7036,10 +7305,16 @@
         workerPassText: workerPassCountEl ? workerPassCountEl.textContent : "",
         supportWaveVisible: !!(supportWaveEl && !supportWaveEl.classList.contains("hidden")),
         supportWaveText: supportWaveTextEl ? supportWaveTextEl.textContent : "",
-        hudHasRespawn: hudStatusEl.classList.contains("has-respawn"),
+        hudHasRespawn: hudStatusEl ? hudStatusEl.classList.contains("has-respawn") : false,
         ticketPillHidden: ticketPillEl.classList.contains("hidden"),
         ticketPillText: ticketPillEl.textContent,
-        ticketPillOn: ticketPillEl.classList.contains("on")
+        ticketPillOn: ticketPillEl.classList.contains("on"),
+        ticketInStage: !!(ticketPillEl && ticketPillEl.closest("#stage")),
+        speedInStage: !!(speedPillEl && speedPillEl.closest("#stage")),
+        pauseBtnClass: pauseBtn ? pauseBtn.className : "",
+        pauseBtnInStage: !!(pauseBtn && pauseBtn.closest("#stage")),
+        deployPopShown: !!(deployPopEl && deployPopEl.classList.contains("show")),
+        deployPopText: deployPopEl ? deployPopEl.textContent : ""
       },
       flags: state.flags.slice(),
       flagFoodId: state.flags.length ? state.flags[0] : null,
@@ -7108,6 +7383,11 @@
     setDemoPaused: function (on) { demoState.paused = !!on; return snapshot(); },
     toggleBgm: function () { toggleBgmSetting(); return snapshot(); },
     toggleSfx: function () { toggleSfxSetting(); return snapshot(); },
+    // v0.8.6 polish 테스트 훅: 좌하단 🔊·📳 1탭 · 출동! 팝업 · 여왕개미 모션 프레임 고정
+    toggleSound: function () { toggleSoundAll(); return snapshot(); },
+    toggleVib: function () { toggleVibSetting(); return snapshot(); },
+    fireDeployPop: function () { showDeployPop(); return snapshot(); },
+    setAnimT: function (sec) { state.animT = Number(sec) || 0; render(); return snapshot(); },
     // v0.8.5 테스트 훅: 과일 확률 표본 추출(상태 무변경) · 15초 쏠림 방지 시퀀스
     sampleRegularPicks: function (n) {
       const saved = state.recentSpawns.slice();
@@ -7238,13 +7518,12 @@
       const r = stage.getBoundingClientRect();
       const c = canvas.getBoundingClientRect();
       const hud = $("hud").getBoundingClientRect();
+      const rc = function (el) { if (!el) return null; const b = el.getBoundingClientRect(); return { x: +b.x.toFixed(2), y: +b.y.toFixed(2), w: +b.width.toFixed(2), h: +b.height.toFixed(2), right: +b.right.toFixed(2), bottom: +b.bottom.toFixed(2), top: +b.top.toFixed(2), left: +b.left.toFixed(2) }; };
       const pa = playerAntsEl.getBoundingClientRect();
       const aa = aiAntsEl.getBoundingClientRect();
       const pr = playerRespawnEl.getBoundingClientRect();
       const ar = aiRespawnEl.getBoundingClientRect();
       const tp = ticketPillEl.getBoundingClientRect();
-      const nt = document.querySelector(".hud-notice").getBoundingClientRect();
-      const hs = hudStatusEl.getBoundingClientRect();
       const sw = supportWaveEl.getBoundingClientRect();
       const wp = workerPassCountEl.getBoundingClientRect();
       const rr = respawnRowEl.getBoundingClientRect();
@@ -7253,18 +7532,36 @@
         scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
         scrollHeight: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
         hud: { x: hud.x, y: hud.y, w: hud.width, h: hud.height, bottom: hud.bottom },
+        hudRow1: rc(document.querySelector(".hud-row1")),
+        hudRow2: rc(document.querySelector(".hud-row2")),
+        hudBrand: rc(document.getElementById("hudBrand")),
+        timerPill: rc(timerPill),
+        timerText: rc(timerText),
+        playerScore: rc(playerScoreEl),
+        aiScore: rc(aiScoreEl),
+        playerTeam: rc(document.querySelector(".hud-team.p")),
+        aiTeam: rc(document.querySelector(".hud-team.a")),
+        playerSide: rc(document.querySelector(".hud-side.p")),
+        aiSide: rc(document.querySelector(".hud-side.a")),
+        duel: rc(duelBarEl),
+        leadDiff: rc(leadDiffEl),
+        speedPill: rc(speedPillEl),
+        ticketPill: { x: tp.x, y: tp.y, w: tp.width, h: tp.height, left: tp.left, top: tp.top, right: tp.right, bottom: tp.bottom, hidden: ticketPillEl.classList.contains("hidden") },
+        soundBtn: rc(soundToggleBtn),
+        vibBtn: rc(vibToggleBtn),
+        pauseBtn: rc(pauseBtn),
+        bottomControls: rc(document.getElementById("bottomControls")),
+        deployPop: rc(deployPopEl),
         stage: { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom },
         canvas: { x: c.x, y: c.y, w: c.width, h: c.height, bottom: c.bottom },
-        playerAntBadge: { x: pa.x, y: pa.y, w: pa.width, h: pa.height, right: pa.right, bottom: pa.bottom },
-        aiAntBadge: { x: aa.x, y: aa.y, w: aa.width, h: aa.height, right: aa.right, bottom: aa.bottom },
-        playerRespawn: { x: pr.x, y: pr.y, w: pr.width, h: pr.height, right: pr.right, bottom: pr.bottom, hidden: playerRespawnEl.classList.contains("hidden") },
-        aiRespawn: { x: ar.x, y: ar.y, w: ar.width, h: ar.height, right: ar.right, bottom: ar.bottom, hidden: aiRespawnEl.classList.contains("hidden") },
-        ticketPill: { x: tp.x, y: tp.y, w: tp.width, h: tp.height, right: tp.right, bottom: tp.bottom, hidden: ticketPillEl.classList.contains("hidden") },
-        hudNotice: { y: nt.y, h: nt.height, bottom: nt.bottom },
-        hudStatus: { x: hs.x, y: hs.y, w: hs.width, h: hs.height, right: hs.right, bottom: hs.bottom },
-        respawnRow: { x: rr.x, y: rr.y, w: rr.width, h: rr.height, right: rr.right, bottom: rr.bottom },
-        supportWave: { x: sw.x, y: sw.y, w: sw.width, h: sw.height, right: sw.right, bottom: sw.bottom, hidden: supportWaveEl.classList.contains("hidden") },
-        workerPassCount: { x: wp.x, y: wp.y, w: wp.width, h: wp.height, right: wp.right, bottom: wp.bottom }
+        playerAntBadge: { x: pa.x, y: pa.y, w: pa.width, h: pa.height, left: pa.left, top: pa.top, right: pa.right, bottom: pa.bottom },
+        aiAntBadge: { x: aa.x, y: aa.y, w: aa.width, h: aa.height, left: aa.left, top: aa.top, right: aa.right, bottom: aa.bottom },
+        playerRespawn: { x: pr.x, y: pr.y, w: pr.width, h: pr.height, left: pr.left, top: pr.top, right: pr.right, bottom: pr.bottom, hidden: playerRespawnEl.classList.contains("hidden") },
+        aiRespawn: { x: ar.x, y: ar.y, w: ar.width, h: ar.height, left: ar.left, top: ar.top, right: ar.right, bottom: ar.bottom, hidden: aiRespawnEl.classList.contains("hidden") },
+        hudStatus: { x: 0, y: 0, w: 0, h: 0, left: 0, top: 0, right: 0, bottom: 0 },
+        respawnRow: { x: rr.x, y: rr.y, w: rr.width, h: rr.height, left: rr.left, top: rr.top, right: rr.right, bottom: rr.bottom },
+        supportWave: { x: sw.x, y: sw.y, w: sw.width, h: sw.height, left: sw.left, top: sw.top, right: sw.right, bottom: sw.bottom, hidden: supportWaveEl.classList.contains("hidden") },
+        workerPassCount: { x: wp.x, y: wp.y, w: wp.width, h: wp.height, left: wp.left, top: wp.top, right: wp.right, bottom: wp.bottom }
       };
     }
   };
@@ -7281,10 +7578,9 @@
     startGame(false);
   });
   pauseBtn.addEventListener("click", function () { togglePause(); });
-  restartBtn.addEventListener("click", function () {
-    if (state.phase === "playing" || state.phase === "paused") startGame(true, true); // 같은 판 재시작: 부활권 중복 소모 없음
-    else if (state.phase === "result") startGame(true); // 다음 판: 부활권/광고 규칙 새로 적용
-  });
+  // v0.8.6 polish: 좌하단 🔊(소리 전체)·📳(진동) 1탭 토글 — ⚙️ 설정·localStorage 실시간 동기화
+  if (soundToggleBtn) soundToggleBtn.addEventListener("click", function () { toggleSoundAll(); });
+  if (vibToggleBtn) vibToggleBtn.addEventListener("click", function () { toggleVibSetting(); });
   resumeBtn.addEventListener("click", function () { togglePause(false); });
   pauseRestartBtn.addEventListener("click", function () { backToTimeSelect(); });
   retryBtn.addEventListener("click", function () { if (!retryBtn.disabled) openEndAd("restart"); });
@@ -7315,6 +7611,8 @@
   if (bgmCfgToggle) bgmCfgToggle.addEventListener("click", function () { toggleBgmSetting(); });
   // v0.8.5: ⚙️ 설정 — 🔊 공격 효과음 ON/OFF
   if (sfxCfgToggle) sfxCfgToggle.addEventListener("click", function () { toggleSfxSetting(); });
+  // v0.8.6 polish: ⚙️ 설정 — 📳 진동 ON/OFF (좌하단 📳 버튼과 동기화)
+  if (vibCfgToggle) vibCfgToggle.addEventListener("click", function () { toggleVibSetting(); });
   if (warnCfgToggle) warnCfgToggle.addEventListener("click", function () {
     warnSettings.on = !warnSettings.on; saveWarnSettings(); applyWarnSettings();
   });
@@ -7343,6 +7641,9 @@
     applyWarnSettings();
     loadAudioSettings();
     renderAudioSettingsUI();
+    loadHapticSettings();
+    renderHapticSettingsUI();
+    syncQuickToggles();
     syncDurationUI();
     resizeCanvas(true);
     if (window.ResizeObserver) {
