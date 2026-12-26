@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ant Rush Pi — Terms of Service / 이용약관</title>
+<meta name="description" content="Ant Rush Pi Terms of Service (English · 한국어) — effective 2026-12-26 · developer @9703shs · dd오빠 Series" />
+<meta name="theme-color" content="#FFF6E6" />
+<style>
+  :root {
+    --ink: #3E2E1C;
+    --ink-soft: #6B5539;
+    --coral: #D9442F;
+    --coral-dark: #B53A29;
+    --line: rgba(112, 82, 44, 0.22);
+    --card: rgba(255, 252, 244, 0.86);
+    --font-body: Pretendard, "Noto Sans CJK KR", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-title: Georgia, "Times New Roman", "Noto Serif KR", "Noto Serif CJK KR", Batang, serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.7;
+    background:
+      radial-gradient(ellipse 70% 34% at 50% 0%, rgba(255, 224, 170, 0.65) 0%, rgba(255, 236, 206, 0) 70%),
+      linear-gradient(180deg, #FFF6E6 0%, #FBEFD8 46%, #F6E6C8 100%);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom)); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 252, 246, 0.8); border: 1.5px solid rgba(255, 255, 255, 0.95);
+    color: #7A4A22; font-weight: 800; font-size: 13px; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(92, 62, 22, 0.12); }
+  .back:active { opacity: 0.75; }
+  .lang-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
+    background: rgba(255, 252, 246, 0.8); border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(92, 62, 22, 0.12); }
+  .lang-tab { min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent;
+    color: #6B5438; font: 700 13.5px var(--font-body); cursor: pointer; }
+  .lang-tab[aria-pressed="true"] { background: linear-gradient(180deg, #EE6A52 0%, #D9442F 100%); color: #FFFDF6;
+    box-shadow: 0 2px 0 #9E3324; }
+  header.doc-head { text-align: center; margin: 6px 0 14px; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(255, 250, 236, 0.9);
+    border: 1px solid var(--line); font-size: 12px; font-weight: 800; color: #7A4A22; }
+  h1 { font-family: var(--font-title); font-weight: 700; font-size: 27px; line-height: 1.3; margin: 10px 0 4px; color: #7A2418; letter-spacing: -0.2px; }
+  .sub { margin: 0; font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+  .card { background: var(--card); border: 1.5px solid rgba(255, 255, 255, 0.95); border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(86, 54, 20, 0.14), inset 0 1px 0 #fff; padding: 18px 18px 10px; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; color: var(--ink-soft);
+    padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .meta b { color: var(--ink); }
+  h2 { font-family: var(--font-title); font-size: 17.5px; font-weight: 700; line-height: 1.4; margin: 20px 0 6px; color: #5A3116; }
+  h2 .num { display: inline-block; min-width: 24px; color: var(--coral-dark); }
+  p { margin: 0 0 10px; }
+  ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin: 0 0 5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+    background: rgba(90, 60, 20, 0.08); border-radius: 6px; padding: 1px 6px; }
+  a.inline { color: #9A3A22; font-weight: 800; text-decoration: underline dotted; text-underline-offset: 2px; }
+  .note { background: rgba(255, 244, 222, 0.9); border: 1px solid rgba(196, 155, 75, 0.4); border-radius: 14px;
+    padding: 10px 12px; font-size: 13.5px; color: #6B4A22; margin: 8px 0 14px; }
+  .foot { margin-top: 16px; text-align: center; font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+  .foot .seal { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #D64933; color: #fff;
+    font-weight: 900; font-size: 11px; letter-spacing: 0.5px; margin-right: 4px; }
+  .foot-links { margin: 0 0 8px; font-size: 13px; }
+  .foot-links .sep { margin: 0 6px; color: rgba(107, 85, 57, 0.6); }
+  section[hidden] { display: none !important; }
+  @media (max-width: 420px) {
+    body { font-size: 15px; }
+    .card { padding: 14px 14px 6px; border-radius: 18px; }
+    h1 { font-size: 23px; }
+    h2 { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" id="backLink" href="./">← <span id="backText">Back to Game</span></a>
+    <div class="lang-tabs" role="group" aria-label="Language / 언어 선택">
+      <button type="button" class="lang-tab" id="tabEn" aria-pressed="true">English</button>
+      <button type="button" class="lang-tab" id="tabKo" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ English ══════════════ -->
+  <section id="docEn" lang="en">
+    <header class="doc-head">
+      <span class="badge">🐜 Ant Rush Pi · Terms of Service</span>
+      <h1>Terms of Service</h1>
+      <p class="sub">Ant Rush Pi — a free, sunlit mini-game you play right in your browser</p>
+    </header>
+    <div class="card">
+      <div class="meta">
+        <span>Last updated</span><b>December 26, 2026</b>
+        <span>Developer</span><b>@9703shs · dd오빠 Series</b>
+        <span>Applies to</span><b>Ant Rush Pi (<code>ant-rush-pi</code>) v0.9.2 — web · Pi Browser</b>
+      </div>
+
+      <h2><span class="num">1.</span>Acceptance of Terms</h2>
+      <p>By playing <b>Ant Rush Pi</b> — at <code>https://9703shs.github.io/ant-rush-pi/</code> or <code>https://antrushpi3992.pinet.com</code>, inside Pi Browser or any web browser — you agree to these Terms of Service. If you do not agree, please do not use the game. If you are a minor, please use the game with a parent or guardian's consent.</p>
+
+      <h2><span class="num">2.</span>Service Overview</h2>
+      <p>Ant Rush Pi is a free, sunlit casual strategy game: real-time 1-, 3- and 5-minute ant food battles against an AI rival, available in 15 languages. The current version is <b>v0.9.2</b>.</p>
+      <ul>
+        <li>No account sign-up or login is required in the current version.</li>
+        <li>No real-money deposits or payments are required to play.</li>
+        <li>The game runs directly in Pi Browser or a web browser.</li>
+      </ul>
+
+      <h2><span class="num">3.</span>Game Rules, Local Data &amp; Rewards</h2>
+      <p>Match stats (score, win/lose/draw by 1-, 3- and 5-minute mode), settings, check-in revive passes and other game rewards, and feedback drafts are currently stored only in your browser's <code>localStorage</code>. Nothing is sent to a server.</p>
+      <ul>
+        <li>Clearing your browser or app's site data may reset your local progress and records; the developer cannot restore them.</li>
+        <li>Rewards such as check-in revive passes and worker support passes are in-game conveniences only. They have no cash value and cannot be exchanged or transferred.</li>
+        <li>Future versions may integrate official Pi Network SDK features (such as authentication, ads, or optional rewards). If so, the game will give notice and these Terms will be updated first.</li>
+      </ul>
+
+      <h2><span class="num">4.</span>Acceptable Use</h2>
+      <p>Please use the game fairly. You agree not to:</p>
+      <ul>
+        <li>abuse the game, exploit bugs, or use automation or other unfair means;</li>
+        <li>reverse-engineer, decompile or tamper with the game, except where the law expressly allows it;</li>
+        <li>copy, redistribute, resell or republish the game's code, assets or branding without the developer's permission;</li>
+        <li>interfere with other players or with the normal operation of the service.</li>
+      </ul>
+      <p>The developer may pause or restrict use that breaks these rules.</p>
+
+      <h2><span class="num">5.</span>Ads &amp; External Services</h2>
+      <p>The current <b>v0.9.2</b> build contains no active third-party ad network and no real-money payment processing. Links in the game (for example to this page, the Privacy Policy or the GitHub repository) lead to external services that are governed by their own terms and policies. Any future Pi Ad Network or payment features will operate under Pi Network's official policies and will be reflected in these Terms first.</p>
+
+      <h2><span class="num">6.</span>Intellectual Property</h2>
+      <p>The game code, original design and text, and the <b>dd오빠 Series</b> branding belong to the developer (<b>@9703shs</b>). Standard emojis and other open assets remain subject to their respective licenses. You are welcome to play for personal, non-commercial enjoyment and to share the game link.</p>
+
+      <h2><span class="num">7.</span>Disclaimer &amp; Availability</h2>
+      <p>The game is provided <b>"as is"</b> and <b>"as available"</b>, without warranties of any kind, express or implied. The developer does not guarantee uninterrupted or error-free play, or that data stored in your browser will not be lost. Features, balance, scores and availability may change, pause or end at any time for updates and maintenance, and locally stored records may reset. To the extent permitted by law, the developer is not liable for indirect or consequential loss arising from using — or being unable to use — the game. Nothing in these Terms limits rights that cannot be limited by law.</p>
+
+      <h2><span class="num">8.</span>Privacy &amp; Contact</h2>
+      <p>How the game handles information is explained in the <a class="inline" href="./privacy.html">Privacy Policy</a>. Questions about these Terms or the game can be submitted via the Pi Browser app listing or the developer's official channel — the <a class="inline" href="https://github.com/9703shs/ant-rush-pi/issues" target="_blank" rel="noopener">GitHub repository (9703shs/ant-rush-pi) issues</a> or <code>⚙️ Settings → Share your heart · Rate</code> in the game.</p>
+      <p>If these Terms change, the updated text and its effective date will be posted on this page.</p>
+      <div class="note">Effective date: <b>December 26, 2026</b> · No earlier versions (first version).</div>
+    </div>
+    <div class="foot">
+      <nav class="foot-links" aria-label="Footer">
+        <a class="inline" href="./">Back to Game</a><span class="sep" aria-hidden="true">·</span><a class="inline" href="./privacy.html">Privacy Policy</a>
+      </nav>
+      <div><span class="seal">dd</span>Developer @9703shs · dd오빠 Series · Ant Rush Pi</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 한국어 ══════════════ -->
+  <section id="docKo" lang="ko" hidden>
+    <header class="doc-head">
+      <span class="badge">🐜 Ant Rush Pi · 이용약관</span>
+      <h1>이용약관</h1>
+      <p class="sub">Ant Rush Pi — 브라우저에서 바로 즐기는 무료 미니게임</p>
+    </header>
+    <div class="card">
+      <div class="meta">
+        <span>최종 갱신일</span><b>2026년 12월 26일</b>
+        <span>운영자</span><b>@9703shs · dd오빠 Series</b>
+        <span>적용 대상</span><b>Ant Rush Pi (<code>ant-rush-pi</code>) v0.9.2 — 웹 · Pi 브라우저</b>
+      </div>
+
+      <h2><span class="num">1.</span>약관 동의</h2>
+      <p><b>Ant Rush Pi</b>를 <code>https://9703shs.github.io/ant-rush-pi/</code> 또는 <code>https://antrushpi3992.pinet.com</code>에서 Pi 브라우저나 웹 브라우저로 이용하면 이 이용약관에 동의한 것으로 봅니다. 동의하지 않으시면 게임을 이용하지 말아 주세요. 미성년자인 경우에는 보호자의 동의를 받은 뒤 이용해 주세요.</p>
+
+      <h2><span class="num">2.</span>서비스 개요</h2>
+      <p>Ant Rush Pi는 무료로 즐기는 햇살 가득한 캐주얼 전략 게임입니다. AI 상대와 겨루는 1분·3분·5분 실시간 개미 먹이 전투를 15개 언어로 즐길 수 있습니다. 현재 버전은 <b>v0.9.2</b>입니다.</p>
+      <ul>
+        <li>현재 버전은 회원가입이나 로그인이 필요하지 않습니다.</li>
+        <li>게임을 즐기는 데 실제 돈을 내는 예치나 결제는 필요하지 않습니다.</li>
+        <li>Pi 브라우저 또는 웹 브라우저에서 바로 즐길 수 있습니다.</li>
+      </ul>
+
+      <h2><span class="num">3.</span>게임 이용·로컬 데이터·보상</h2>
+      <p>판 기록(1분·3분·5분 모드별 점수와 승·패·무), 게임 설정, 출석 체크 부활권 등의 보상, 의견 초안은 지금 사용자의 브라우저 <code>localStorage</code>에만 저장되며 서버로 전송되지 않습니다.</p>
+      <ul>
+        <li>브라우저나 앱의 사이트 데이터를 지우면 로컬에 저장된 진행 상황과 기록이 초기화될 수 있으며, 개발자가 복구해 드릴 수는 없습니다.</li>
+        <li>출석 체크 부활권, 일꾼 지원권 같은 보상은 게임 안에서만 쓰는 편의 요소입니다. 현금 가치가 없고 양도하거나 환전할 수 없습니다.</li>
+        <li>추후 공식 Pi Network SDK 기능(로그인, 광고, 선택적 보상 등)이 도입되면 먼저 게임 안에 안내하고 이 약관을 갱신합니다.</li>
+      </ul>
+
+      <h2><span class="num">4.</span>이용자 준수 사항</h2>
+      <p>게임은 공정하게 이용해 주세요. 다음 행위를 하지 않는 것에 동의합니다.</p>
+      <ul>
+        <li>게임을 악용하거나 버그를 이용해 이득을 얻거나, 자동화 프로그램 등 부정한 방법으로 이용하는 행위</li>
+        <li>법이 허용하는 경우를 제외하고 게임을 역설계·변조하는 행위</li>
+        <li>개발자의 허락 없이 게임의 코드·소재·브랜드를 복제·재배포·판매하는 행위</li>
+        <li>다른 이용자나 서비스의 정상적인 운영을 방해하는 행위</li>
+      </ul>
+      <p>이 규칙을 어긴 이용은 개발자가 이용을 제한하거나 중단할 수 있습니다.</p>
+
+      <h2><span class="num">5.</span>광고 및 외부 서비스</h2>
+      <p>현재 <b>v0.9.2</b>에는 제3자 광고 네트워크와 실제 돈을 주고받는 결제 기능이 들어 있지 않습니다. 게임 안의 링크(이 페이지, 개인정보처리방침, GitHub 저장소 등)를 누르면 각 외부 서비스의 약관과 정책이 적용됩니다. 앞으로 Pi Ad Network나 결제 기능이 도입되면 Pi Network 공식 정책에 따라 운영하며, 그 내용을 이 약관에 먼저 반영합니다.</p>
+
+      <h2><span class="num">6.</span>지식재산권</h2>
+      <p>게임 코드, 독자적인 디자인과 문구, <b>dd오빠 Series</b> 브랜드는 개발자(<b>@9703shs</b>)의 것입니다. 표준 이모지와 일반에 공개된 소재는 각각의 라이선스를 따릅니다. 개인적이고 비영리적인 즐김을 위해 게임을 이용하시는 것과 게임 링크를 나누어 주시는 것은 언제나 환영합니다.</p>
+
+      <h2><span class="num">7.</span>면책 및 서비스 변경</h2>
+      <p>게임은 <b>'있는 그대로(as is)'</b> 제공되며, 명시적이든 묵시적이든 어떤 종류의 보증도 하지 않습니다. 개발자는 게임이 끊기지 않고 오류 없이 동작한다는 점, 브라우저에 저장된 기록이 지워지지 않는다는 점을 보장하지 않습니다. 기능, 밸런스, 점수, 제공 여부는 업데이트와 점검을 위해 언제든 바뀌거나 잠시 중단될 수 있고, 로컬에 저장된 기록이 초기화될 수 있습니다. 법이 허용하는 범위에서, 개발자는 게임을 이용하거나 이용할 수 없음으로 생긴 간접적·결과적 손해에 책임지지 않습니다. 이 조항은 법으로 제한할 수 없는 권리를 제한하지 않습니다.</p>
+
+      <h2><span class="num">8.</span>개인정보 및 문의</h2>
+      <p>정보 처리에 관한 내용은 <a class="inline" href="./privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다. 이 약관이나 게임에 대한 문의는 Pi 브라우저 앱 목록(또는 개발자 공식 채널) — <a class="inline" href="https://github.com/9703shs/ant-rush-pi/issues" target="_blank" rel="noopener">GitHub 저장소(9703shs/ant-rush-pi) 이슈</a> 또는 게임 안의 <code>⚙️ 설정 → 마음 전하기 · 별점</code> — 으로 남겨 주세요.</p>
+      <p>이 약관이 바뀌면 이 페이지에 바뀐 내용과 시행일을 게시합니다.</p>
+      <div class="note">시행일: <b>2026년 12월 26일</b> · 이전 버전의 약관은 없습니다(첫 시행).</div>
+    </div>
+    <div class="foot">
+      <nav class="foot-links" aria-label="바닥글">
+        <a class="inline" href="./">게임으로 돌아가기</a><span class="sep" aria-hidden="true">·</span><a class="inline" href="./privacy.html">개인정보처리방침</a>
+      </nav>
+      <div><span class="seal">dd</span>운영자 @9703shs · dd오빠 Series · Ant Rush Pi</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var tabKo = document.getElementById("tabKo");
+  var tabEn = document.getElementById("tabEn");
+  var docKo = document.getElementById("docKo");
+  var docEn = document.getElementById("docEn");
+  var backText = document.getElementById("backText");
+  var backLink = document.getElementById("backLink");
+  var TITLE_EN = "Ant Rush Pi — Terms of Service / 이용약관";
+  var TITLE_KO = "Ant Rush Pi — 이용약관 / Terms of Service";
+  function show(code, persist) {
+    var ko = code === "ko";
+    docKo.hidden = !ko;
+    docEn.hidden = ko;
+    tabKo.setAttribute("aria-pressed", ko ? "true" : "false");
+    tabEn.setAttribute("aria-pressed", ko ? "false" : "true");
+    document.documentElement.lang = ko ? "ko" : "en";
+    backText.textContent = ko ? "게임으로 돌아가기" : "Back to Game";
+    backLink.setAttribute("aria-label", ko ? "게임으로 돌아가기" : "Back to Game");
+    document.title = ko ? TITLE_KO : TITLE_EN;
+    if (persist) { try { localStorage.setItem("antRushTerms.lang", ko ? "ko" : "en"); } catch (e) {} }
+  }
+  tabKo.addEventListener("click", function () { show("ko", true); });
+  tabEn.addEventListener("click", function () { show("en", true); });
+  var initial = "en";
+  try {
+    var saved = localStorage.getItem("antRushTerms.lang");
+    if (saved === "ko" || saved === "en") initial = saved;
+  } catch (e) {}
+  show(initial, false);
+})();
+</script>
+</body>
+</html>
