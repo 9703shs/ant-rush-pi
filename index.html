@@ -1559,6 +1559,8 @@
      글씨 크기는 액자 폭 기준 cqw — 390~560px 어디서도 같은 비율로 맞춰진다. */
   #eventOverlay {
     z-index: 78;
+    /* v0.9.6f (2026-12-30): 65% 축소 액자 아래에 '오늘 하루 보지 않기'를 일반 px 크기로 따로 세로 배치 */
+    flex-direction: column; gap: 12px;
     padding: calc(8px + env(safe-area-inset-top, 0px)) 10px calc(26px + env(safe-area-inset-bottom, 0px));
     background: radial-gradient(ellipse at 50% 46%, rgba(46,28,8,0.30) 0%, rgba(22,12,4,0.60) 100%);
   }
@@ -1641,13 +1643,28 @@
     cursor: pointer;
   }
   .event-cta:active { transform: translateX(-50%) translateY(0.2cqw) scale(0.985); }
-  .event-hide-label {
-    position: absolute; left: 0; right: 0; top: 98.4cqw; display: flex; align-items: center; justify-content: center; gap: 1.1cqw;
-    font-family: var(--font-body); font-weight: 700; font-size: 2.75cqw; line-height: 1.2; color: #4A2C0C; white-space: nowrap; cursor: pointer;
+  /* v0.9.6f (2026-12-30): '오늘 하루 보지 않기' — 65% 축소 액자(cqw) 밖 #eventOverlay 바로 아래 자식 · 일반 px 고정 크기
+     체크박스 탭 영역 24×24px 이상 · 글씨 14px(≥13.5px) · 진한 알약 배경 위 크림색 글씨로 고대비 · 넘침 없음 */
+  #eventOverlay > .event-hide-label {
+    position: static; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; padding: 8px 16px; max-width: min(94vw, 420px); box-sizing: border-box;
+    border-radius: 999px;
+    background: rgba(24, 13, 4, 0.82);
+    border: 1.5px solid rgba(246, 206, 108, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    font-family: var(--font-body); font-weight: 800; font-size: 14px; line-height: 1.3;
+    color: #FFF7E0; letter-spacing: 0.01em; white-space: normal; text-align: left;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    cursor: pointer; pointer-events: auto;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
   }
-  .event-hide-label input {
-    width: 3.0cqw; height: 3.0cqw; margin: 0; accent-color: #C0271D; flex: 0 0 auto;
+  #eventOverlay > .event-hide-label input {
+    width: 24px; height: 24px; min-width: 24px; min-height: 24px; margin: 0;
+    accent-color: #E0463A; flex: 0 0 auto; cursor: pointer;
   }
+  #eventOverlay > .event-hide-label:active { transform: scale(0.985); }
   @media (prefers-reduced-motion: reduce) { .event-frame { animation: none; } }
 </style>
 </head>
@@ -1864,9 +1881,10 @@
       <div class="event-end" id="eventEndTime">2027-01-06 16:59 KST 종료</div>
       <div class="event-note" id="eventNote" data-i18n="event.note">종료 시각이 지나면 자동으로 사라집니다</div>
       <button type="button" id="eventCta" class="event-cta" data-i18n="event.cta">확인하고 시작하기</button>
-      <label class="event-hide-label" for="eventHideToday"><input type="checkbox" id="eventHideToday"><span data-i18n="event.hideToday">오늘 하루 보지 않기</span></label>
     </div>
   </div>
+  <!-- v0.9.6f (2026-12-30): '오늘 하루 보지 않기'는 65% 축소 액자 밖(축소 비율 영향 없음) · 체크 즉시 오늘 날짜 저장 + 팝업 바로 닫기 -->
+  <label class="event-hide-label" for="eventHideToday"><input type="checkbox" id="eventHideToday"><span data-i18n="event.hideToday">오늘 하루 보지 않기</span></label>
 </div>
 
 <!-- 도움말 모달 (v0.8.0: 초간결 아이콘형 · 10개국어 · 통수박 SVG) -->
@@ -10597,6 +10615,7 @@
      · '오늘 하루 보지 않기' = 오늘(기기 현지 날짜)을 localStorage 에 기록 · 광고(Pi.Ads)는 그대로 */
   const EVENT_UNTIL_MS = Date.parse("2027-01-06T07:59:00Z");
   const EVENT_HIDE_KEY = "antWars.eventHideDate";
+  const EVENT_LAST_SHOWN_KEY = "antWars.eventLastShownDate"; // v0.9.6f (2026-12-30): 자동 표시는 하루 1번 — 마지막 자동 표시 현지 날짜(YYYY-MM-DD)
   const EVENT_LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", es: "es-ES", pt: "pt-BR", vi: "vi-VN", id: "id-ID", hi: "hi-IN", th: "th-TH", fr: "fr-FR", de: "de-DE", ar: "ar-SA", ru: "ru-RU", ur: "ur-PK" };
   let eventTickTimer = 0;
   function eventLocalDateKey(ms) {
@@ -10605,6 +10624,7 @@
   }
   function eventIsActive(ms) { return ms < EVENT_UNTIL_MS; }
   function eventHiddenToday(ms) { return (lsGet(EVENT_HIDE_KEY) || "") === eventLocalDateKey(ms); }
+  function eventShownToday(ms) { return (lsGet(EVENT_LAST_SHOWN_KEY) || "") === eventLocalDateKey(ms); }
   function eventOverlayEl() { return document.getElementById("eventOverlay"); }
   function eventCountdownText(remain) {
     const totalMin = Math.floor(Math.max(0, remain) / 60000);
@@ -10692,7 +10712,10 @@
     const now = nowMs();
     if (!eventIsActive(now)) return false;   // 종료 시각(2027-01-06T07:59:00Z) 경과 — 절대 자동으로 열지 않음
     if (eventHiddenToday(now)) return false; // 오늘 하루 보지 않기
-    return openEventPopup();
+    if (eventShownToday(now)) return false;  // v0.9.6f: 자동 표시는 하루 1번 — 체크 없이 닫았어도 그날 다시 자동으로 열지 않음
+    const opened = openEventPopup();
+    if (opened) lsSet(EVENT_LAST_SHOWN_KEY, eventLocalDateKey(now)); // 오늘 자동 표시 기록
+    return opened;
   }
 
   /* ───────────────────────── Test / debug hooks ───────────────────────── */
@@ -11708,7 +11731,7 @@
     // v0.9.3/v0.9.6 테스트 훅: Pi SDK · 광고 · 결제 준비 · 0.5π VIP 패스 · 게임 선택 팝업 · 출석 보상형 광고
     piInfo: function () { return { status: piState.status, loaded: piState.loaded, inited: piState.inited, username: piState.username, storedUsername: piStoredUsername(), adsReady: piAdsReady(), lastError: piState.lastError }; },
     piLogin: function () { return piAuthenticate(); },
-    eventInfo: function () { return { active: eventIsActive(nowMs()), hiddenToday: eventHiddenToday(nowMs()), open: !!(eventOverlayEl() && !eventOverlayEl().classList.contains("hidden")), deadlineMs: EVENT_UNTIL_MS, countdown: (document.getElementById("eventCountdown") || {}).textContent || "", endText: (document.getElementById("eventEndTime") || {}).textContent || "", hideStored: lsGet(EVENT_HIDE_KEY) || "" }; },
+    eventInfo: function () { return { active: eventIsActive(nowMs()), hiddenToday: eventHiddenToday(nowMs()), open: !!(eventOverlayEl() && !eventOverlayEl().classList.contains("hidden")), deadlineMs: EVENT_UNTIL_MS, countdown: (document.getElementById("eventCountdown") || {}).textContent || "", endText: (document.getElementById("eventEndTime") || {}).textContent || "", hideStored: lsGet(EVENT_HIDE_KEY) || "", lastShownStored: lsGet(EVENT_LAST_SHOWN_KEY) || "", shownToday: eventShownToday(nowMs()) }; },
     eventOpen: function () { return openEventPopup(); },
     eventClose: function (remember) { closeEventPopup(!!remember); return true; },
     piLogout: function () { return piLogout(); },
@@ -12179,6 +12202,13 @@
   (function bindEventPopup() {
     const cta = document.getElementById("eventCta");
     if (cta) cta.addEventListener("click", function () { closeEventPopup(true); });
+    // v0.9.6f: '오늘 하루 보지 않기' 체크 즉시 — 오늘 날짜(localStorage) 저장 + 팝업 바로 닫기 (확인 버튼 누를 필요 없음)
+    const hide = document.getElementById("eventHideToday");
+    if (hide) hide.addEventListener("change", function () {
+      if (!hide.checked) return;
+      lsSet(EVENT_HIDE_KEY, eventLocalDateKey(nowMs()));
+      closeEventPopup(false);
+    });
     const ov = eventOverlayEl();
     if (ov) ov.addEventListener("click", function (e) { if (e.target === ov) closeEventPopup(false); });
   })();
