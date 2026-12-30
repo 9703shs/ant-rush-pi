@@ -1564,7 +1564,9 @@
   }
   .event-frame {
     position: relative; flex: 0 0 auto;
-    width: min(94vw, 540px, calc((100dvh - 96px) / 1.261));
+    /* 2026-12-30: 이벤트 팝업 전체 크기를 원래 크기의 65%로 축소 — 원래 width min(94vw, 540px, (100dvh - 96px)/1.261) 값에 0.65를 곱한 값.
+       안쪽 글씨·버튼·체크박스는 모두 cqw(프레임 폭 기준)라 폭만 65%로 줄이면 전체가 같은 비율로 작아지고 글씨는 원래 해상도로 선명하게 그려진다. */
+    width: min(61.1vw, 351px, calc((100dvh - 96px) / 1.261 * 0.65));
     container-type: inline-size;
     animation: eventPopIn .42s cubic-bezier(.18,.9,.26,1) both;
   }
